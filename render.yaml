@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: shipping-optimizer
+    env: python
+    buildCommand: ""
+    startCommand: "python3 server.py"
+    envVars:
+      - key: PORT
+        value: 8088
+      - key: AUTO_OPEN
+        value: "0"

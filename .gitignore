@@ -1,0 +1,9 @@
+*.pyc
+__pycache__/
+.DS_Store
+*.tmp
+server.log
+scratch_*.txt
+patch_*.py
+build_*.py
+test_*.py
