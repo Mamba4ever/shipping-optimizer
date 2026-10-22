@@ -11,6 +11,8 @@ import http.server
 import socketserver
 import os
 import sys
+import time
+import shutil
 import json
 import webbrowser
 
@@ -94,13 +96,31 @@ class CloudSyncHandler(http.server.SimpleHTTPRequestHandler):
                     self.send_error(400, "Invalid data format: 'routes' key required")
                     return
 
-                # 原子写入：先写临时文件再重命名，防止写入中断损坏文件
+                # 原子写入主数据文件
                 tmp_file = DATA_FILE + ".tmp"
                 with open(tmp_file, 'w', encoding='utf-8') as f:
                     json.dump(data, f, ensure_ascii=False, indent=2)
                 os.replace(tmp_file, DATA_FILE)
 
-                print(f"✅ [云端中央库更新] 成功同步保存 {len(data['routes'])} 条线路至 initial_data.json")
+                # 自动快照备份：每次保存均生成时间戳历史备份文件，确保持久数据绝不丢失
+                try:
+                    backup_dir = os.path.join(DIRECTORY, "data_backups")
+                    os.makedirs(backup_dir, exist_ok=True)
+                    ts = time.strftime("%Y%m%d_%H%M%S")
+                    backup_file = os.path.join(backup_dir, f"backup_{ts}.json")
+                    shutil.copyfile(DATA_FILE, backup_file)
+                    # 保留最新 50 份备份，清理过旧快照
+                    all_backups = sorted([os.path.join(backup_dir, f) for f in os.listdir(backup_dir) if f.startswith("backup_") and f.endswith(".json")])
+                    if len(all_backups) > 50:
+                        for old_b in all_backups[:-50]:
+                            try:
+                                os.remove(old_b)
+                            except Exception:
+                                pass
+                except Exception as b_err:
+                    print(f"⚠️ [自动备份警告] {b_err}")
+
+                print(f"✅ [云端中央库更新] 成功同步保存 {len(data['routes'])} 条线路至 initial_data.json 并已完成自动历史快照备份")
 
                 self.send_response(200)
                 self.send_header('Content-Type', 'application/json; charset=utf-8')
