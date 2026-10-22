@@ -448,70 +448,16 @@
           <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                <span>🏢 合作货代日常快捷调价与覆盖更新</span>
-                <span class="text-xs bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded font-bold">定点精准替换 · 绝不重名</span>
+                <span>🏢 货代报价表智能导入与覆盖更新</span>
+                <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded font-bold">智能自动识别公司与代码 · 绝不乱覆盖 · 覆盖前强制对比核对</span>
               </h2>
               <p class="text-xs text-slate-500 mt-1">
-                点击选择长期合作的主力货代，系统自动匹配其标准渠道代码与属性。粘贴最新 Excel 报价后，<strong>已有国家线路将直接覆盖更新最新阶梯价格，新国家线路将自动补齐入库</strong>。
+                支持任何货代（如云途、万邦、极速、顺丰、守务国际等）报价表。粘贴后<strong>系统自动识别公司、代码、属性与阶梯</strong>，入库前<strong>弹窗对比即将覆盖的旧线路与新增的新线路</strong>，杜绝误操作！
               </p>
             </div>
             <div class="flex items-center gap-2">
               <button @click="loadMasterWanbSample" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold px-3 py-1.5 rounded-lg transition-all">
                 填入万邦含电整表范例 (44条线路)
-              </button>
-            </div>
-          </div>
-
-          <!-- 第一步：选择合作货代品牌卡片 -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">第一步：选择服务商品牌</label>
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5">
-              <button v-for="p in PRESET_PARTNERS" :key="p.name" type="button"
-                      @click="selectPartner(p)"
-                      :class="selectedPartnerName === p.name ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 ring-2 ring-indigo-500/20 font-bold shadow-xs' : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'"
-                      class="border rounded-xl p-3 text-left transition-all flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-xl">{{ p.icon }}</span>
-                  <span v-if="selectedPartnerName === p.name" class="w-2 h-2 rounded-full bg-indigo-600"></span>
-                </div>
-                <div>
-                  <div class="text-xs font-bold">{{ p.name }}</div>
-                  <div class="text-[10px] text-slate-400 mt-0.5">{{ p.channels.length }} 个主力渠道预设</div>
-                </div>
-              </button>
-              <button type="button" @click="selectCustomPartner"
-                      :class="selectedPartnerName === 'CUSTOM' ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 ring-2 ring-indigo-500/20 font-bold shadow-xs' : 'border-dashed border-slate-300 hover:border-slate-400 bg-slate-50 text-slate-600'"
-                      class="border rounded-xl p-3 text-left transition-all flex flex-col justify-between">
-                <div class="text-xl mb-1">➕</div>
-                <div>
-                  <div class="text-xs font-bold">其他合作货代</div>
-                  <div class="text-[10px] text-slate-400 mt-0.5">手动输入名称</div>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <!-- 第二步：选定或切换该公司的具体渠道模板 -->
-          <div v-if="currentPartnerObj" class="bg-slate-50/90 rounded-xl p-3.5 border border-slate-200/80 space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <span>第二步：选定本次调价的产品线 / 渠道模板</span>
-                <span class="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-normal">点击自动对齐代码与属性</span>
-              </label>
-              <span class="text-xs text-indigo-700 font-semibold">{{ currentPartnerObj.name }}</span>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button v-for="ch in currentPartnerObj.channels" :key="ch.code" type="button"
-                      @click="selectPartnerChannel(ch)"
-                      :class="selectedPartnerCode === ch.code ? 'bg-indigo-600 text-white font-bold shadow-2xs' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 font-medium'"
-                      class="text-xs px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
-                <span>{{ ch.name }}</span>
-                <span class="text-[10px] opacity-80 font-mono">[{{ ch.code }}]</span>
-              </button>
-              <button type="button" @click="selectCustomChannel"
-                      :class="selectedPartnerCode === 'NEW_CHANNEL' ? 'bg-indigo-600 text-white font-bold shadow-2xs' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'"
-                      class="text-xs px-3 py-1.5 rounded-lg transition-all">
-                + 该公司新增全新渠道
               </button>
             </div>
           </div>
@@ -655,101 +601,135 @@
                 <button @click="clearBatchParsed" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-1.5 rounded-lg">
                   ✕ 清空重贴
                 </button>
-                <button @click="saveBatchRoutes" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-1.5 rounded-lg shadow-sm flex items-center gap-1.5 transition-all">
-                  <span>🚀 确认无误，一键全量入库生效 ({{ batchParsedRoutes.length }}条)</span>
+                <button @click="prepareBatchSave" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-1.5 rounded-lg shadow-sm flex items-center gap-1.5 transition-all">
+                  <span>🚀 确认入库与覆盖核对 ({{ batchParsedRoutes.length }}条)</span>
                 </button>
               </div>
             </div>
 
-            <!-- 🎯 智能识别与全量手动校准微调面板 -->
-            <div class="bg-white border-2 border-indigo-200 rounded-xl p-3.5 space-y-2.5 shadow-2xs">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                <div class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                  <span class="text-indigo-600 text-sm">🎯</span>
-                  <span>识别结果全量手动校准面板 (若自动识别有细微偏差，在此修改将即时同步至全部 {{ batchParsedRoutes.length }} 条线路)</span>
-                </div>
-                <span class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">
-                  ✓ 手动微调即时生效
+            <!-- 🛠️ 批量快捷辅助工具栏（可选，仅点击时才对全部生效，绝不乱覆盖各个线路的代码与名称） -->
+            <div class="bg-indigo-50/50 border border-indigo-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-bold text-indigo-950 flex items-center gap-1">
+                  <span>🛠️</span>
+                  <span>可选批量快捷调整：</span>
                 </span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-                <div>
-                  <label class="block font-bold text-slate-700 mb-0.5">服务商名称</label>
-                  <input type="text" v-model="batchCalibration.carrier" @input="syncCalibration" placeholder="如: 云途物流" class="w-full border border-slate-300 rounded px-2 py-1 font-bold bg-white text-slate-800">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-slate-600">统一服务商:</span>
+                  <input type="text" v-model="batchUniformCarrier" placeholder="如: 守务国际" class="border border-slate-300 rounded px-2 py-0.5 text-xs bg-white w-28 font-bold">
+                  <button type="button" @click="applyBatchUniformCarrier" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2 py-0.5 rounded text-[11px] transition-all">
+                    应用全部
+                  </button>
                 </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-0.5">线路 / 产品全称</label>
-                  <input type="text" v-model="batchCalibration.name" @input="syncCalibration" placeholder="如: 云途商派专线（特惠普货）" class="w-full border border-slate-300 rounded px-2 py-1 font-bold bg-white text-slate-800">
-                </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-0.5">产品 / 渠道代码</label>
-                  <input type="text" v-model="batchCalibration.code" @input="syncCalibration" placeholder="如: YTSPTHPH" class="w-full border border-slate-300 rounded px-2 py-1 font-mono font-bold bg-white text-indigo-700">
-                </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-0.5">货物属性</label>
-                  <select v-model="batchCalibration.attribute" @change="syncCalibration" class="w-full border border-slate-300 rounded px-2 py-1 bg-white font-medium">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-slate-600">统一属性:</span>
+                  <select v-model="batchUniformAttr" class="border border-slate-300 rounded px-1.5 py-0.5 text-xs bg-white font-medium">
+                    <option value="">-- 选择属性 --</option>
                     <option v-for="a in attributes" :key="a.id" :value="a.id">{{ a.name }}</option>
                   </select>
+                  <button type="button" @click="applyBatchUniformAttr" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2 py-0.5 rounded text-[11px] transition-all">
+                    应用全部
+                  </button>
                 </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-0.5">覆盖范围 (美国专属)</label>
-                  <select v-model="batchCalibration.coverage_type" @change="syncCalibration" class="w-full border border-slate-300 rounded px-2 py-1 bg-white font-medium">
-                    <option value="nationwide">全美全区统派 (混合派送)</option>
-                    <option value="commercial_zip">核心商派 / 精选邮编</option>
-                    <option value="commercial_plus">商派PLUS / 扩展邮编池</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-0.5">计抛比 (材积系数)</label>
-                  <input type="number" step="100" min="1000" v-model.number="batchCalibration.volumetric_factor" @input="syncCalibration" class="w-full border border-slate-300 rounded px-2 py-1 font-mono font-bold bg-white">
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block font-bold text-slate-700 mb-0.5">走货备注 / 业务提醒</label>
-                  <input type="text" v-model="batchCalibration.remark" @input="syncCalibration" placeholder="如: 仅接内置电池；50G起重等" class="w-full border border-slate-300 rounded px-2 py-1 bg-white">
-                </div>
+              </div>
+              <div class="text-[11px] text-slate-500 font-medium">
+                下方每条线路均可独立微调各自的属性、代码、派送范围与时效
               </div>
             </div>
 
-            <!-- 线路卡片网格 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[420px] overflow-y-auto p-1">
+            <!-- 线路卡片网格（每一张卡片独立微调，保留各自的代码与属性） -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto p-1">
               <div v-for="(br, idx) in batchParsedRoutes" :key="idx" 
-                   class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1.5 hover:border-indigo-300 transition-all shadow-2xs">
-                <div class="flex items-center justify-between">
+                   :class="getMatchingRoute(br) ? 'border-amber-300 bg-amber-50/20' : 'border-emerald-300 bg-emerald-50/20'"
+                   class="bg-white border-2 rounded-xl p-3.5 text-xs space-y-2 hover:shadow-md transition-all">
+                
+                <!-- 卡片顶部行：国家 + 匹配状态标签 + 删除按钮 -->
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                   <div class="font-bold text-slate-900 flex items-center gap-1.5">
                     <span class="text-base">{{ br.flag || '🌐' }}</span>
                     <span>{{ br.country_name }} ({{ br.country }})</span>
                   </div>
-                  <span class="text-[10px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">{{ br.code }}</span>
-                </div>
-                <div class="font-semibold text-slate-800">{{ br.name }}</div>
-                <div class="flex items-center justify-between text-[11px] py-1 border-y border-slate-100">
-                  <div class="text-slate-500 flex items-center gap-2">
-                    <span>时效: {{ br.transit_days }}</span>
-                    <span>限重: {{ br.max_weight }}kg</span>
-                    <span class="font-mono font-bold text-indigo-700 bg-indigo-50 px-1 rounded">➗/{{ br.volumetric_factor || 8000 }}</span>
-                  </div>
-                  <!-- 只有欧盟国家才显示包税/未包税切换开关，非欧盟国家绝不乱显示 -->
-                  <div v-if="isCountryEu(br.country)">
-                    <button type="button" @click="br.is_tax_included = !br.is_tax_included"
-                            :class="br.is_tax_included ? 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200' : 'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200'"
-                            class="border px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer transition-all flex items-center gap-1 shadow-2xs">
-                      <span v-if="br.is_tax_included">🟢 欧盟包税 (免3欧)</span>
-                      <span v-else>🟡 欧盟特惠 (需加3欧)</span>
-                      <span class="text-[9px] text-slate-400 font-normal">切换</span>
+                  <div class="flex items-center gap-1.5">
+                    <span v-if="getMatchingRoute(br)" class="text-[10px] bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded font-bold flex items-center gap-1" :title="'将替换原有线路: ' + getMatchingRoute(br).name">
+                      <span>🔄 将覆盖已有</span>
+                    </span>
+                    <span v-else class="text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded font-bold flex items-center gap-1">
+                      <span>➕ 将全新新增</span>
+                    </span>
+                    <button type="button" @click="removeBatchParsedRoute(idx)" class="text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5 rounded hover:bg-rose-50 transition-all text-xs" title="移除此条不导入">
+                      ✕ 移除
                     </button>
                   </div>
-                  <div v-else>
-                    <span class="text-[10px] bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded font-medium">
-                      🌐 非欧盟 (无3欧税)
-                    </span>
+                </div>
+
+                <!-- 每一条线路独有的微调输入区 -->
+                <div class="space-y-1.5">
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5">服务商名称</label>
+                      <input type="text" v-model="br.carrier" class="w-full border border-slate-300 rounded px-2 py-1 font-bold text-slate-800 bg-white">
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5">渠道/产品代码</label>
+                      <input type="text" v-model="br.code" placeholder="如: P384" class="w-full border border-slate-300 rounded px-2 py-1 font-mono font-bold text-indigo-700 bg-white">
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">线路/产品名称</label>
+                    <input type="text" v-model="br.name" class="w-full border border-slate-300 rounded px-2 py-1 font-semibold text-slate-800 bg-white">
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5">货物属性</label>
+                      <select v-model="br.attribute" class="w-full border border-slate-300 rounded px-1.5 py-1 bg-white font-medium text-[11px]">
+                        <option v-for="a in attributes" :key="a.id" :value="a.id">{{ a.name }}</option>
+                      </select>
+                    </div>
+                    <div v-if="br.country === 'US'">
+                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5">美国派送范围</label>
+                      <select v-model="br.coverage_type" class="w-full border border-slate-300 rounded px-1.5 py-1 bg-white font-medium text-[11px]">
+                        <option value="nationwide">全美全区统派</option>
+                        <option value="commercial_zip">核心商派/精选邮编</option>
+                        <option value="commercial_plus">商派PLUS/扩展邮编</option>
+                      </select>
+                    </div>
+                    <div v-else-if="isCountryEu(br.country)">
+                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5">欧盟关税</label>
+                      <button type="button" @click="br.is_tax_included = !br.is_tax_included"
+                              :class="br.is_tax_included ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-amber-100 text-amber-800 border-amber-300'"
+                              class="w-full border py-1 rounded text-[11px] font-bold cursor-pointer transition-all">
+                        {{ br.is_tax_included ? '🟢 包税(免3欧)' : '🟡 特惠(需加3欧)' }}
+                      </button>
+                    </div>
+                    <div v-else>
+                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5">关税说明</label>
+                      <div class="border border-slate-200 bg-slate-50 rounded px-1.5 py-1 text-[11px] text-slate-500">非欧盟 (免关税)</div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5">参考时效</label>
+                      <input type="text" v-model="br.transit_days" class="w-full border border-slate-300 rounded px-2 py-0.5 text-[11px] bg-white">
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5">计抛比 / 材积系数</label>
+                      <input type="number" step="100" v-model.number="br.volumetric_factor" class="w-full border border-slate-300 rounded px-2 py-0.5 text-[11px] font-mono font-bold bg-white">
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">走货备注 / 提醒</label>
+                    <input type="text" v-model="br.remark" placeholder="如: 适合软包/尾程USPS" class="w-full border border-slate-300 rounded px-2 py-0.5 text-[11px] bg-white">
                   </div>
                 </div>
-                <div v-if="br.remark || br.notes" class="text-[10px] bg-amber-50 text-amber-800 border border-amber-200/80 rounded px-2 py-0.5 flex items-center gap-1">
-                  <span class="font-bold text-amber-900">💬 提醒:</span> {{ br.remark || br.notes }}
-                </div>
-                <div class="bg-slate-50 rounded p-1.5 text-[11px] font-mono text-slate-600 space-y-0.5">
-                  <div class="flex justify-between font-bold text-slate-700 border-b border-slate-200/60 pb-0.5 mb-0.5">
-                    <span>重量段</span>
+
+                <!-- 阶梯价格明细预览 -->
+                <div class="bg-slate-50 rounded-lg p-2 text-[11px] font-mono text-slate-600 space-y-0.5 border border-slate-200/60">
+                  <div class="flex justify-between font-bold text-slate-700 border-b border-slate-200 pb-0.5 mb-0.5">
+                    <span>重量段 (kg)</span>
                     <span>运费/KG + 挂号</span>
                   </div>
                   <div v-for="(t, tIdx) in br.tiers.slice(0, 4)" :key="tIdx" class="flex justify-between">
@@ -757,15 +737,15 @@
                     <span class="font-semibold text-slate-800">{{ t.rate_per_kg }} + {{ t.fixed_fee }}元</span>
                   </div>
                   <div v-if="br.tiers.length > 4" class="text-[10px] text-indigo-600 text-center pt-0.5">
-                    ... 还有 {{ br.tiers.length - 4 }} 个阶梯
+                    ... 还有 {{ br.tiers.length - 4 }} 个阶梯 (共 {{ br.tiers.length }} 阶梯)
                   </div>
                 </div>
+
               </div>
             </div>
           </div>
         </div>
-
-        <!-- --------------------------------------- -->
+<!-- --------------------------------------- -->
         <!-- 模式二：新货代引入与性价比预审沙盘 (核心新功能) -->
         <!-- --------------------------------------- -->
         <div v-show="entryMode === 'sandbox'" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
@@ -1332,6 +1312,141 @@
       </div>
     </div>
 
+    <!-- 弹窗 3: 批量入库差异核对与覆盖确认弹窗 -->
+    <div v-if="showBatchConfirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full p-6 space-y-4 my-8 max-h-[90vh] flex flex-col">
+        <!-- 弹窗标题 -->
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+              <span>📋 线路入库前核对与覆盖确认</span>
+              <span class="text-xs bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full font-bold">
+                待入库共 {{ batchParsedRoutes.length }} 条线路
+              </span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">
+              系统已比对本地已有线路库，请仔细核对以下<strong>覆盖替换明细</strong>与<strong>全新增加入库明细</strong>。确认无误后点击底部按钮入库生效：
+            </p>
+          </div>
+          <button type="button" @click="showBatchConfirmModal = false" class="text-slate-400 hover:text-slate-600 text-xl font-bold p-1">✕</button>
+        </div>
+
+        <!-- 统计指标条 -->
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🔄</span>
+              <div>
+                <div class="font-bold text-amber-900">将覆盖更新已有线路</div>
+                <div class="text-[11px] text-amber-700">代码/国家/属性完全匹配的已有线路</div>
+              </div>
+            </div>
+            <span class="text-xl font-extrabold text-amber-700 font-mono">{{ batchConfirmPlan.overwrites.length }} 条</span>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">➕</span>
+              <div>
+                <div class="font-bold text-emerald-900">将全新增加入库</div>
+                <div class="text-[11px] text-emerald-700">库中暂不存在的全新线路</div>
+              </div>
+            </div>
+            <span class="text-xl font-extrabold text-emerald-700 font-mono">{{ batchConfirmPlan.adds.length }} 条</span>
+          </div>
+        </div>
+
+        <!-- 内容滚动区 -->
+        <div class="overflow-y-auto flex-1 space-y-4 pr-1">
+          <!-- 1. 覆盖更新区 -->
+          <div v-if="batchConfirmPlan.overwrites.length > 0" class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-800 text-xs flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <span>🔄 即将覆盖更新的线路明细 ({{ batchConfirmPlan.overwrites.length }} 条)：</span>
+              </h4>
+              <span class="text-[11px] text-slate-500">可勾选是否允许替换；取消勾选将作为新线路独立新增</span>
+            </div>
+            <div class="space-y-2">
+              <div v-for="(item, idx) in batchConfirmPlan.overwrites" :key="'ow_' + idx"
+                   class="border border-amber-200 bg-amber-50/40 rounded-xl p-3 text-xs space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="flex items-center gap-2 cursor-pointer font-bold text-slate-800">
+                    <input type="checkbox" v-model="item.doOverwrite" class="rounded text-indigo-600 focus:ring-indigo-500">
+                    <span>允许覆盖此线路</span>
+                  </label>
+                  <span class="font-mono text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-bold">
+                    渠道代码: {{ item.newRoute.code || '无代码' }}
+                  </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+                  <!-- 原有线路信息 -->
+                  <div class="bg-white/90 border border-slate-200 rounded-lg p-2 text-slate-600 space-y-1">
+                    <div class="font-bold text-slate-700 flex items-center justify-between">
+                      <span>【原系统已有线路】</span>
+                      <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-mono">{{ item.existingRoute.country }}</span>
+                    </div>
+                    <div>服务商: <strong class="text-slate-800">{{ item.existingRoute.carrier }}</strong></div>
+                    <div>名称: {{ item.existingRoute.name }}</div>
+                    <div>属性: {{ getAttributeName(item.existingRoute.attribute) }} | 计抛: /{{ item.existingRoute.volumetric_factor }}</div>
+                    <div>原有阶梯: <span class="font-mono font-bold">{{ (item.existingRoute.tiers||[]).length }} 个阶梯</span></div>
+                  </div>
+                  <!-- 本次新价格信息 -->
+                  <div class="bg-indigo-50/60 border border-indigo-200 rounded-lg p-2 text-indigo-900 space-y-1">
+                    <div class="font-bold text-indigo-800 flex items-center justify-between">
+                      <span>➔ 【替换为本次新报价】</span>
+                      <span class="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.2 rounded font-mono">{{ item.newRoute.country }}</span>
+                    </div>
+                    <div>服务商: <strong class="text-indigo-900">{{ item.newRoute.carrier }}</strong></div>
+                    <div>名称: {{ item.newRoute.name }}</div>
+                    <div>属性: {{ getAttributeName(item.newRoute.attribute) }} | 计抛: /{{ item.newRoute.volumetric_factor }}</div>
+                    <div>新阶梯数: <span class="font-mono font-bold">{{ (item.newRoute.tiers||[]).length }} 个新阶梯</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 全新增加入库区 -->
+          <div v-if="batchConfirmPlan.adds.length > 0" class="space-y-2">
+            <h4 class="font-bold text-slate-800 text-xs flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span>➕ 即将全新增加入库的线路 ({{ batchConfirmPlan.adds.length }} 条)：</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div v-for="(item, idx) in batchConfirmPlan.adds" :key="'add_' + idx"
+                   class="border border-emerald-200 bg-emerald-50/40 rounded-xl p-3 text-xs space-y-1">
+                <div class="flex items-center justify-between">
+                  <div class="font-bold text-slate-900 flex items-center gap-1">
+                    <span>{{ item.newRoute.flag || '🌐' }}</span>
+                    <span>{{ item.newRoute.country_name }} ({{ item.newRoute.country }})</span>
+                  </div>
+                  <span class="font-mono text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">
+                    {{ item.newRoute.code || '无代码' }}
+                  </span>
+                </div>
+                <div class="font-semibold text-slate-800">{{ item.newRoute.name }}</div>
+                <div class="text-[11px] text-slate-500 flex items-center justify-between">
+                  <span>服务商: <strong>{{ item.newRoute.carrier }}</strong></span>
+                  <span>属性: {{ getAttributeName(item.newRoute.attribute) }}</span>
+                  <span class="font-mono font-bold text-emerald-700">{{ (item.newRoute.tiers||[]).length }} 个阶梯</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 弹窗底部操作按钮 -->
+        <div class="border-t border-slate-100 pt-3 flex items-center justify-between">
+          <button type="button" @click="showBatchConfirmModal = false" class="px-4 py-2 border border-slate-300 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 transition-all">
+            ✕ 返回微调修改
+          </button>
+          <button type="button" @click="executeBatchSave" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shadow-md flex items-center gap-2 transition-all">
+            <span>✅ 确认无误，执行入库生效</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- 核心逻辑脚本 -->
@@ -1368,7 +1483,15 @@
         // 线路与基础数据
         const attributes = ref([]);
         const countries = ref([]);
-        const carriers = ref([]);
+        const carriers = computed(() => {
+          const set = new Set(['云途物流', '万邦速达', '极速国际', '顺丰速运']);
+          if (routes.value && Array.isArray(routes.value)) {
+            routes.value.forEach(r => {
+              if (r && r.carrier) set.add(normalizeCarrier(r.carrier));
+            });
+          }
+          return Array.from(set);
+        });
         const routes = ref([]);
 
         // 快捷国家
@@ -1516,15 +1639,16 @@ JSON 格式规范如下：
 ]
 
 ### 【核心清洗规则】
-1. 服务商与代码保真：严格提炼真实的货代品牌与产品代码。代码中若带有 -ZIP、-14、JS02、THPHR 等是官方代码，务必保留；绝对不可自己胡乱添加 -ECO、-STD、-GEN 等臆想出来的后缀！
-2. 美国商派与全覆盖分类：
+1. 服务商与代码保真：严格提炼真实的货代品牌与产品代码。代码中若带有 -ZIP、-14、JS02、THPHR、P384 等是官方代码，务必保留；绝对不可自己胡乱添加 -ECO、-STD、-GEN 等臆想出来的后缀！
+2. 保持各线路独立性：若一张报价表包含多个不同商品属性（如普货、带电、敏感、仿牌、软包、纸箱等）或不同渠道代码，必须作为数组中多条独立的线路对象输出，每条线路保留自己真实的 name、code、attribute 和 tiers，切勿合并或覆盖成同一条！
+3. 美国商派与全覆盖分类：
    - 名称或代码含有“精选邮编”、“商派”、“部分邮编”、“ZIP”等 -> coverage_type: "commercial_zip"
    - 含有“PLUS”、“ZIP-14”、“扩区”等 -> coverage_type: "commercial_plus"
    - 普通专线挂号、JS11或全美覆盖 -> coverage_type: "nationwide"
-3. 欧盟包税识别：
+4. 欧盟包税识别：
    - 含有“包税”、“免税”、“DDP”、“双清”、“欧盟BS”、“一口价”等 -> is_tax_included: true
    - 普通挂号/特惠无包税字样 -> is_tax_included: false
-4. 阶梯标准化：
+5. 阶梯标准化：
    - 将 0.1<W≤0.2、0.101-0.2KG 统一提取为 min_w: 0.1, max_w: 0.2；
    - 运费/KG提取为 rate_per_kg，操作费/挂号费/处理费提取为 fixed_fee；
    - 包含“50G起重”、“30G起重”时，将 min_bill_w 设为 0.05 或 0.03，并在首个阶梯生效。`;
@@ -1537,6 +1661,156 @@ JSON 格式规范如下：
         });
 
         const showGeminiGuide = ref(false);
+        // 批量导入确认弹窗与快捷调整状态
+        const showBatchConfirmModal = ref(false);
+        const batchConfirmPlan = ref({ overwrites: [], adds: [] });
+        const batchUniformCarrier = ref('');
+        const batchUniformAttr = ref('');
+
+        const getMatchingRoute = (r) => {
+          if (!r) return null;
+          return routes.value.find(item => isSameRoute(item, r)) || null;
+        };
+
+        const removeBatchParsedRoute = (idx) => {
+          batchParsedRoutes.value.splice(idx, 1);
+        };
+
+        const applyBatchUniformCarrier = () => {
+          const c = batchUniformCarrier.value.trim();
+          if (!c) {
+            alert('请输入要统一指定的服务商名称！');
+            return;
+          }
+          const norm = normalizeCarrier(c);
+          batchParsedRoutes.value.forEach(r => {
+            r.carrier = norm;
+          });
+          alert(`已将当前全部 ${batchParsedRoutes.value.length} 条线路的服务商统一调整为: ${norm}`);
+        };
+
+        const applyBatchUniformAttr = () => {
+          const a = batchUniformAttr.value;
+          if (!a) {
+            alert('请先选择要统一指定的商品属性！');
+            return;
+          }
+          batchParsedRoutes.value.forEach(r => {
+            r.attribute = a;
+          });
+          alert(`已将当前全部 ${batchParsedRoutes.value.length} 条线路的货物属性统一调整为: ${getAttributeName(a)}`);
+        };
+
+        const prepareBatchSave = () => {
+          if (batchParsedRoutes.value.length === 0) {
+            alert('请先粘贴并成功解析报价表格！');
+            return;
+          }
+
+          const overwrites = [];
+          const adds = [];
+
+          batchParsedRoutes.value.forEach(r => {
+            r.carrier = normalizeCarrier(r.carrier || batchCarrier.value || '其他货代');
+            const match = getMatchingRoute(r);
+            if (match) {
+              overwrites.push({
+                newRoute: r,
+                existingRoute: match,
+                doOverwrite: true
+              });
+            } else {
+              adds.push({
+                newRoute: r
+              });
+            }
+          });
+
+          batchConfirmPlan.value = { overwrites, adds };
+          showBatchConfirmModal.value = true;
+        };
+
+        const executeBatchSave = () => {
+          if (batchParsedRoutes.value.length === 0) return;
+
+          let updatedCount = 0;
+          let addedCount = 0;
+
+          // 1. 执行覆盖更新
+          batchConfirmPlan.value.overwrites.forEach(item => {
+            const newR = item.newRoute;
+            const existing = item.existingRoute;
+            const routeObj = {
+              id: existing.id,
+              carrier: normalizeCarrier(newR.carrier),
+              name: newR.name,
+              code: newR.code,
+              country: newR.country,
+              attribute: newR.attribute,
+              coverage_type: newR.coverage_type,
+              is_tax_included: newR.is_tax_included,
+              transit_days: newR.transit_days,
+              max_weight: newR.max_weight,
+              max_dimensions: newR.max_dimensions,
+              volumetric_factor: newR.volumetric_factor || 8000,
+              remark: newR.remark || '',
+              notes: newR.notes || newR.remark || '',
+              tiers: JSON.parse(JSON.stringify(newR.tiers))
+            };
+
+            if (item.doOverwrite) {
+              const idx = routes.value.findIndex(r => r.id === existing.id);
+              if (idx !== -1) {
+                routes.value[idx] = routeObj;
+                updatedCount++;
+              } else {
+                routes.value.unshift(routeObj);
+                addedCount++;
+              }
+            } else {
+              // 用户取消覆盖，作为新线路独立入库
+              routeObj.id = `custom_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+              routes.value.unshift(routeObj);
+              addedCount++;
+            }
+          });
+
+          // 2. 执行全新增加入库
+          batchConfirmPlan.value.adds.forEach(item => {
+            const newR = item.newRoute;
+            const routeObj = {
+              id: `custom_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+              carrier: normalizeCarrier(newR.carrier),
+              name: newR.name,
+              code: newR.code,
+              country: newR.country,
+              attribute: newR.attribute,
+              coverage_type: newR.coverage_type,
+              is_tax_included: newR.is_tax_included,
+              transit_days: newR.transit_days,
+              max_weight: newR.max_weight,
+              max_dimensions: newR.max_dimensions,
+              volumetric_factor: newR.volumetric_factor || 8000,
+              remark: newR.remark || '',
+              notes: newR.notes || newR.remark || '',
+              tiers: JSON.parse(JSON.stringify(newR.tiers))
+            };
+            routes.value.unshift(routeObj);
+            addedCount++;
+          });
+
+          // 3. 安全二次排重与数据保存
+          const { cleaned } = deduplicateRoutes(routes.value);
+          routes.value = cleaned;
+
+          saveToStorage();
+          showBatchConfirmModal.value = false;
+
+          alert(`🎉 批量导入大功告成！\n\n已成功覆盖更新 ${updatedCount} 条已有线路，全新入库 ${addedCount} 条全新线路。\n系统已自动完成查重与安全清洗。当前共有 ${routes.value.length} 条健康有效线路！`);
+          batchParsedRoutes.value = [];
+          batchPasteText.value = '';
+        };
+
         const batchCalibration = ref({
           carrier: '云途物流',
           name: '',
@@ -1811,7 +2085,7 @@ JSON 格式规范如下：
 
           attributes.value = userAttributes || JSON.parse(JSON.stringify(SEED_DATA.attributes));
           countries.value = userCountries || JSON.parse(JSON.stringify(SEED_DATA.countries));
-          carriers.value = ['云途物流', '万邦速达', '极速国际', '顺丰速运'];
+          // carriers is now dynamic computed
 
           for (const sc of SEED_DATA.countries) {
             if (!countries.value.some(c => c.code === sc.code)) {
@@ -2641,9 +2915,7 @@ JSON 格式规范如下：
           }
 
           const normCarrier = normalizeCarrier(sandboxCarrier.value.trim());
-          if (!carriers.value.includes(normCarrier)) {
-            carriers.value.push(normCarrier);
-          }
+          // carriers is now dynamic computed
 
           let added = 0;
           let updated = 0;
@@ -2776,17 +3048,6 @@ JSON 格式规范如下：
 
           if (isJson && jsonRoutes && jsonRoutes.length > 0) {
             batchParsedRoutes.value = jsonRoutes;
-            const first = jsonRoutes[0];
-            batchCalibration.value = {
-              carrier: first.carrier,
-              name: first.name,
-              code: first.code,
-              attribute: first.attribute,
-              coverage_type: first.coverage_type,
-              volumetric_factor: first.volumetric_factor || 8000,
-              is_tax_included: first.is_tax_included,
-              remark: first.remark || ''
-            };
             return;
           }
 
@@ -2807,17 +3068,6 @@ JSON 格式规范如下：
           }
 
           batchParsedRoutes.value = results;
-          const first = results[0];
-          batchCalibration.value = {
-            carrier: first.carrier,
-            name: first.name,
-            code: first.code,
-            attribute: first.attribute,
-            coverage_type: first.coverage_type,
-            volumetric_factor: first.volumetric_factor || 8000,
-            is_tax_included: first.is_tax_included,
-            remark: first.remark || ''
-          };
         };
         const saveBatchRoutes = () => {
           if (batchParsedRoutes.value.length === 0) return;
@@ -3219,7 +3469,7 @@ JSON 格式规范如下：
               if (data.routes && data.attributes) {
                 attributes.value = data.attributes;
                 countries.value = data.countries;
-                carriers.value = data.carriers;
+                // carriers is now dynamic computed
                 routes.value = data.routes;
                 saveToStorage();
                 alert('数据恢复成功！');
@@ -3388,6 +3638,16 @@ JSON 格式规范如下：
           clearBatchParsed,
           parseBatchMasterTable,
           saveBatchRoutes,
+          showBatchConfirmModal,
+          batchConfirmPlan,
+          prepareBatchSave,
+          executeBatchSave,
+          removeBatchParsedRoute,
+          getMatchingRoute,
+          batchUniformCarrier,
+          batchUniformAttr,
+          applyBatchUniformCarrier,
+          applyBatchUniformAttr,
           manualDeduplicate,
           manageFilterCountry,
           manageFilterCarrier,
