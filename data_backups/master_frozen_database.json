@@ -481,6 +481,3782 @@
   ],
   "routes": [
     {
+      "id": "custom_1792656344818_dwbv4",
+      "carrier": "万邦速达",
+      "name": "万邦速达特敏专线B",
+      "code": "WBSLHC",
+      "country": "DE",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "6--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 53,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.3,
+          "rate_per_kg": 58,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 58,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 58,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 60,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 60,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656344817_ncjbc",
+      "carrier": "万邦速达",
+      "name": "万邦速达特敏专线B",
+      "code": "WBSLHC",
+      "country": "IT",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "7--9",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 56,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 56,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 56,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 5,
+          "rate_per_kg": 56,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656344817_gd99x",
+      "carrier": "万邦速达",
+      "name": "万邦速达特敏专线B",
+      "code": "WBSLHC",
+      "country": "CA",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "9--12",
+      "max_weight": 30,
+      "max_dimensions": "60*50*40cm",
+      "volumetric_factor": 8000,
+      "remark": "尾程为UNI",
+      "notes": "尾程为UNI",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 30,
+          "rate_per_kg": 100,
+          "fixed_fee": 35,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656344816_dh61z",
+      "carrier": "万邦速达",
+      "name": "万邦速达特敏专线B",
+      "code": "WBSLHC",
+      "country": "CH",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "7--11",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "尾程纯DPD",
+      "notes": "尾程纯DPD",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 146,
+          "fixed_fee": 35,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.2,
+          "rate_per_kg": 131,
+          "fixed_fee": 30,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.5,
+          "rate_per_kg": 116,
+          "fixed_fee": 30,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 5,
+          "rate_per_kg": 86,
+          "fixed_fee": 28,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656344814_zxzun",
+      "carrier": "万邦速达",
+      "name": "万邦速达特敏专线B",
+      "code": "WBSLHC",
+      "country": "FR",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "7--9",
+      "max_weight": 2,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 2,
+          "rate_per_kg": 60,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656344810_505bf",
+      "carrier": "万邦速达",
+      "name": "万邦速达特敏专线B",
+      "code": "WBSLHC",
+      "country": "UK",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6--8",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "notes": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 53,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 54,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 54,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 55,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 56,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656267810_mr9bh",
+      "carrier": "万邦速达",
+      "name": "万邦速达特敏专线A",
+      "code": "HSSLR",
+      "country": "UK",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6--8",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "notes": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 47,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 50,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 51,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 52,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 54,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656214899_5x4ae",
+      "carrier": "万邦速达",
+      "name": "万邦速达-MUSLR",
+      "code": "MUSLR",
+      "country": "JP",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "4-6",
+      "max_weight": 10,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 10,
+          "rate_per_kg": 16,
+          "fixed_fee": 29,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656214899_hrtn1",
+      "carrier": "万邦速达",
+      "name": "万邦速达-MUSLR",
+      "code": "MUSLR",
+      "country": "CH",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "7--11",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "尾程纯DPD",
+      "notes": "尾程纯DPD",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 135,
+          "fixed_fee": 30,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.2,
+          "rate_per_kg": 137,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.5,
+          "rate_per_kg": 105,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 90,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 5,
+          "rate_per_kg": 85,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656214898_hs6al",
+      "carrier": "万邦速达",
+      "name": "万邦速达-MUSLR",
+      "code": "MUSLR",
+      "country": "ES",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "7--9",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 42,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 42,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 42,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 43,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 43,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656214898_hco3e",
+      "carrier": "万邦速达",
+      "name": "万邦速达-MUSLR",
+      "code": "MUSLR",
+      "country": "IT",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "7--9",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 51,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 51,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 53,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 5,
+          "rate_per_kg": 53,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656214897_s8piw",
+      "carrier": "万邦速达",
+      "name": "万邦速达-MUSLR",
+      "code": "MUSLR",
+      "country": "FR",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "7--9",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm MIN SIZE: 16cm*11cm*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.2,
+          "rate_per_kg": 55,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.4,
+          "rate_per_kg": 55,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.401,
+          "max_w": 1,
+          "rate_per_kg": 54,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 54,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 53,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656214896_yik0m",
+      "carrier": "万邦速达",
+      "name": "万邦速达-MUSLR",
+      "code": "MUSLR",
+      "country": "DE",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "6--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm MIN SIZE: 15cm*11cm*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 45,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.3,
+          "rate_per_kg": 50,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 50,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 50,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 52,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 52,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656214894_21mqz",
+      "carrier": "万邦速达",
+      "name": "万邦速达-MUSLR",
+      "code": "MUSLR",
+      "country": "UK",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6--8",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "notes": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 43,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 46,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 47,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 48,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 50,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656214892_mrifx",
+      "carrier": "万邦速达",
+      "name": "万邦速达-MUSLR",
+      "code": "MUSLR",
+      "country": "US",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "9--12",
+      "max_weight": 30,
+      "max_dimensions": "55cm*45cm*40cm Min size:15*10",
+      "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 119,
+          "fixed_fee": 23,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.2,
+          "rate_per_kg": 119,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.3,
+          "rate_per_kg": 114,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.45,
+          "rate_per_kg": 114,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.451,
+          "max_w": 0.7,
+          "rate_per_kg": 110,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.701,
+          "max_w": 2,
+          "rate_per_kg": 110,
+          "fixed_fee": 12,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 101,
+          "fixed_fee": 12,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174315_7kob8",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "NZ",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8--10",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 93,
+          "fixed_fee": 29,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 93,
+          "fixed_fee": 29,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 93,
+          "fixed_fee": 29,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174315_e9fip",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "AU",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "5--8",
+      "max_weight": 20,
+      "max_dimensions": "L≤ 60cm， 长+宽+高≤140cm L*W*H＜250000cm³",
+      "volumetric_factor": 8000,
+      "remark": "50G起重 1区报价",
+      "notes": "50G起重 1区报价",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 60,
+          "fixed_fee": 24,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 60,
+          "fixed_fee": 24,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 60,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 60,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 60,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 66,
+          "fixed_fee": 29,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 66,
+          "fixed_fee": 29,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 66,
+          "fixed_fee": 29,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 66,
+          "fixed_fee": 27,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 66,
+          "fixed_fee": 27,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 80,
+          "fixed_fee": 50,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 80,
+          "fixed_fee": 50,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 80,
+          "fixed_fee": 60,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 80,
+          "fixed_fee": 60,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 80,
+          "fixed_fee": 60,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 88,
+          "fixed_fee": 60,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 88,
+          "fixed_fee": 60,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 96,
+          "fixed_fee": 85,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 94,
+          "fixed_fee": 85,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 94,
+          "fixed_fee": 85,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174314_ybnu1",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "CH",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "7--11",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "尾程纯DPD",
+      "notes": "尾程纯DPD",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 136,
+          "fixed_fee": 30,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.2,
+          "rate_per_kg": 138,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.5,
+          "rate_per_kg": 115,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 77,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 5,
+          "rate_per_kg": 75,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 5.001,
+          "max_w": 30,
+          "rate_per_kg": 65,
+          "fixed_fee": 15,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174314_fc4bg",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "GR",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "10--12",
+      "max_weight": 10,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 58,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 10,
+          "rate_per_kg": 58,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174313_3wckv",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "NL",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 64,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 63,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 56,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 5,
+          "rate_per_kg": 53,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 5.001,
+          "max_w": 30,
+          "rate_per_kg": 53,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174313_i7j91",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "MX",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-12",
+      "max_weight": 10,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.2,
+          "rate_per_kg": 105,
+          "fixed_fee": 23,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.5,
+          "rate_per_kg": 110,
+          "fixed_fee": 23,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 119,
+          "fixed_fee": 23,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 10,
+          "rate_per_kg": 123,
+          "fixed_fee": 23,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174313_pbmi0",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "CA",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "9--12",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.15,
+          "rate_per_kg": 66,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.151,
+          "max_w": 0.45,
+          "rate_per_kg": 66,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.451,
+          "max_w": 0.75,
+          "rate_per_kg": 74,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.751,
+          "max_w": 1,
+          "rate_per_kg": 74,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 3,
+          "rate_per_kg": 77,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 3.001,
+          "max_w": 30,
+          "rate_per_kg": 77,
+          "fixed_fee": 23,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174312_i4nkt",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "ES",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "7--9",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 43,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 43,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 43,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 44,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 44,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174312_6cs6j",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "IT",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "7--9",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 52,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 52,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 54,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 5,
+          "rate_per_kg": 54,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174312_bthuz",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "FR",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "7--9",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm MIN SIZE: 16cm*11cm*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.2,
+          "rate_per_kg": 56,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.4,
+          "rate_per_kg": 56,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.401,
+          "max_w": 1,
+          "rate_per_kg": 55,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 55,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 54,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174312_x5xny",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "DE",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "6--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm MIN SIZE: 15cm*11cm*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 48,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.3,
+          "rate_per_kg": 53,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 53,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 53,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 55,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 55,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792656174310_o1anf",
+      "carrier": "万邦速达",
+      "name": "万邦速达-ECSLR",
+      "code": "ECSLR",
+      "country": "UK",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6--8",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "notes": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 45,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 48,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 49,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 50,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 52,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655783897_ngagc",
+      "carrier": "万邦速达",
+      "name": "ECSLR",
+      "code": "ECSLR",
+      "country": "US",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "9--12",
+      "max_weight": 30,
+      "max_dimensions": "55cm*45cm*40cm Min size:15*10",
+      "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 121,
+          "fixed_fee": 23,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.2,
+          "rate_per_kg": 121,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.3,
+          "rate_per_kg": 116,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.45,
+          "rate_per_kg": 116,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.451,
+          "max_w": 0.7,
+          "rate_per_kg": 112,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.701,
+          "max_w": 2,
+          "rate_per_kg": 112,
+          "fixed_fee": 12,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 103,
+          "fixed_fee": 12,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655632256_pnlgl",
+      "carrier": "万邦速达",
+      "name": "万邦服装专线普货",
+      "code": "WBPHFZ",
+      "country": "PT",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "10--12",
+      "max_weight": 30,
+      "max_dimensions": "L<60cm L+W+H<=90cm",
+      "volumetric_factor": 18000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 41,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 39,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 39,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655632255_tcs02",
+      "carrier": "万邦速达",
+      "name": "万邦服装专线普货",
+      "code": "WBPHFZ",
+      "country": "ES",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 18000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 36,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 36,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 36,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 37,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 37,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655632255_dujgd",
+      "carrier": "万邦速达",
+      "name": "万邦服装专线普货",
+      "code": "WBPHFZ",
+      "country": "IT",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 18000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 39,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 41,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 42,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 5,
+          "rate_per_kg": 42,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655632254_avy1h",
+      "carrier": "万邦速达",
+      "name": "万邦服装专线普货",
+      "code": "WBPHFZ",
+      "country": "FR",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "6--11",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 18000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.2,
+          "rate_per_kg": 47,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.4,
+          "rate_per_kg": 47,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.401,
+          "max_w": 1,
+          "rate_per_kg": 46,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 46,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 45,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655632252_nc5em",
+      "carrier": "万邦速达",
+      "name": "万邦服装专线普货",
+      "code": "WBPHFZ",
+      "country": "DE",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "6--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 18000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 34,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.3,
+          "rate_per_kg": 36,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 36,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 38,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 42,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 42,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655632250_ozwzp",
+      "carrier": "万邦速达",
+      "name": "万邦服装专线普货",
+      "code": "WBPHFZ",
+      "country": "UK",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "7--10",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 18000,
+      "remark": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "notes": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 34,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 36,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 38,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 39,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 40,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655497577_95jfm",
+      "carrier": "云途物流",
+      "name": "西班牙快线化妆品",
+      "code": "MUEXP",
+      "country": "ES",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "5--8",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 47,
+          "fixed_fee": 19,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 47,
+          "fixed_fee": 19,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 47,
+          "fixed_fee": 19,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 47,
+          "fixed_fee": 19,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655497576_f0ae5",
+      "carrier": "云途物流",
+      "name": "意大利快线化妆品",
+      "code": "MUEXP",
+      "country": "IT",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "5--7",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 53,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 53,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 55,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 5,
+          "rate_per_kg": 55,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655497574_gdsou",
+      "carrier": "云途物流",
+      "name": "法国快线化妆品",
+      "code": "MUEXP",
+      "country": "FR",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "4--7",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "默认尾程Colissimo或可指定Colisprive",
+      "notes": "默认尾程Colissimo或可指定Colisprive",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 67,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 1,
+          "rate_per_kg": 67,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 67,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 67,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655497573_kadbp",
+      "carrier": "云途物流",
+      "name": "德国快线化妆品",
+      "code": "MUEXP",
+      "country": "DE",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "5--7",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "尾程Hermes",
+      "notes": "尾程Hermes",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 60,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.3,
+          "rate_per_kg": 60,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 60,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 60,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 60,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 60,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655497571_c9n58",
+      "carrier": "云途物流",
+      "name": "英国快线化妆品",
+      "code": "MUEXP",
+      "country": "UK",
+      "attribute": "cosmetics",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "4--6",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "尾程Evri; 偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "notes": "尾程Evri; 偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 62,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 1,
+          "rate_per_kg": 67,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 71,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 73,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429199_6l96w",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "NZ",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 66,
+          "fixed_fee": 26,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 66,
+          "fixed_fee": 26,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 66,
+          "fixed_fee": 26,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429199_8nrnn",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "BR",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "15-25",
+      "max_weight": 20,
+      "max_dimensions": "L<=60cm L+W+H<=90cm",
+      "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.2,
+          "rate_per_kg": 101,
+          "fixed_fee": 46,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.5,
+          "rate_per_kg": 101,
+          "fixed_fee": 47,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 101,
+          "fixed_fee": 47,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 101,
+          "fixed_fee": 50,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429198_76drc",
+      "carrier": "云途物流",
+      "name": "万邦澳洲邮编专线普货",
+      "code": "EUSLPHR-ZIP",
+      "country": "AU",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "5--8",
+      "max_weight": 20,
+      "max_dimensions": "L≤ 60cm， 长+宽+高≤140cm L*W*H＜250000cm³",
+      "volumetric_factor": 8000,
+      "remark": "50G起重 1区报价 尾程：澳洲邮政",
+      "notes": "50G起重 1区报价 尾程：澳洲邮政",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 30,
+          "fixed_fee": 24,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 30,
+          "fixed_fee": 24,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 30,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 33,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 33,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 38,
+          "fixed_fee": 36,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 38,
+          "fixed_fee": 36,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 39,
+          "fixed_fee": 38,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 39,
+          "fixed_fee": 38,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 39,
+          "fixed_fee": 38,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 50,
+          "fixed_fee": 55,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 50,
+          "fixed_fee": 55,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 55,
+          "fixed_fee": 78,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 55,
+          "fixed_fee": 79,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 60,
+          "fixed_fee": 100,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 55,
+          "fixed_fee": 65,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 55,
+          "fixed_fee": 65,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 88,
+          "fixed_fee": 105,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 88,
+          "fixed_fee": 105,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 88,
+          "fixed_fee": 105,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429197_a4ie4",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "AU",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "5--8",
+      "max_weight": 20,
+      "max_dimensions": "L≤ 60cm， 长+宽+高≤140cm L*W*H＜250000cm³",
+      "volumetric_factor": 8000,
+      "remark": "50G起重 1区报价",
+      "notes": "50G起重 1区报价",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 36,
+          "fixed_fee": 24,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 36,
+          "fixed_fee": 24,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 40,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 40,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 41,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 45,
+          "fixed_fee": 30,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 45,
+          "fixed_fee": 30,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 45,
+          "fixed_fee": 30,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 45,
+          "fixed_fee": 30,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 45,
+          "fixed_fee": 30,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 63,
+          "fixed_fee": 52,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 63,
+          "fixed_fee": 52,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 63,
+          "fixed_fee": 62,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 63,
+          "fixed_fee": 62,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 63,
+          "fixed_fee": 62,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 70,
+          "fixed_fee": 60,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 70,
+          "fixed_fee": 60,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 81,
+          "fixed_fee": 85,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 81,
+          "fixed_fee": 85,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 81,
+          "fixed_fee": 85,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429197_4qwja",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "IS",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12--15",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm L+W+H<=90cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 141,
+          "fixed_fee": 35,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 141,
+          "fixed_fee": 35,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429196_d231o",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "CY",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "12--15",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm L+W+H<=90cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 115,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 115,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429196_89iih",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "MT",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "12--15",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm L+W+H<=90cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 135,
+          "fixed_fee": 30,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 125,
+          "fixed_fee": 30,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429196_gxcyu",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "EE",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 10,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 83,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 10,
+          "rate_per_kg": 81,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429195_szqpz",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "NO",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12--15",
+      "max_weight": 5,
+      "max_dimensions": "L<60cm L+W+H<=90cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 94,
+          "fixed_fee": 32,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 90,
+          "fixed_fee": 32,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 5,
+          "rate_per_kg": 90,
+          "fixed_fee": 32,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429195_suqwm",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "CH",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "7--11",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "尾程纯DPD",
+      "notes": "尾程纯DPD",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 128,
+          "fixed_fee": 30,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.2,
+          "rate_per_kg": 130,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.5,
+          "rate_per_kg": 97,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 80,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 5,
+          "rate_per_kg": 72,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 5.001,
+          "max_w": 30,
+          "rate_per_kg": 58,
+          "fixed_fee": 14,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429194_gk1ja",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "GR",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "12--15",
+      "max_weight": 10,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 53,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 10,
+          "rate_per_kg": 53,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429194_jfryt",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "IE",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 25,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 57,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 25,
+          "rate_per_kg": 52,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429193_a5gtp",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "SE",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 20,
+      "max_dimensions": "L<60cm L+W+H<=90cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 65,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 69,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 71,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 71,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429193_3jkus",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "DK",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "10--12",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 88,
+          "fixed_fee": 36,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 1,
+          "rate_per_kg": 86,
+          "fixed_fee": 36,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 20,
+          "rate_per_kg": 78,
+          "fixed_fee": 30,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429192_yc9r4",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "RO",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "10--12",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 47,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 30,
+          "rate_per_kg": 47,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429192_oydvt",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "BG",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "10--12",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 72,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 30,
+          "rate_per_kg": 53,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429191_36hul",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "SI",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "10--12",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm L+W+H<=90cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 45,
+          "fixed_fee": 26,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 55,
+          "fixed_fee": 26,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429191_d3l0i",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "LV",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "10--12",
+      "max_weight": 10,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 79,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 10,
+          "rate_per_kg": 77,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429190_0yx87",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "LU",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm L+W+H<=90cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 91,
+          "fixed_fee": 30,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 86,
+          "fixed_fee": 28,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429190_8zorg",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "LT",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 10,
+      "max_dimensions": "L≤60cm W≤58cm H≤36cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 88,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 10,
+          "rate_per_kg": 79,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429189_qxq5d",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "HR",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm L+W+H<=90cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 52,
+          "fixed_fee": 26,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 52,
+          "fixed_fee": 26,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429189_ttvdo",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "FI",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 10,
+      "max_dimensions": "58*40*36cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 109,
+          "fixed_fee": 32,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 10,
+          "rate_per_kg": 93,
+          "fixed_fee": 32,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429188_8ntxd",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "HU",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--10",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 35,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 20,
+          "rate_per_kg": 41,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429188_sbbo6",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "SK",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 51,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 30,
+          "rate_per_kg": 51,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429187_pg90i",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "CZ",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 54,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 30,
+          "rate_per_kg": 50,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429187_nldaw",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "AT",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 68,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 30,
+          "rate_per_kg": 54,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429187_5o7dq",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "NL",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 55,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 54,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 47,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 5,
+          "rate_per_kg": 44,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 5.001,
+          "max_w": 30,
+          "rate_per_kg": 44,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429186_aiij8",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "BE",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 93,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.5,
+          "rate_per_kg": 81,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 67,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 67,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429185_43vry",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "PT",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "10--12",
+      "max_weight": 30,
+      "max_dimensions": "L<60cm L+W+H<=90cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 43,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 2,
+          "rate_per_kg": 41,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 41,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429185_j9qsp",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "PL",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "10-12",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.2,
+          "rate_per_kg": 71,
+          "fixed_fee": 12,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 2,
+          "rate_per_kg": 49,
+          "fixed_fee": 15,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 49,
+          "fixed_fee": 15,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429183_l273p",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "CA",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "9--12",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.15,
+          "rate_per_kg": 48,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.151,
+          "max_w": 0.45,
+          "rate_per_kg": 50,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.451,
+          "max_w": 0.75,
+          "rate_per_kg": 60,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.751,
+          "max_w": 1,
+          "rate_per_kg": 60,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 3,
+          "rate_per_kg": 65,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 3.001,
+          "max_w": 30,
+          "rate_per_kg": 65,
+          "fixed_fee": 23,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429182_9f0ao",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "ES",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 38,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.251,
+          "max_w": 0.5,
+          "rate_per_kg": 38,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 38,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 39,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 39,
+          "fixed_fee": 18,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429181_sna6o",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "IT",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8--12",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 41,
+          "fixed_fee": 25,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 43,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 44,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 5,
+          "rate_per_kg": 44,
+          "fixed_fee": 24,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429180_wfxt3",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "FR",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "6--11",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.2,
+          "rate_per_kg": 50,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.4,
+          "rate_per_kg": 50,
+          "fixed_fee": 20,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.401,
+          "max_w": 1,
+          "rate_per_kg": 49,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 49,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 48,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429179_vqr2x",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "DE",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "6--10",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 37,
+          "fixed_fee": 21,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.3,
+          "rate_per_kg": 39,
+          "fixed_fee": 22,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 39,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 41,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 45,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 30,
+          "rate_per_kg": 45,
+          "fixed_fee": 23,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429178_5tsae",
+      "carrier": "云途物流",
+      "name": "万邦专线挂号普货",
+      "code": "EUSLPHR",
+      "country": "UK",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "7--10",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "notes": "偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 38,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.5,
+          "rate_per_kg": 40,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 0.501,
+          "max_w": 1,
+          "rate_per_kg": 42,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 1.001,
+          "max_w": 2,
+          "rate_per_kg": 43,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        },
+        {
+          "min_w": 2.001,
+          "max_w": 20,
+          "rate_per_kg": 44,
+          "fixed_fee": 16,
+          "min_bill_w": 0.03
+        }
+      ]
+    },
+    {
+      "id": "custom_1792655429172_gwpcf",
+      "carrier": "云途物流",
+      "name": "美国专线普货",
+      "code": "USPHSLR",
+      "country": "US",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "9--12",
+      "max_weight": 30,
+      "max_dimensions": "55cm*45cm*40cm",
+      "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 99,
+          "fixed_fee": 23,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.101,
+          "max_w": 0.2,
+          "rate_per_kg": 99,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.201,
+          "max_w": 0.3,
+          "rate_per_kg": 100,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.301,
+          "max_w": 0.45,
+          "rate_per_kg": 100,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.451,
+          "max_w": 0.7,
+          "rate_per_kg": 100,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.701,
+          "max_w": 3,
+          "rate_per_kg": 98,
+          "fixed_fee": 12,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 3.001,
+          "max_w": 30,
+          "rate_per_kg": 98,
+          "fixed_fee": 12,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
       "id": "custom_1792647887391_5fl7m",
       "carrier": "极速国际",
       "name": "JS02-敏感货",
@@ -15129,36 +18905,38 @@
       "attribute": "clothing",
       "coverage_type": "nationwide",
       "is_tax_included": true,
-      "transit_days": "9-12工作日",
+      "transit_days": "9--12",
       "max_weight": 30,
-      "max_dimensions": "55*45*40cm",
+      "max_dimensions": "55cm*45cm*40cm",
       "volumetric_factor": 18000,
+      "remark": "50G起重",
+      "notes": "50G起重",
       "tiers": [
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 88,
+          "rate_per_kg": 80,
           "fixed_fee": 23,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.101,
           "max_w": 0.2,
-          "rate_per_kg": 88,
+          "rate_per_kg": 90,
           "fixed_fee": 21,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.201,
           "max_w": 0.3,
-          "rate_per_kg": 87,
+          "rate_per_kg": 90,
           "fixed_fee": 19,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.301,
           "max_w": 0.45,
-          "rate_per_kg": 87,
+          "rate_per_kg": 90,
           "fixed_fee": 19,
           "min_bill_w": 0.05
         },
@@ -15172,87 +18950,85 @@
         {
           "min_w": 0.701,
           "max_w": 3,
-          "rate_per_kg": 85,
+          "rate_per_kg": 87,
           "fixed_fee": 12,
           "min_bill_w": 0.05
         },
         {
           "min_w": 3.001,
           "max_w": 30,
-          "rate_per_kg": 85,
+          "rate_per_kg": 87,
           "fixed_fee": 12,
           "min_bill_w": 0.05
         }
-      ],
-      "notes": "全美服装专线，软包装3倍免泡，计抛18000",
-      "remark": "全美服装专线，软包装3倍免泡，计抛18000"
+      ]
     },
     {
       "id": "wb_us_ecslr_nationwide",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达-ECSLR",
       "code": "ECSLR",
       "country": "US",
       "attribute": "sensitive",
       "coverage_type": "nationwide",
       "is_tax_included": true,
-      "transit_days": "9-12工作日",
+      "transit_days": "9--12",
       "max_weight": 30,
-      "max_dimensions": "55*45*40cm",
+      "max_dimensions": "55cm*45cm*40cm Min size:15*10",
       "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
       "tiers": [
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 108,
+          "rate_per_kg": 121,
           "fixed_fee": 23,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.101,
           "max_w": 0.2,
-          "rate_per_kg": 108,
+          "rate_per_kg": 121,
           "fixed_fee": 21,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.201,
           "max_w": 0.3,
-          "rate_per_kg": 103,
+          "rate_per_kg": 116,
           "fixed_fee": 19,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.301,
           "max_w": 0.45,
-          "rate_per_kg": 103,
+          "rate_per_kg": 116,
           "fixed_fee": 19,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.451,
           "max_w": 0.7,
-          "rate_per_kg": 99,
+          "rate_per_kg": 112,
           "fixed_fee": 19,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.701,
           "max_w": 2,
-          "rate_per_kg": 99,
+          "rate_per_kg": 112,
           "fixed_fee": 12,
           "min_bill_w": 0.05
         },
         {
           "min_w": 2.001,
           "max_w": 30,
-          "rate_per_kg": 90,
+          "rate_per_kg": 103,
           "fixed_fee": 12,
           "min_bill_w": 0.05
         }
-      ],
-      "notes": "全美敏感专线",
-      "remark": "全美敏感专线"
+      ]
     },
     {
       "id": "wb_us_muslr_nationwide",
@@ -15324,69 +19100,69 @@
     {
       "id": "wb_us_wbslhc_nationwide",
       "carrier": "万邦速达",
-      "name": "万邦特敏专线B",
+      "name": "万邦速达特敏专线B",
       "code": "WBSLHC",
       "country": "US",
       "attribute": "sensitive",
       "coverage_type": "nationwide",
       "is_tax_included": true,
-      "transit_days": "9-12工作日",
+      "transit_days": "9--12",
       "max_weight": 30,
-      "max_dimensions": "55*45*40cm",
+      "max_dimensions": "55cm*45cm*40cm Min size:15*10",
       "volumetric_factor": 8000,
+      "remark": "50G起重",
+      "notes": "50G起重",
       "tiers": [
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 120,
-          "fixed_fee": 23,
+          "rate_per_kg": 114,
+          "fixed_fee": 26,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.101,
           "max_w": 0.2,
-          "rate_per_kg": 120,
-          "fixed_fee": 21,
+          "rate_per_kg": 114,
+          "fixed_fee": 24,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.201,
           "max_w": 0.3,
-          "rate_per_kg": 115,
-          "fixed_fee": 19,
+          "rate_per_kg": 109,
+          "fixed_fee": 22,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.301,
           "max_w": 0.45,
-          "rate_per_kg": 115,
-          "fixed_fee": 19,
+          "rate_per_kg": 109,
+          "fixed_fee": 22,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.451,
           "max_w": 0.7,
-          "rate_per_kg": 111,
-          "fixed_fee": 19,
+          "rate_per_kg": 105,
+          "fixed_fee": 22,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.701,
           "max_w": 2,
-          "rate_per_kg": 111,
-          "fixed_fee": 12,
+          "rate_per_kg": 105,
+          "fixed_fee": 15,
           "min_bill_w": 0.05
         },
         {
           "min_w": 2.001,
           "max_w": 30,
-          "rate_per_kg": 102,
-          "fixed_fee": 12,
+          "rate_per_kg": 96,
+          "fixed_fee": 15,
           "min_bill_w": 0.05
         }
-      ],
-      "notes": "不可发活性益生菌等，可发普通特敏",
-      "remark": "不可发活性益生菌等，可发普通特敏"
+      ]
     }
   ]
 }
