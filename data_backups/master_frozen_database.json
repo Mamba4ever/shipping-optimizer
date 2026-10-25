@@ -499,6 +499,995 @@
   ],
   "routes": [
     {
+      "id": "custom_1792837401204_82pd6",
+      "carrier": "守务国际",
+      "name": "欧盟特惠普货BS",
+      "code": "P431",
+      "country": "BE",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "4-7工作日",
+      "max_weight": 5,
+      "max_dimensions": "L*W*H<80*50*35CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: DHL Parcel (NL); 退件重派CNY80/包裹",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: DHL Parcel (NL); 退件重派CNY80/包裹",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 82,
+          "fixed_fee": 45,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 82,
+          "fixed_fee": 45
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 82,
+          "fixed_fee": 45
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 80,
+          "fixed_fee": 45
+        }
+      ]
+    },
+    {
+      "id": "custom_1792837401202_yfzz4",
+      "carrier": "守务国际",
+      "name": "欧盟特惠普货BS",
+      "code": "P431",
+      "country": "FR",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-10工作日",
+      "max_weight": 5,
+      "max_dimensions": "L<60CM, 且L+W+H<150CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: GOFO France",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: GOFO France",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 75,
+          "fixed_fee": 29,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 75,
+          "fixed_fee": 29
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 75,
+          "fixed_fee": 29
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 72,
+          "fixed_fee": 29
+        }
+      ]
+    },
+    {
+      "id": "custom_1792837401200_md5sg",
+      "carrier": "守务国际",
+      "name": "欧盟特惠普货BS",
+      "code": "P431",
+      "country": "NL",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "4-7工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤80CM且L+W+H≤120CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Straightship",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Straightship",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 72,
+          "fixed_fee": 28,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 72,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 72,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 70,
+          "fixed_fee": 28
+        }
+      ]
+    },
+    {
+      "id": "custom_1792837401196_wwh4m",
+      "carrier": "守务国际",
+      "name": "欧盟特惠普货BS",
+      "code": "P431",
+      "country": "RO",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-12工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤70CM且L+(2xW+2xH)=300CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Sameday (RO); 出单中性面单同时提供尾程单号",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Sameday (RO); 出单中性面单同时提供尾程单号",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 75,
+          "fixed_fee": 40,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 75,
+          "fixed_fee": 40
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 75,
+          "fixed_fee": 40
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 73,
+          "fixed_fee": 40
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838250_8eex4",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "LT",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12-15工作日",
+      "max_weight": 5,
+      "max_dimensions": "L*W*H≤72*60*35CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 105,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 105,
+          "fixed_fee": 19
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 105,
+          "fixed_fee": 19
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 105,
+          "fixed_fee": 19
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838250_vqn72",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "LV",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12-15工作日",
+      "max_weight": 5,
+      "max_dimensions": "L*W*H≤72*60*35CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 105,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 105,
+          "fixed_fee": 19
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 105,
+          "fixed_fee": 19
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 105,
+          "fixed_fee": 19
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838249_bn8a3",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "EE",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12-15工作日",
+      "max_weight": 5,
+      "max_dimensions": "L*W*H≤72*60*35CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 105,
+          "fixed_fee": 19,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 105,
+          "fixed_fee": 19
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 105,
+          "fixed_fee": 19
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 105,
+          "fixed_fee": 19
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838248_brxy9",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "FI",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12-15工作日",
+      "max_weight": 5,
+      "max_dimensions": "L*W*H≤70*57*40CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 112,
+          "fixed_fee": 31,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 112,
+          "fixed_fee": 31
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 112,
+          "fixed_fee": 31
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 112,
+          "fixed_fee": 31
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838247_w6qyg",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "DK",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12-15工作日",
+      "max_weight": 2,
+      "max_dimensions": "L*W*H≤59*39*29CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 113,
+          "fixed_fee": 38,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 113,
+          "fixed_fee": 38
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 1,
+          "rate_per_kg": 113,
+          "fixed_fee": 38
+        },
+        {
+          "min_w": 1,
+          "max_w": 2,
+          "rate_per_kg": 113,
+          "fixed_fee": 38
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838247_6xh4l",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "SE",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12-15工作日",
+      "max_weight": 2,
+      "max_dimensions": "L≤60CM且L+H+W≤90CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Post Plus",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 113,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 113,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 1,
+          "rate_per_kg": 113,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 1,
+          "max_w": 2,
+          "rate_per_kg": 113,
+          "fixed_fee": 26
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838246_2au5c",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "RO",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤70CM且L+(2xW+2xH)=300CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Sameday (RO)",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Sameday (RO)",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 75,
+          "fixed_fee": 70,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 75,
+          "fixed_fee": 70
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 75,
+          "fixed_fee": 70
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 73,
+          "fixed_fee": 70
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838245_q9zfn",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "BG",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤70CM且L+(2xW+2xH)=300CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Sameday (BG)",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Sameday (BG)",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 75,
+          "fixed_fee": 27,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 75,
+          "fixed_fee": 27
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 75,
+          "fixed_fee": 27
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 73,
+          "fixed_fee": 27
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838244_ukavv",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "AT",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-8工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤100CM且L+2*(W+H)<300CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: DPD (AT)",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: DPD (AT)",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 78,
+          "fixed_fee": 31,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 78,
+          "fixed_fee": 31
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 78,
+          "fixed_fee": 31
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 76,
+          "fixed_fee": 31
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838243_68hn3",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "PL",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-8工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤70CM且L+(2xW+2xH)=300CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Inpost (PL)",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Inpost (PL)",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 69,
+          "fixed_fee": 36,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 69,
+          "fixed_fee": 36
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 69,
+          "fixed_fee": 36
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 67,
+          "fixed_fee": 36
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838241_eiqc2",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "HU",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-8工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤70CM且L+(2xW+2xH)=300CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Expressone",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Expressone",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 70,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 70,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 70,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 68,
+          "fixed_fee": 26
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838241_fdgin",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "LU",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-8工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤100CM且L+W+H<150CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Colis prive",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Colis prive",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 82,
+          "fixed_fee": 35,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 82,
+          "fixed_fee": 35
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 82,
+          "fixed_fee": 35
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 80,
+          "fixed_fee": 35
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838239_s473w",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "BE",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-8工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤100CM且L+W+H<150CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Colis prive",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Colis prive",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 82,
+          "fixed_fee": 35,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 82,
+          "fixed_fee": 35
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 82,
+          "fixed_fee": 35
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 80,
+          "fixed_fee": 35
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838239_dg1gb",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "PT",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-8工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤80CM且L+W+H≤180CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: CTT Express",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: CTT Express",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 72,
+          "fixed_fee": 26,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 72,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 72,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 70,
+          "fixed_fee": 26
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838238_svxcq",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "ES",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-8工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤80CM且L+W+H≤180CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: CTT Express",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: CTT Express",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 72,
+          "fixed_fee": 25,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 72,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 72,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 70,
+          "fixed_fee": 25
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838237_iq4b6",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "IT",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-8工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤60CM且L+W+H<130CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Poste Italiane",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Poste Italiane",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 75,
+          "fixed_fee": 31,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 75,
+          "fixed_fee": 31
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 75,
+          "fixed_fee": 31
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 72,
+          "fixed_fee": 31
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838237_tsf9r",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "NL",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "4-7工作日",
+      "max_weight": 5,
+      "max_dimensions": "L*W*H<80*50*35CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: DHL Parcel (NL)",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: DHL Parcel (NL)",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 72,
+          "fixed_fee": 30,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 72,
+          "fixed_fee": 30
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 72,
+          "fixed_fee": 30
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 70,
+          "fixed_fee": 30
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838235_eyjvl",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "FR",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "6-10工作日",
+      "max_weight": 5,
+      "max_dimensions": "L<100CM且L+W+H<150CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: Colis prive",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: Colis prive",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 75,
+          "fixed_fee": 31,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 75,
+          "fixed_fee": 31
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 75,
+          "fixed_fee": 31
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 72,
+          "fixed_fee": 31
+        }
+      ]
+    },
+    {
+      "id": "custom_1792836838218_0ql0x",
+      "carrier": "守务国际",
+      "name": "欧盟标快普货BS",
+      "code": "P418",
+      "country": "DE",
+      "attribute": "imitation",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "4-7工作日",
+      "max_weight": 5,
+      "max_dimensions": "L≤100CM且L*W*H<100*60*60CM",
+      "volumetric_factor": 8000,
+      "remark": "起重: 0.05KG; 普货/潮牌; 尾程: DHL Paket",
+      "notes": "起重: 0.05KG; 普货/潮牌; 尾程: DHL Paket",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 75,
+          "fixed_fee": 30,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 75,
+          "fixed_fee": 30
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 75,
+          "fixed_fee": 30
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 72,
+          "fixed_fee": 30
+        }
+      ]
+    },
+    {
       "id": "custom_1792747841280_2y0x6",
       "carrier": "万邦速达",
       "name": "万邦中包专线含电",
