@@ -523,6 +523,144 @@
   ],
   "routes": [
     {
+      "id": "custom_1793012188820_mjho8",
+      "carrier": "万邦速达",
+      "name": "万邦大货专线挂号普货",
+      "code": "WBSLLPPH",
+      "country": "FR",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*50*40CM",
+      "volumetric_factor": 18000,
+      "remark": "需交5欧附加关税",
+      "notes": "计抛18000",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 5,
+          "rate_per_kg": 95,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 5,
+          "max_w": 15,
+          "rate_per_kg": 95,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 15,
+          "max_w": 30,
+          "rate_per_kg": 95,
+          "fixed_fee": 25
+        }
+      ]
+    },
+    {
+      "id": "custom_1793012188818_712iq",
+      "carrier": "万邦速达",
+      "name": "万邦大货专线挂号普货",
+      "code": "WBSLLPPH",
+      "country": "DE",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": false,
+      "transit_days": "8-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "L<120CM,W、H<60CM且L+W+H<240CM",
+      "volumetric_factor": 18000,
+      "remark": "需交5欧附加关税",
+      "notes": "计抛18000",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 5,
+          "rate_per_kg": 92,
+          "fixed_fee": 23
+        },
+        {
+          "min_w": 5,
+          "max_w": 15,
+          "rate_per_kg": 92,
+          "fixed_fee": 23
+        },
+        {
+          "min_w": 15,
+          "max_w": 30,
+          "rate_per_kg": 92,
+          "fixed_fee": 23
+        }
+      ]
+    },
+    {
+      "id": "custom_1793012188815_wa9ea",
+      "carrier": "万邦速达",
+      "name": "万邦大货专线挂号普货",
+      "code": "WBSLLPPH",
+      "country": "UK",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-11工作日",
+      "max_weight": 30,
+      "max_dimensions": "L<180CM且L+2*(W+H)<420CM",
+      "volumetric_factor": 18000,
+      "remark": "计抛18000；偏远区域暂不接受尺寸大于60*40*40cm的包裹",
+      "notes": "计抛18000；偏远区域暂不接受尺寸大于60*40*40cm的包裹",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 5,
+          "rate_per_kg": 85,
+          "fixed_fee": 18
+        },
+        {
+          "min_w": 5,
+          "max_w": 15,
+          "rate_per_kg": 85,
+          "fixed_fee": 23
+        },
+        {
+          "min_w": 15,
+          "max_w": 30,
+          "rate_per_kg": 85,
+          "fixed_fee": 45
+        }
+      ]
+    },
+    {
+      "id": "custom_1793012188810_ycejc",
+      "carrier": "万邦速达",
+      "name": "万邦大货专线挂号普货",
+      "code": "WBSLLPPH",
+      "country": "US",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "9-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "长<120CM,次边长<76CM,且L+2*(W+H)<265CM",
+      "volumetric_factor": 18000,
+      "remark": "计抛18000",
+      "notes": "计抛18000",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 10,
+          "rate_per_kg": 113,
+          "fixed_fee": 50
+        },
+        {
+          "min_w": 10,
+          "max_w": 30,
+          "rate_per_kg": 118,
+          "fixed_fee": 60
+        }
+      ]
+    },
+    {
       "id": "custom_1793010830038_hwili",
       "carrier": "云途物流",
       "name": "云途全球服装专线挂号 - 1区",
@@ -1999,8 +2137,8 @@
       "max_weight": 30,
       "max_dimensions": "60*50*40CM",
       "volumetric_factor": 12000,
-      "remark": "计抛12000",
-      "notes": "计抛12000",
+      "remark": "欧盟国家需额外加收5欧元附加费",
+      "notes": "计抛12000；欧盟国家需额外加收5欧元附加费[cite: 55]",
       "tiers": [
         {
           "min_w": 0,
@@ -2035,8 +2173,8 @@
       "max_weight": 30,
       "max_dimensions": "L<120CM, W、H<60CM且L+W+H<240CM",
       "volumetric_factor": 12000,
-      "remark": "计抛12000",
-      "notes": "计抛12000",
+      "remark": "欧盟国家需额外加收5欧元附加费",
+      "notes": "计抛12000；欧盟国家需额外加收5欧元附加费[cite: 55]",
       "tiers": [
         {
           "min_w": 0,
@@ -2071,8 +2209,8 @@
       "max_weight": 30,
       "max_dimensions": "L<180CM且L+2*(W+H)<420CM",
       "volumetric_factor": 12000,
-      "remark": "计抛12000；偏远区域暂不接受尺寸大于60*40*40cm的包裹",
-      "notes": "计抛12000；偏远区域暂不接受尺寸大于60*40*40cm的包裹",
+      "remark": "偏远区域暂不接受尺寸大于60*40*40cm的包裹[cite: 54, 55]",
+      "notes": "计抛12000；偏远区域暂不接受尺寸大于60*40*40cm的包裹[cite: 54, 55]",
       "tiers": [
         {
           "min_w": 0,
@@ -2107,8 +2245,8 @@
       "max_weight": 30,
       "max_dimensions": "长<120CM,次边长<76CM,且L+2*(W+H)<265CM",
       "volumetric_factor": 12000,
-      "remark": "计抛12000",
-      "notes": "计抛12000",
+      "remark": "计抛12000[cite: 55]",
+      "notes": "计抛12000[cite: 55]",
       "tiers": [
         {
           "min_w": 0,
@@ -2137,8 +2275,8 @@
       "max_weight": 30,
       "max_dimensions": "60*50*40CM",
       "volumetric_factor": 12000,
-      "remark": "计抛12000",
-      "notes": "计抛12000",
+      "remark": "5欧元附加税",
+      "notes": "计抛12000[cite: 73]",
       "tiers": [
         {
           "min_w": 0,
@@ -2173,8 +2311,8 @@
       "max_weight": 30,
       "max_dimensions": "L<120CM, W、H<60CM且L+W+H<240CM",
       "volumetric_factor": 12000,
-      "remark": "计抛12000",
-      "notes": "计抛12000",
+      "remark": "5欧元附加税",
+      "notes": "计抛12000[cite: 73]",
       "tiers": [
         {
           "min_w": 0,
@@ -2209,8 +2347,8 @@
       "max_weight": 30,
       "max_dimensions": "L<180CM且L+2*(W+H)<420CM",
       "volumetric_factor": 12000,
-      "remark": "计抛12000；偏远区域暂不接受尺寸大于60*40*40cm的包裹",
-      "notes": "计抛12000；偏远区域暂不接受尺寸大于60*40*40cm的包裹",
+      "remark": "计抛12000[cite: 73]；偏远区域暂不接受尺寸大于60*40*40cm的包裹[cite: 72]",
+      "notes": "计抛12000[cite: 73]；偏远区域暂不接受尺寸大于60*40*40cm的包裹[cite: 72]",
       "tiers": [
         {
           "min_w": 0,
@@ -2245,8 +2383,8 @@
       "max_weight": 30,
       "max_dimensions": "长<120CM, 次边长<76CM, 且L+2*(W+H)<265CM",
       "volumetric_factor": 12000,
-      "remark": "计抛12000",
-      "notes": "计抛12000",
+      "remark": "计抛12000[cite: 73]",
+      "notes": "计抛12000[cite: 73]",
       "tiers": [
         {
           "min_w": 0,
