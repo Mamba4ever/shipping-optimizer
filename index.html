@@ -94,9 +94,9 @@
             
             <!-- 欧盟汇率微调 -->
             <div class="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
-              <span>💶 欧盟3欧关税结算汇率：</span>
+              <span>💶 欧盟5欧关税结算汇率：</span>
               <input type="number" step="0.01" v-model.number="settings.eur_rate" class="w-16 px-1.5 py-0.5 border border-slate-300 rounded font-semibold text-slate-800 text-center bg-white">
-              <span>RMB (折合 {{ (3 * settings.eur_rate).toFixed(2) }} 元/票)</span>
+              <span>RMB (折合 {{ (5 * settings.eur_rate).toFixed(2) }} 元/票)</span>
             </div>
           </div>
 
@@ -214,8 +214,8 @@
             <div v-else class="flex flex-col justify-center">
               <span class="text-xs font-bold text-slate-700">当前国家属性提示</span>
               <p class="text-xs text-slate-600 mt-1">
-                <span v-if="isCurrentCountryEu" class="text-indigo-700 font-semibold">🇪🇺 欧盟成员国：普通特惠线路将自动在到手总成本中额外计入 3 欧元关税；包税一口价线路免加。</span>
-                <span v-else class="text-slate-600">非欧盟国家：运费按各货代标准报价计算（免征欧盟3欧固定税）。</span>
+                <span v-if="isCurrentCountryEu" class="text-indigo-700 font-semibold">🇪🇺 欧盟成员国：普通特惠线路将自动在到手总成本中额外计入 5 欧元关税；包税一口价线路免加。</span>
+                <span v-else class="text-slate-600">非欧盟国家：运费按各货代标准报价计算（免征欧盟5欧固定税）。</span>
               </p>
             </div>
           </div>
@@ -245,7 +245,7 @@
                   <th class="p-3">参考时效(官方)</th>
                   <th class="p-3 text-right">计费重</th>
                   <th class="p-3 text-right">货代运费+操作</th>
-                  <th class="p-3 text-right">关税(3欧)</th>
+                  <th class="p-3 text-right">关税(5欧)</th>
                   <th class="p-3 text-right">国内寄仓费</th>
                   <th class="p-3 text-right font-black text-slate-900 bg-indigo-50/50">真实总成本</th>
                   <th class="p-3 text-center">与最低差价</th>
@@ -278,7 +278,7 @@
                       <span class="font-mono text-indigo-700 font-semibold">➗/{{ item.route.volumetric_factor || 8000 }}</span>
                       <span v-if="isCurrentCountryEu">
                         <span v-if="item.route.is_tax_included" class="text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-1 rounded text-[10px]">🟢 欧盟包税</span>
-                        <span v-else class="text-amber-800 font-medium bg-amber-50 border border-amber-200 px-1 rounded text-[10px]">🟡 欧盟特惠(+3欧)</span>
+                        <span v-else class="text-amber-800 font-medium bg-amber-50 border border-amber-200 px-1 rounded text-[10px]">🟡 欧盟特惠(+5欧)</span>
                       </span>
                     </div>
                     <!-- 业务员线路备注提醒（非硬性指令，仅供参考提醒） -->
@@ -321,7 +321,7 @@
                     <div class="text-[10px] text-slate-400">单价¥{{ item.appliedRate }}/kg + ¥{{ item.appliedFixedFee }}</div>
                   </td>
 
-                  <!-- 关税 (3欧) -->
+                  <!-- 关税 (5欧) -->
                   <td class="p-3 text-right whitespace-nowrap font-mono">
                     <span v-if="item.customsDutyRmb > 0" class="text-amber-700 font-semibold">+¥{{ item.customsDutyRmb.toFixed(2) }}</span>
                     <span v-else class="text-emerald-600 font-bold">¥0 (包税免征)</span>
@@ -480,8 +480,8 @@
                 <span class="text-[10px] text-emerald-600 font-bold">核心配置</span>
               </label>
               <select v-model="batchTaxMode" class="w-full border border-indigo-300 rounded px-2.5 py-1.5 bg-indigo-50/50 font-bold text-indigo-900">
-                <option value="tax_included">🟢 整表为【包税一口价渠道】(免加3欧关税)</option>
-                <option value="not_tax_included">🟡 整表为【未包税特惠渠道】(自动加3欧关税)</option>
+                <option value="tax_included">🟢 整表为【包税一口价渠道】(免加5欧关税)</option>
+                <option value="not_tax_included">🟡 整表为【未包税特惠渠道】(自动加5欧关税)</option>
                 <option value="auto">🤖 智能自动识别 (含包税/免税/DDP等词)</option>
               </select>
             </div>
@@ -558,7 +558,7 @@
               <li>将 Gemini 回复的 <code class="text-purple-300 bg-slate-800 px-1 py-0.5 rounded">```json ... ```</code> 代码块直接复制，粘贴到下方输入框中点击<strong>【智能批量解析】</strong>即可！</li>
             </ol>
             <div class="bg-slate-800/80 p-2.5 rounded border border-slate-700 text-[11px] text-slate-400">
-              提示：该 Prompt 已内置严谨的货代产品代码保真规则（杜绝捏造任何后缀）、美国商派与全美统派分类、欧盟包税免3欧判断规则与起重换算。
+              提示：该 Prompt 已内置严谨的货代产品代码保真规则（杜绝捏造任何后缀）、美国商派与全美统派分类、欧盟包税免5欧判断规则与起重换算。
             </div>
           </div>
 
@@ -700,7 +700,7 @@
                       <button type="button" @click="br.is_tax_included = !br.is_tax_included"
                               :class="br.is_tax_included ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-amber-100 text-amber-800 border-amber-300'"
                               class="w-full border py-1 rounded text-[11px] font-bold cursor-pointer transition-all">
-                        {{ br.is_tax_included ? '🟢 包税(免3欧)' : '🟡 特惠(需加3欧)' }}
+                        {{ br.is_tax_included ? '🟢 包税(免5欧)' : '🟡 特惠(需加5欧)' }}
                       </button>
                     </div>
                     <div v-else>
@@ -781,8 +781,8 @@
             <div>
               <label class="block font-bold text-slate-700 mb-1">🇪🇺 欧盟关税模式</label>
               <select v-model="sandboxTaxMode" class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white font-medium">
-                <option value="not_tax_included">🟡 未包税特惠渠道 (自动加3欧关税)</option>
-                <option value="tax_included">🟢 包税一口价渠道 (免加3欧关税)</option>
+                <option value="not_tax_included">🟡 未包税特惠渠道 (自动加5欧关税)</option>
+                <option value="tax_included">🟢 包税一口价渠道 (免加5欧关税)</option>
                 <option value="auto">🤖 智能自动识别</option>
               </select>
             </div>
@@ -965,8 +965,8 @@
             <div>
               <label class="block font-bold text-slate-700 mb-1">欧盟关税属性</label>
               <select v-model="newRoute.is_tax_included" class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white">
-                <option :value="true">包税一口价 (不需加3欧)</option>
-                <option :value="false">未包税 (欧盟需自动加3欧)</option>
+                <option :value="true">包税一口价 (不需加5欧)</option>
+                <option :value="false">未包税 (欧盟需自动加5欧)</option>
               </select>
             </div>
             <div>
@@ -1127,8 +1127,8 @@
                     <button v-if="isCountryEu(r.country)" @click="toggleRouteTax(r)" 
                             :class="r.is_tax_included ? 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200' : 'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200'"
                             class="border px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer shadow-2xs flex items-center gap-1">
-                      <span v-if="r.is_tax_included">🟢 包税一口价 (免3欧)</span>
-                      <span v-else>🟡 未包税 (+3欧关税)</span>
+                      <span v-if="r.is_tax_included">🟢 包税一口价 (免5欧)</span>
+                      <span v-else>🟡 未包税 (+5欧关税)</span>
                       <span class="text-[9px] text-slate-400">切换</span>
                     </button>
                     <span v-else class="text-[10px] text-slate-400">非欧盟 (免关税)</span>
@@ -1193,7 +1193,7 @@
                 <span>🌍 目的地国家与地区管理</span>
                 <span class="text-xs bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded font-bold">已收录 {{ countries.length }} 个国家</span>
               </h3>
-              <p class="text-xs text-slate-500">支持自主新增全球任何目的地国家、配置欧盟 3 欧关税标记或自由维护</p>
+              <p class="text-xs text-slate-500">支持自主新增全球任何目的地国家、配置欧盟 5 欧关税标记或自由维护</p>
             </div>
             <div class="flex items-center gap-2">
               <input type="text" v-model="countrySearchQuery" placeholder="搜索国家名或代码..." class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 w-44">
@@ -1301,7 +1301,7 @@
           <div class="p-3 bg-indigo-50/60 rounded-lg border border-indigo-100 flex items-center gap-2">
             <input type="checkbox" id="add_country_is_eu" v-model="newCountryForm.is_eu" class="rounded text-indigo-600 focus:ring-indigo-500">
             <label for="add_country_is_eu" class="text-xs text-indigo-950 font-medium cursor-pointer">
-              属于欧盟成员国 (计价时未包税线路将自动加 3 欧关税拉平)
+              属于欧盟成员国 (计价时未包税线路将自动加 5 欧关税拉平)
             </label>
           </div>
         </div>
@@ -1467,7 +1467,7 @@
 
         // 全局设置
         const settings = ref({
-          eur_rate: 7.85 // 欧盟3欧关税结算汇率
+          eur_rate: 7.85 // 欧盟5欧关税结算汇率
         });
 
         // 用户输入
@@ -1621,7 +1621,7 @@ JSON 格式规范如下：
     "country": "目的地国家二字代码（如：US / UK / DE / FR / CA / AU / ES / IT / PL）",
     "attribute": "货物属性，仅限：general(普货) | battery(带电) | clothing(服装) | cosmetics(化妆品) | sensitive(敏感品) | imitation(仿牌)",
     "coverage_type": "派送覆盖范围，仅限：nationwide(全境统派) | commercial_zip(商派/精选邮编/部分邮编) | commercial_plus(商派PLUS/扩展商派)",
-    "is_tax_included": true/false（布鲁塞尔一口价包税：true=包税免3欧关税；false=未包税需加3欧关税。非欧盟国家统一设为 true）,
+    "is_tax_included": true/false（布鲁塞尔一口价包税：true=包税免5欧关税；false=未包税需加5欧关税。非欧盟国家统一设为 true）,
     "volumetric_factor": 8000（数字，计抛比。若表内明确写有6000/12000/18000按实际写，未注明默认8000）,
     "transit_days": "参考时效（如：6-12工作日 / 7-9自然日）",
     "max_weight": 30.0（数字，最大重量限制KG）,
@@ -1990,7 +1990,7 @@ JSON 格式规范如下：
           // (c) 货物属性互斥 (普货 general vs 带电 battery vs 敏感品 sensitive vs 化妆品 cosmetics)
           if (r1.attribute && r2.attribute && r1.attribute !== r2.attribute) return false;
 
-          // (d) 关税包税状态互斥 (包税一口价 vs 不包税需加3欧)
+          // (d) 关税包税状态互斥 (包税一口价 vs 不包税需加5欧)
           if (r1.is_tax_included !== undefined && r2.is_tax_included !== undefined && r1.is_tax_included !== r2.is_tax_included) {
             return false;
           }
@@ -2185,7 +2185,7 @@ JSON 格式规范如下：
             let customsDutyRmb = 0;
             const isEuCountry = countries.value.some(c => c.code === r.country && c.is_eu);
             if (isEuCountry && !r.is_tax_included) {
-              customsDutyRmb = 3.0 * settings.value.eur_rate;
+              customsDutyRmb = 5.0 * settings.value.eur_rate;
             }
 
             const domesticFee = r.carrier.includes('云途') ? 0 : domFee;
@@ -2611,11 +2611,11 @@ JSON 格式规范如下：
               const isEu = !!cInfo.is_eu;
               let isTax = false;
               if (!isEu) {
-                isTax = true; // 非欧盟默认无需+3欧
+                isTax = true; // 非欧盟默认无需+5欧
               } else {
                 // 先检测表级与线路级强特征（如标题含欧盟BS/包税，或备注说明含"价格已包含关税"）
                 const low = (curProduct + ' ' + curCode + ' ' + curLineRemark + ' ' + (tableHasEuTax ? '包税 欧盟bs 价格已包含关税' : '')).toLowerCase();
-                const taxKeywords = ['包税', '免税', '含税', '包关税', '包3欧', 'ddp', '双清', '优选', '保税', '-p', 'plus', 'bs', '欧盟bs', '包含关税', '已包含关税'];
+                const taxKeywords = ['包税', '免税', '含税', '包关税', '包5欧', '包3欧', 'ddp', '双清', '优选', '保税', '-p', 'plus', 'bs', '欧盟bs', '包含关税', '已包含关税'];
                 const explicitlyTaxIncluded = taxKeywords.some(k => low.includes(k)) || (low.includes('包') && (low.includes('税') || low.includes('关税')));
 
                 if (explicitlyTaxIncluded) {
