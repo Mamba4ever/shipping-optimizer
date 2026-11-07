@@ -542,6 +542,1080 @@
   ],
   "routes": [
     {
+      "id": "custom_1793973687773_k01cn",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线特敏B",
+      "code": "EUSLHC-P",
+      "country": "NL",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 78,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 78,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 1,
+          "rate_per_kg": 73,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 1,
+          "max_w": 5,
+          "rate_per_kg": 71,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 5,
+          "max_w": 30,
+          "rate_per_kg": 71,
+          "fixed_fee": 25
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973687773_s8oj0",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线特敏B",
+      "code": "EUSLHC-P",
+      "country": "PT",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12-16工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 76,
+          "fixed_fee": 27
+        },
+        {
+          "min_w": 0.25,
+          "max_w": 2,
+          "rate_per_kg": 80,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 77,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 5,
+          "max_w": 30,
+          "rate_per_kg": 77,
+          "fixed_fee": 24
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973687772_cronk",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线特敏B",
+      "code": "EUSLHC-P",
+      "country": "ES",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-14工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 75,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 0.25,
+          "max_w": 2,
+          "rate_per_kg": 79,
+          "fixed_fee": 22
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 76,
+          "fixed_fee": 22
+        },
+        {
+          "min_w": 5,
+          "max_w": 30,
+          "rate_per_kg": 76,
+          "fixed_fee": 22
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973687772_zj8n8",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线特敏B",
+      "code": "EUSLHC-P",
+      "country": "IT",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-14工作日",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 80,
+          "fixed_fee": 29
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 1,
+          "rate_per_kg": 80,
+          "fixed_fee": 29
+        },
+        {
+          "min_w": 1,
+          "max_w": 2,
+          "rate_per_kg": 81,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 81,
+          "fixed_fee": 28
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973687771_j0yvv",
+      "carrier": "万邦速达",
+      "name": "欧洲优选特敏B CLSM",
+      "code": "EUSLHC-P-CLSM",
+      "country": "FR",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-13工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "尾程Colissimo",
+      "notes": "尾程Colissimo",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.4,
+          "rate_per_kg": 86,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 0.4,
+          "max_w": 1,
+          "rate_per_kg": 86,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 1,
+          "max_w": 2,
+          "rate_per_kg": 84,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 2,
+          "max_w": 30,
+          "rate_per_kg": 79,
+          "fixed_fee": 28
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973687769_rgfih",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线特敏B",
+      "code": "EUSLHC-P",
+      "country": "FR",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-13工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.4,
+          "rate_per_kg": 85,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 0.4,
+          "max_w": 1,
+          "rate_per_kg": 82,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 1,
+          "max_w": 2,
+          "rate_per_kg": 79,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 2,
+          "max_w": 30,
+          "rate_per_kg": 79,
+          "fixed_fee": 25
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973687766_qjsyx",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线特敏B",
+      "code": "EUSLHC-P",
+      "country": "DE",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 83,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.3,
+          "rate_per_kg": 85,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 85,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 1,
+          "rate_per_kg": 83,
+          "fixed_fee": 27
+        },
+        {
+          "min_w": 1,
+          "max_w": 2,
+          "rate_per_kg": 83,
+          "fixed_fee": 27
+        },
+        {
+          "min_w": 2,
+          "max_w": 30,
+          "rate_per_kg": 83,
+          "fixed_fee": 27
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973654992_snmpg",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线敏感",
+      "code": "ECSL-P",
+      "country": "RO",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 62,
+          "fixed_fee": 30
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 30,
+          "rate_per_kg": 66,
+          "fixed_fee": 30
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973654991_cino4",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线敏感",
+      "code": "ECSL-P",
+      "country": "SI",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-12工作日",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 62,
+          "fixed_fee": 35
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 72,
+          "fixed_fee": 35
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973654991_e0rip",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线敏感",
+      "code": "ECSL-P",
+      "country": "HR",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-12工作日",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 70,
+          "fixed_fee": 36
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 70,
+          "fixed_fee": 36
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973654990_iu0tr",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线敏感",
+      "code": "ECSL-P",
+      "country": "HU",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 52,
+          "fixed_fee": 27
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 20,
+          "rate_per_kg": 68,
+          "fixed_fee": 27
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973654989_n6nll",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线敏感",
+      "code": "ECSL-P",
+      "country": "SK",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 68,
+          "fixed_fee": 30
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 30,
+          "rate_per_kg": 68,
+          "fixed_fee": 30
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973654989_vhss9",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线敏感",
+      "code": "ECSL-P",
+      "country": "CZ",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 77,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 30,
+          "rate_per_kg": 73,
+          "fixed_fee": 28
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973654987_ku84d",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线敏感",
+      "code": "ECSL-P",
+      "country": "AT",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 83,
+          "fixed_fee": 33
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 30,
+          "rate_per_kg": 73,
+          "fixed_fee": 33
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973654984_e1bdn",
+      "carrier": "万邦速达",
+      "name": "欧洲优选专线敏感",
+      "code": "ECSL-P",
+      "country": "PL",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.2,
+          "rate_per_kg": 80,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 2,
+          "rate_per_kg": 70,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 2,
+          "max_w": 30,
+          "rate_per_kg": 70,
+          "fixed_fee": 24
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491619_d9auf",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "RO",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 53,
+          "fixed_fee": 33
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 30,
+          "rate_per_kg": 57,
+          "fixed_fee": 33
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491618_cn2e5",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "SI",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-12工作日",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 53,
+          "fixed_fee": 33
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 63,
+          "fixed_fee": 33
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491617_a55e4",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "HR",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-12工作日",
+      "max_weight": 2,
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 61,
+          "fixed_fee": 33
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 2,
+          "rate_per_kg": 61,
+          "fixed_fee": 33
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491617_wvvdv",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "HU",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 20,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 43,
+          "fixed_fee": 33
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 20,
+          "rate_per_kg": 59,
+          "fixed_fee": 33
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491616_yuzpf",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "SK",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 59,
+          "fixed_fee": 33
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 30,
+          "rate_per_kg": 59,
+          "fixed_fee": 33
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491615_kpdj1",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "CZ",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 68,
+          "fixed_fee": 33
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 30,
+          "rate_per_kg": 64,
+          "fixed_fee": 33
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491615_rvfkb",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "AT",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-10工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 74,
+          "fixed_fee": 33
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 30,
+          "rate_per_kg": 64,
+          "fixed_fee": 33
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491614_5hlcu",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "PL",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.2,
+          "rate_per_kg": 71,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 2,
+          "rate_per_kg": 61,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 2,
+          "max_w": 30,
+          "rate_per_kg": 61,
+          "fixed_fee": 24
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491613_uy54n",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "NL",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.3,
+          "rate_per_kg": 64,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 64,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 1,
+          "rate_per_kg": 65,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 1,
+          "max_w": 5,
+          "rate_per_kg": 63,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 5,
+          "max_w": 30,
+          "rate_per_kg": 63,
+          "fixed_fee": 25
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491613_117wb",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "PT",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "12-16工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 64,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 0.25,
+          "max_w": 2,
+          "rate_per_kg": 68,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 65,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 5,
+          "max_w": 30,
+          "rate_per_kg": 65,
+          "fixed_fee": 24
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491612_c4xdd",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "ES",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-14工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.25,
+          "rate_per_kg": 63,
+          "fixed_fee": 22
+        },
+        {
+          "min_w": 0.25,
+          "max_w": 2,
+          "rate_per_kg": 67,
+          "fixed_fee": 22
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 64,
+          "fixed_fee": 22
+        },
+        {
+          "min_w": 5,
+          "max_w": 30,
+          "rate_per_kg": 64,
+          "fixed_fee": 22
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491611_mlqxb",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "IT",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-14工作日",
+      "max_weight": 5,
+      "max_dimensions": "60*40*40cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.5,
+          "rate_per_kg": 68,
+          "fixed_fee": 29
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 1,
+          "rate_per_kg": 68,
+          "fixed_fee": 29
+        },
+        {
+          "min_w": 1,
+          "max_w": 2,
+          "rate_per_kg": 71,
+          "fixed_fee": 28
+        },
+        {
+          "min_w": 2,
+          "max_w": 5,
+          "rate_per_kg": 71,
+          "fixed_fee": 28
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491610_qkgfq",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "FR",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-13工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.4,
+          "rate_per_kg": 69,
+          "fixed_fee": 24
+        },
+        {
+          "min_w": 0.4,
+          "max_w": 1,
+          "rate_per_kg": 69,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 1,
+          "max_w": 2,
+          "rate_per_kg": 69,
+          "fixed_fee": 25
+        },
+        {
+          "min_w": 2,
+          "max_w": 30,
+          "rate_per_kg": 69,
+          "fixed_fee": 25
+        }
+      ]
+    },
+    {
+      "id": "custom_1793973491604_yagfn",
+      "carrier": "万邦速达",
+      "name": "欧洲优选服装专线",
+      "code": "EUSLPHFZ-P",
+      "country": "DE",
+      "attribute": "clothing",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "8-12工作日",
+      "max_weight": 30,
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
+      "remark": "",
+      "notes": "",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 64,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.3,
+          "rate_per_kg": 63,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 0.3,
+          "max_w": 0.5,
+          "rate_per_kg": 63,
+          "fixed_fee": 26
+        },
+        {
+          "min_w": 0.5,
+          "max_w": 1,
+          "rate_per_kg": 63,
+          "fixed_fee": 27
+        },
+        {
+          "min_w": 1,
+          "max_w": 2,
+          "rate_per_kg": 63,
+          "fixed_fee": 27
+        },
+        {
+          "min_w": 2,
+          "max_w": 30,
+          "rate_per_kg": 63,
+          "fixed_fee": 27
+        }
+      ]
+    },
+    {
       "id": "custom_1793612510913_q6uim",
       "carrier": "优时达",
       "name": "优时达全球特货专线-南非",
@@ -4211,7 +5285,7 @@
       "is_tax_included": true,
       "transit_days": "8-13工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "尾程Colissimo",
       "notes": "尾程Colissimo",
@@ -4219,25 +5293,25 @@
         {
           "min_w": 0,
           "max_w": 0.4,
-          "rate_per_kg": 81,
+          "rate_per_kg": 84,
           "fixed_fee": 28
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 81,
+          "rate_per_kg": 84,
           "fixed_fee": 28
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 79,
+          "rate_per_kg": 82,
           "fixed_fee": 28
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 74,
+          "rate_per_kg": 77,
           "fixed_fee": 28
         }
       ]
@@ -4283,7 +5357,7 @@
       "is_tax_included": true,
       "transit_days": "10-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -4313,7 +5387,7 @@
       "is_tax_included": true,
       "transit_days": "8-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -4499,7 +5573,7 @@
       "is_tax_included": true,
       "transit_days": "8-13工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "尾程Colissimo",
       "notes": "尾程Colissimo",
@@ -4507,25 +5581,25 @@
         {
           "min_w": 0,
           "max_w": 0.4,
-          "rate_per_kg": 79,
+          "rate_per_kg": 82,
           "fixed_fee": 28
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 79,
+          "rate_per_kg": 82,
           "fixed_fee": 28
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 77,
+          "rate_per_kg": 80,
           "fixed_fee": 28
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 72,
+          "rate_per_kg": 75,
           "fixed_fee": 28
         }
       ]
@@ -4571,7 +5645,7 @@
       "is_tax_included": true,
       "transit_days": "10-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -4601,7 +5675,7 @@
       "is_tax_included": true,
       "transit_days": "8-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -4787,7 +5861,7 @@
       "is_tax_included": true,
       "transit_days": "8-13工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "尾程Colissimo",
       "notes": "尾程Colissimo",
@@ -4795,25 +5869,25 @@
         {
           "min_w": 0,
           "max_w": 0.4,
-          "rate_per_kg": 74,
+          "rate_per_kg": 78,
           "fixed_fee": 28
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 76,
+          "rate_per_kg": 80,
           "fixed_fee": 28
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 75,
+          "rate_per_kg": 79,
           "fixed_fee": 28
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 70,
+          "rate_per_kg": 74,
           "fixed_fee": 28
         }
       ]
@@ -6767,7 +7841,7 @@
     {
       "id": "custom_1792746169774_ohck4",
       "carrier": "万邦速达",
-      "name": "万邦澳洲邮编专线含电（4区）",
+      "name": "万邦澳洲邮编专线含电",
       "code": "EUSLR-ZIP",
       "country": "AU",
       "attribute": "battery",
@@ -6783,32 +7857,32 @@
         {
           "min_w": 0,
           "max_w": 0.25,
-          "rate_per_kg": 90,
+          "rate_per_kg": 97,
           "fixed_fee": 65,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.25,
           "max_w": 0.5,
-          "rate_per_kg": 80,
+          "rate_per_kg": 87,
           "fixed_fee": 65
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 90,
+          "rate_per_kg": 97,
           "fixed_fee": 90
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 105,
+          "rate_per_kg": 112,
           "fixed_fee": 110
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 105,
+          "rate_per_kg": 112,
           "fixed_fee": 110
         }
       ]
@@ -6816,7 +7890,7 @@
     {
       "id": "custom_1792746169767_amm0d",
       "carrier": "万邦速达",
-      "name": "万邦专线挂号含电（4区）",
+      "name": "万邦专线挂号含电",
       "code": "EUSLR",
       "country": "AU",
       "attribute": "battery",
@@ -6873,7 +7947,7 @@
       "is_tax_included": true,
       "transit_days": "8-10工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -6909,7 +7983,7 @@
       "is_tax_included": true,
       "transit_days": "15-25工作日",
       "max_weight": 20,
-      "max_dimensions": "L<=60cm\nL+W+H<=90cm",
+      "max_dimensions": "L<=60cm; L+W+H<=90cm",
       "volumetric_factor": 8000,
       "remark": "50G起重",
       "notes": "50G起重",
@@ -6944,7 +8018,7 @@
     {
       "id": "custom_1792745794072_3041c",
       "carrier": "万邦速达",
-      "name": "万邦澳洲邮编专线普货（4区）",
+      "name": "万邦澳洲邮编专线普货",
       "code": "EUSLPHR-ZIP",
       "country": "AU",
       "attribute": "general",
@@ -6960,32 +8034,32 @@
         {
           "min_w": 0,
           "max_w": 0.25,
-          "rate_per_kg": 55,
+          "rate_per_kg": 65,
           "fixed_fee": 65,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.25,
           "max_w": 0.5,
-          "rate_per_kg": 55,
+          "rate_per_kg": 65,
           "fixed_fee": 65
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 88,
+          "rate_per_kg": 98,
           "fixed_fee": 105
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 88,
+          "rate_per_kg": 98,
           "fixed_fee": 105
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 88,
+          "rate_per_kg": 98,
           "fixed_fee": 105
         }
       ]
@@ -7001,7 +8075,7 @@
       "is_tax_included": true,
       "transit_days": "12-15工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7031,7 +8105,7 @@
       "is_tax_included": false,
       "transit_days": "12-15工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7039,13 +8113,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 115,
+          "rate_per_kg": 117,
           "fixed_fee": 24
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 115,
+          "rate_per_kg": 117,
           "fixed_fee": 24
         }
       ]
@@ -7061,7 +8135,7 @@
       "is_tax_included": false,
       "transit_days": "12-15工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7099,13 +8173,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 83,
+          "rate_per_kg": 85,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 81,
+          "rate_per_kg": 83,
           "fixed_fee": 21
         }
       ]
@@ -7121,7 +8195,7 @@
       "is_tax_included": true,
       "transit_days": "12-15工作日",
       "max_weight": 5,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7157,7 +8231,7 @@
       "is_tax_included": true,
       "transit_days": "7-11工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "尾程纯DPD",
       "notes": "尾程纯DPD",
@@ -7165,37 +8239,37 @@
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 128,
+          "rate_per_kg": 130,
           "fixed_fee": 30
         },
         {
           "min_w": 0.1,
           "max_w": 0.2,
-          "rate_per_kg": 130,
+          "rate_per_kg": 132,
           "fixed_fee": 25
         },
         {
           "min_w": 0.2,
           "max_w": 0.5,
-          "rate_per_kg": 97,
+          "rate_per_kg": 99,
           "fixed_fee": 22
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 80,
+          "rate_per_kg": 82,
           "fixed_fee": 18
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 72,
+          "rate_per_kg": 74,
           "fixed_fee": 18
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 58,
+          "rate_per_kg": 60,
           "fixed_fee": 14
         }
       ]
@@ -7219,13 +8293,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 53,
+          "rate_per_kg": 55,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 53,
+          "rate_per_kg": 55,
           "fixed_fee": 18
         }
       ]
@@ -7271,7 +8345,7 @@
       "is_tax_included": false,
       "transit_days": "8-12工作日",
       "max_weight": 20,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "50G起重",
       "notes": "50G起重",
@@ -7322,19 +8396,19 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 88,
+          "rate_per_kg": 94,
           "fixed_fee": 36
         },
         {
           "min_w": 0.3,
           "max_w": 1,
-          "rate_per_kg": 86,
+          "rate_per_kg": 92,
           "fixed_fee": 36
         },
         {
           "min_w": 1,
           "max_w": 20,
-          "rate_per_kg": 78,
+          "rate_per_kg": 84,
           "fixed_fee": 30
         }
       ]
@@ -7358,13 +8432,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 42,
+          "rate_per_kg": 45,
           "fixed_fee": 20
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 42,
+          "rate_per_kg": 45,
           "fixed_fee": 20
         }
       ]
@@ -7388,13 +8462,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 72,
+          "rate_per_kg": 74,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 53,
+          "rate_per_kg": 55,
           "fixed_fee": 18
         }
       ]
@@ -7410,7 +8484,7 @@
       "is_tax_included": false,
       "transit_days": "10-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7418,13 +8492,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 40,
+          "rate_per_kg": 43,
           "fixed_fee": 26
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 50,
+          "rate_per_kg": 53,
           "fixed_fee": 26
         }
       ]
@@ -7448,13 +8522,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 79,
+          "rate_per_kg": 81,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 77,
+          "rate_per_kg": 79,
           "fixed_fee": 21
         }
       ]
@@ -7470,7 +8544,7 @@
       "is_tax_included": false,
       "transit_days": "8-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7500,7 +8574,7 @@
       "is_tax_included": false,
       "transit_days": "8-12工作日",
       "max_weight": 10,
-      "max_dimensions": "L≤60cm\nW≤58cm\nH≤36cm",
+      "max_dimensions": "L≤60cm; W≤58cm; H≤36cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7508,13 +8582,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 88,
+          "rate_per_kg": 90,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 79,
+          "rate_per_kg": 81,
           "fixed_fee": 21
         }
       ]
@@ -7530,7 +8604,7 @@
       "is_tax_included": false,
       "transit_days": "8-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7538,13 +8612,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 47,
+          "rate_per_kg": 50,
           "fixed_fee": 26
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 47,
+          "rate_per_kg": 50,
           "fixed_fee": 26
         }
       ]
@@ -7568,13 +8642,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 109,
+          "rate_per_kg": 111,
           "fixed_fee": 32
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 93,
+          "rate_per_kg": 95,
           "fixed_fee": 32
         }
       ]
@@ -7598,13 +8672,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 30,
+          "rate_per_kg": 33,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 20,
-          "rate_per_kg": 46,
+          "rate_per_kg": 49,
           "fixed_fee": 21
         }
       ]
@@ -7628,13 +8702,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 46,
+          "rate_per_kg": 49,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 46,
+          "rate_per_kg": 49,
           "fixed_fee": 21
         }
       ]
@@ -7658,13 +8732,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 49,
+          "rate_per_kg": 52,
           "fixed_fee": 22
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 45,
+          "rate_per_kg": 48,
           "fixed_fee": 22
         }
       ]
@@ -7688,13 +8762,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 63,
+          "rate_per_kg": 66,
           "fixed_fee": 23
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 49,
+          "rate_per_kg": 52,
           "fixed_fee": 23
         }
       ]
@@ -7718,31 +8792,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 55,
+          "rate_per_kg": 60,
           "fixed_fee": 24
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 54,
+          "rate_per_kg": 59,
           "fixed_fee": 24
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 51,
+          "rate_per_kg": 57,
           "fixed_fee": 21
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 48,
+          "rate_per_kg": 54,
           "fixed_fee": 21
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 48,
+          "rate_per_kg": 54,
           "fixed_fee": 21
         }
       ]
@@ -7772,19 +8846,19 @@
         {
           "min_w": 0.1,
           "max_w": 0.5,
-          "rate_per_kg": 81,
+          "rate_per_kg": 83,
           "fixed_fee": 23
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 67,
+          "rate_per_kg": 69,
           "fixed_fee": 21
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 67,
+          "rate_per_kg": 69,
           "fixed_fee": 21
         }
       ]
@@ -7800,7 +8874,7 @@
       "is_tax_included": false,
       "transit_days": "10-12工作日",
       "max_weight": 30,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7808,19 +8882,19 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 47,
+          "rate_per_kg": 50,
           "fixed_fee": 20
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 45,
+          "rate_per_kg": 48,
           "fixed_fee": 20
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 45,
+          "rate_per_kg": 48,
           "fixed_fee": 20
         }
       ]
@@ -7844,19 +8918,19 @@
         {
           "min_w": 0,
           "max_w": 0.2,
-          "rate_per_kg": 65,
+          "rate_per_kg": 68,
           "fixed_fee": 12
         },
         {
           "min_w": 0.2,
           "max_w": 2,
-          "rate_per_kg": 43,
+          "rate_per_kg": 46,
           "fixed_fee": 15
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 49,
+          "rate_per_kg": 52,
           "fixed_fee": 15
         }
       ]
@@ -7880,31 +8954,31 @@
         {
           "min_w": 0,
           "max_w": 0.25,
-          "rate_per_kg": 41,
+          "rate_per_kg": 45,
           "fixed_fee": 18
         },
         {
           "min_w": 0.25,
           "max_w": 0.5,
-          "rate_per_kg": 41,
+          "rate_per_kg": 45,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 41,
+          "rate_per_kg": 45,
           "fixed_fee": 18
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 42,
+          "rate_per_kg": 46,
           "fixed_fee": 18
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 42,
+          "rate_per_kg": 46,
           "fixed_fee": 18
         }
       ]
@@ -7928,25 +9002,25 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 43,
+          "rate_per_kg": 45,
           "fixed_fee": 25
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 45,
+          "rate_per_kg": 47,
           "fixed_fee": 24
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 46,
+          "rate_per_kg": 48,
           "fixed_fee": 24
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 46,
+          "rate_per_kg": 48,
           "fixed_fee": 24
         }
       ]
@@ -7962,7 +9036,7 @@
       "is_tax_included": false,
       "transit_days": "6-10工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -7970,37 +9044,37 @@
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 37,
+          "rate_per_kg": 41,
           "fixed_fee": 21
         },
         {
           "min_w": 0.1,
           "max_w": 0.3,
-          "rate_per_kg": 39,
+          "rate_per_kg": 43,
           "fixed_fee": 22
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 39,
+          "rate_per_kg": 43,
           "fixed_fee": 23
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 41,
+          "rate_per_kg": 45,
           "fixed_fee": 23
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 45,
+          "rate_per_kg": 49,
           "fixed_fee": 23
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 45,
+          "rate_per_kg": 49,
           "fixed_fee": 23
         }
       ]
@@ -8024,31 +9098,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 69,
+          "rate_per_kg": 73,
           "fixed_fee": 28
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 69,
+          "rate_per_kg": 73,
           "fixed_fee": 28
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 64,
+          "rate_per_kg": 68,
           "fixed_fee": 25
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 62,
+          "rate_per_kg": 66,
           "fixed_fee": 25
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 62,
+          "rate_per_kg": 66,
           "fixed_fee": 25
         }
       ]
@@ -8078,19 +9152,19 @@
         {
           "min_w": 0.25,
           "max_w": 2,
-          "rate_per_kg": 69,
+          "rate_per_kg": 75,
           "fixed_fee": 24
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 66,
+          "rate_per_kg": 72,
           "fixed_fee": 24
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 66,
+          "rate_per_kg": 72,
           "fixed_fee": 24
         }
       ]
@@ -8120,19 +9194,19 @@
         {
           "min_w": 0.25,
           "max_w": 2,
-          "rate_per_kg": 68,
+          "rate_per_kg": 74,
           "fixed_fee": 22
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 65,
+          "rate_per_kg": 71,
           "fixed_fee": 22
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 65,
+          "rate_per_kg": 71,
           "fixed_fee": 22
         }
       ]
@@ -8156,25 +9230,25 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 72,
+          "rate_per_kg": 76,
           "fixed_fee": 29
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 72,
+          "rate_per_kg": 76,
           "fixed_fee": 29
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 73,
+          "rate_per_kg": 77,
           "fixed_fee": 28
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 73,
+          "rate_per_kg": 77,
           "fixed_fee": 28
         }
       ]
@@ -8198,31 +9272,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 65,
+          "rate_per_kg": 69,
           "fixed_fee": 28
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 65,
+          "rate_per_kg": 69,
           "fixed_fee": 28
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 63,
+          "rate_per_kg": 67,
           "fixed_fee": 25
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 61,
+          "rate_per_kg": 65,
           "fixed_fee": 25
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 61,
+          "rate_per_kg": 65,
           "fixed_fee": 25
         }
       ]
@@ -8252,19 +9326,19 @@
         {
           "min_w": 0.25,
           "max_w": 2,
-          "rate_per_kg": 67,
+          "rate_per_kg": 73,
           "fixed_fee": 24
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 64,
+          "rate_per_kg": 70,
           "fixed_fee": 24
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 64,
+          "rate_per_kg": 70,
           "fixed_fee": 24
         }
       ]
@@ -8294,19 +9368,19 @@
         {
           "min_w": 0.25,
           "max_w": 2,
-          "rate_per_kg": 66,
+          "rate_per_kg": 72,
           "fixed_fee": 22
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 63,
+          "rate_per_kg": 69,
           "fixed_fee": 22
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 63,
+          "rate_per_kg": 69,
           "fixed_fee": 22
         }
       ]
@@ -8330,25 +9404,25 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 68,
+          "rate_per_kg": 73,
           "fixed_fee": 29
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 68,
+          "rate_per_kg": 73,
           "fixed_fee": 29
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 69,
+          "rate_per_kg": 74,
           "fixed_fee": 28
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 69,
+          "rate_per_kg": 74,
           "fixed_fee": 28
         }
       ]
@@ -8372,31 +9446,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 72,
+          "rate_per_kg": 76,
           "fixed_fee": 28
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 72,
+          "rate_per_kg": 76,
           "fixed_fee": 28
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 67,
+          "rate_per_kg": 71,
           "fixed_fee": 25
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 65,
+          "rate_per_kg": 69,
           "fixed_fee": 25
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 65,
+          "rate_per_kg": 69,
           "fixed_fee": 25
         }
       ]
@@ -8426,19 +9500,19 @@
         {
           "min_w": 0.25,
           "max_w": 2,
-          "rate_per_kg": 72,
+          "rate_per_kg": 78,
           "fixed_fee": 24
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 69,
+          "rate_per_kg": 75,
           "fixed_fee": 24
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 69,
+          "rate_per_kg": 75,
           "fixed_fee": 24
         }
       ]
@@ -8468,19 +9542,19 @@
         {
           "min_w": 0.25,
           "max_w": 2,
-          "rate_per_kg": 71,
+          "rate_per_kg": 77,
           "fixed_fee": 22
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 68,
+          "rate_per_kg": 74,
           "fixed_fee": 22
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 68,
+          "rate_per_kg": 74,
           "fixed_fee": 22
         }
       ]
@@ -8504,25 +9578,25 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 74,
+          "rate_per_kg": 78,
           "fixed_fee": 29
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 74,
+          "rate_per_kg": 78,
           "fixed_fee": 29
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 75,
+          "rate_per_kg": 79,
           "fixed_fee": 28
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 75,
+          "rate_per_kg": 79,
           "fixed_fee": 28
         }
       ]
@@ -8538,7 +9612,7 @@
       "is_tax_included": true,
       "transit_days": "8-13工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -8546,25 +9620,25 @@
         {
           "min_w": 0,
           "max_w": 0.4,
-          "rate_per_kg": 80,
+          "rate_per_kg": 83,
           "fixed_fee": 24
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 77,
+          "rate_per_kg": 80,
           "fixed_fee": 25
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 74,
+          "rate_per_kg": 77,
           "fixed_fee": 25
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 74,
+          "rate_per_kg": 77,
           "fixed_fee": 25
         }
       ]
@@ -8580,7 +9654,7 @@
       "is_tax_included": true,
       "transit_days": "8-12工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -8588,37 +9662,37 @@
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 77,
+          "rate_per_kg": 80,
           "fixed_fee": 26
         },
         {
           "min_w": 0.1,
           "max_w": 0.3,
-          "rate_per_kg": 79,
+          "rate_per_kg": 82,
           "fixed_fee": 26
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 79,
+          "rate_per_kg": 82,
           "fixed_fee": 26
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 77,
+          "rate_per_kg": 80,
           "fixed_fee": 27
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 77,
+          "rate_per_kg": 80,
           "fixed_fee": 27
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 77,
+          "rate_per_kg": 80,
           "fixed_fee": 27
         }
       ]
@@ -11306,7 +12380,7 @@
     {
       "id": "custom_1792656344818_dwbv4",
       "carrier": "万邦速达",
-      "name": "万邦特敏专线B",
+      "name": "万邦速达特敏专线B",
       "code": "WBSLHC",
       "country": "DE",
       "attribute": "sensitive",
@@ -11314,7 +12388,7 @@
       "is_tax_included": false,
       "transit_days": "6-10工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -11360,7 +12434,7 @@
     {
       "id": "custom_1792656344817_ncjbc",
       "carrier": "万邦速达",
-      "name": "万邦特敏专线B",
+      "name": "万邦速达特敏专线B",
       "code": "WBSLHC",
       "country": "IT",
       "attribute": "sensitive",
@@ -11376,25 +12450,25 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 56,
+          "rate_per_kg": 58,
           "fixed_fee": 25
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 56,
+          "rate_per_kg": 58,
           "fixed_fee": 24
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 56,
+          "rate_per_kg": 58,
           "fixed_fee": 24
         },
         {
           "min_w": 2,
           "max_w": 5,
-          "rate_per_kg": 56,
+          "rate_per_kg": 58,
           "fixed_fee": 24
         }
       ]
@@ -11402,7 +12476,7 @@
     {
       "id": "custom_1792656344817_gd99x",
       "carrier": "万邦速达",
-      "name": "万邦特敏专线B",
+      "name": "万邦速达特敏专线B",
       "code": "WBSLHC",
       "country": "CA",
       "attribute": "sensitive",
@@ -11426,7 +12500,7 @@
     {
       "id": "custom_1792656344816_dh61z",
       "carrier": "万邦速达",
-      "name": "万邦特敏专线B",
+      "name": "万邦速达特敏专线B",
       "code": "WBSLHC",
       "country": "CH",
       "attribute": "sensitive",
@@ -11434,7 +12508,7 @@
       "is_tax_included": true,
       "transit_days": "7-11工作日",
       "max_weight": 5,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "尾程纯DPD",
       "notes": "尾程纯DPD",
@@ -11442,25 +12516,25 @@
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 146,
+          "rate_per_kg": 148,
           "fixed_fee": 35
         },
         {
           "min_w": 0.1,
           "max_w": 0.2,
-          "rate_per_kg": 131,
+          "rate_per_kg": 133,
           "fixed_fee": 30
         },
         {
           "min_w": 0.2,
           "max_w": 0.5,
-          "rate_per_kg": 116,
+          "rate_per_kg": 118,
           "fixed_fee": 30
         },
         {
           "min_w": 0.5,
           "max_w": 5,
-          "rate_per_kg": 86,
+          "rate_per_kg": 88,
           "fixed_fee": 28
         }
       ]
@@ -11468,7 +12542,7 @@
     {
       "id": "custom_1792656344814_zxzun",
       "carrier": "万邦速达",
-      "name": "万邦特敏专线B",
+      "name": "万邦速达特敏专线B",
       "code": "WBSLHC",
       "country": "FR",
       "attribute": "sensitive",
@@ -11484,7 +12558,7 @@
         {
           "min_w": 0,
           "max_w": 2,
-          "rate_per_kg": 60,
+          "rate_per_kg": 62,
           "fixed_fee": 24
         }
       ]
@@ -11492,7 +12566,7 @@
     {
       "id": "custom_1792656344810_505bf",
       "carrier": "万邦速达",
-      "name": "万邦特敏专线B",
+      "name": "万邦速达特敏专线B",
       "code": "WBSLHC",
       "country": "UK",
       "attribute": "sensitive",
@@ -11508,31 +12582,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 57,
+          "rate_per_kg": 61,
           "fixed_fee": 16
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 58,
+          "rate_per_kg": 62,
           "fixed_fee": 16
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 59,
+          "rate_per_kg": 63,
           "fixed_fee": 16
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 60,
+          "rate_per_kg": 64,
           "fixed_fee": 16
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 61,
+          "rate_per_kg": 65,
           "fixed_fee": 16
         }
       ]
@@ -11540,7 +12614,7 @@
     {
       "id": "custom_1792656267810_mr9bh",
       "carrier": "万邦速达",
-      "name": "万邦速达特敏专线A",
+      "name": "万邦专线挂号A",
       "code": "HSSLR",
       "country": "UK",
       "attribute": "sensitive",
@@ -11556,31 +12630,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 47,
+          "rate_per_kg": 56,
           "fixed_fee": 16
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 50,
+          "rate_per_kg": 59,
           "fixed_fee": 16
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 51,
+          "rate_per_kg": 60,
           "fixed_fee": 16
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 52,
+          "rate_per_kg": 61,
           "fixed_fee": 16
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 54,
+          "rate_per_kg": 63,
           "fixed_fee": 16
         }
       ]
@@ -11596,7 +12670,7 @@
       "is_tax_included": true,
       "transit_days": "4-6工作日",
       "max_weight": 10,
-      "max_dimensions": "60*40*40cm, Min size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -11620,7 +12694,7 @@
       "is_tax_included": true,
       "transit_days": "7-11工作日",
       "max_weight": 5,
-      "max_dimensions": "60*40*40cm, Min size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "尾程纯DPD",
       "notes": "尾程纯DPD",
@@ -11628,31 +12702,31 @@
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 135,
+          "rate_per_kg": 137,
           "fixed_fee": 30
         },
         {
           "min_w": 0.1,
           "max_w": 0.2,
-          "rate_per_kg": 137,
+          "rate_per_kg": 139,
           "fixed_fee": 25
         },
         {
           "min_w": 0.2,
           "max_w": 0.5,
-          "rate_per_kg": 105,
+          "rate_per_kg": 107,
           "fixed_fee": 22
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 90,
+          "rate_per_kg": 92,
           "fixed_fee": 18
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 85,
+          "rate_per_kg": 87,
           "fixed_fee": 18
         }
       ]
@@ -11676,31 +12750,31 @@
         {
           "min_w": 0,
           "max_w": 0.25,
-          "rate_per_kg": 42,
+          "rate_per_kg": 48,
           "fixed_fee": 21
         },
         {
           "min_w": 0.25,
           "max_w": 0.5,
-          "rate_per_kg": 42,
+          "rate_per_kg": 48,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 42,
+          "rate_per_kg": 48,
           "fixed_fee": 18
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 43,
+          "rate_per_kg": 49,
           "fixed_fee": 18
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 43,
+          "rate_per_kg": 49,
           "fixed_fee": 18
         }
       ]
@@ -11758,7 +12832,7 @@
       "is_tax_included": false,
       "transit_days": "7-9工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm, MIN SIZE: 16cm*11cm*1cm",
+      "max_dimensions": "60*40*40cm; MIN SIZE: 16cm*11cm*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -11766,31 +12840,31 @@
         {
           "min_w": 0,
           "max_w": 0.2,
-          "rate_per_kg": 55,
+          "rate_per_kg": 59,
           "fixed_fee": 21
         },
         {
           "min_w": 0.2,
           "max_w": 0.4,
-          "rate_per_kg": 55,
+          "rate_per_kg": 59,
           "fixed_fee": 21
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 54,
+          "rate_per_kg": 58,
           "fixed_fee": 21
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 54,
+          "rate_per_kg": 58,
           "fixed_fee": 21
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 53,
+          "rate_per_kg": 57,
           "fixed_fee": 21
         }
       ]
@@ -11806,7 +12880,7 @@
       "is_tax_included": false,
       "transit_days": "6-10工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm, MIN SIZE: 15cm*11cm*1cm",
+      "max_dimensions": "60*40*40cm; MIN SIZE: 15cm*11cm*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -11868,31 +12942,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 43,
+          "rate_per_kg": 52,
           "fixed_fee": 16
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 46,
+          "rate_per_kg": 55,
           "fixed_fee": 16
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 47,
+          "rate_per_kg": 56,
           "fixed_fee": 16
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 48,
+          "rate_per_kg": 57,
           "fixed_fee": 16
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 50,
+          "rate_per_kg": 59,
           "fixed_fee": 16
         }
       ]
@@ -11908,7 +12982,7 @@
       "is_tax_included": true,
       "transit_days": "9-12工作日",
       "max_weight": 30,
-      "max_dimensions": "55*45*40cm, Min size:15*10",
+      "max_dimensions": "55cm*45cm*40cm; Min size:15*10cm",
       "volumetric_factor": 8000,
       "remark": "50G起重",
       "notes": "50G起重",
@@ -11961,7 +13035,7 @@
     {
       "id": "custom_1792656174315_7kob8",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "NZ",
       "attribute": "sensitive",
@@ -11969,7 +13043,7 @@
       "is_tax_included": true,
       "transit_days": "8-10工作日",
       "max_weight": 20,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -11997,7 +13071,7 @@
     {
       "id": "custom_1792656174315_e9fip",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线（4区）",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "AU",
       "attribute": "sensitive",
@@ -12046,7 +13120,7 @@
     {
       "id": "custom_1792656174314_ybnu1",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "CH",
       "attribute": "sensitive",
@@ -12054,7 +13128,7 @@
       "is_tax_included": true,
       "transit_days": "7-11工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "尾程纯DPD",
       "notes": "尾程纯DPD",
@@ -12062,37 +13136,37 @@
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 136,
+          "rate_per_kg": 138,
           "fixed_fee": 30
         },
         {
           "min_w": 0.1,
           "max_w": 0.2,
-          "rate_per_kg": 138,
+          "rate_per_kg": 140,
           "fixed_fee": 25
         },
         {
           "min_w": 0.2,
           "max_w": 0.5,
-          "rate_per_kg": 115,
+          "rate_per_kg": 117,
           "fixed_fee": 22
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 77,
+          "rate_per_kg": 79,
           "fixed_fee": 22
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 75,
+          "rate_per_kg": 77,
           "fixed_fee": 22
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 65,
+          "rate_per_kg": 67,
           "fixed_fee": 15
         }
       ]
@@ -12100,7 +13174,7 @@
     {
       "id": "custom_1792656174314_fc4bg",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "GR",
       "attribute": "sensitive",
@@ -12116,13 +13190,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 58,
+          "rate_per_kg": 60,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 58,
+          "rate_per_kg": 60,
           "fixed_fee": 18
         }
       ]
@@ -12130,7 +13204,7 @@
     {
       "id": "custom_1792656174313_3wckv",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "NL",
       "attribute": "sensitive",
@@ -12146,31 +13220,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 64,
+          "rate_per_kg": 69,
           "fixed_fee": 23
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 63,
+          "rate_per_kg": 68,
           "fixed_fee": 23
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 56,
+          "rate_per_kg": 62,
           "fixed_fee": 21
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 53,
+          "rate_per_kg": 59,
           "fixed_fee": 21
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 53,
+          "rate_per_kg": 59,
           "fixed_fee": 21
         }
       ]
@@ -12178,7 +13252,7 @@
     {
       "id": "custom_1792656174313_i7j91",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "MX",
       "attribute": "sensitive",
@@ -12221,7 +13295,7 @@
     {
       "id": "custom_1792656174313_pbmi0",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "CA",
       "attribute": "sensitive",
@@ -12238,20 +13312,20 @@
           "min_w": 0,
           "max_w": 0.15,
           "rate_per_kg": 71,
-          "fixed_fee": 18,
+          "fixed_fee": 12.5,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.15,
           "max_w": 0.45,
           "rate_per_kg": 71,
-          "fixed_fee": 19
+          "fixed_fee": 14.5
         },
         {
           "min_w": 0.45,
           "max_w": 0.75,
           "rate_per_kg": 79,
-          "fixed_fee": 19
+          "fixed_fee": 15
         },
         {
           "min_w": 0.75,
@@ -12276,7 +13350,7 @@
     {
       "id": "custom_1792656174312_i4nkt",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "ES",
       "attribute": "sensitive",
@@ -12292,31 +13366,31 @@
         {
           "min_w": 0,
           "max_w": 0.25,
-          "rate_per_kg": 45,
+          "rate_per_kg": 49,
           "fixed_fee": 21
         },
         {
           "min_w": 0.25,
           "max_w": 0.5,
-          "rate_per_kg": 45,
+          "rate_per_kg": 49,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 45,
+          "rate_per_kg": 49,
           "fixed_fee": 18
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 46,
+          "rate_per_kg": 50,
           "fixed_fee": 18
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 46,
+          "rate_per_kg": 50,
           "fixed_fee": 18
         }
       ]
@@ -12324,7 +13398,7 @@
     {
       "id": "custom_1792656174312_6cs6j",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "IT",
       "attribute": "sensitive",
@@ -12366,7 +13440,7 @@
     {
       "id": "custom_1792656174312_bthuz",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "FR",
       "attribute": "sensitive",
@@ -12374,7 +13448,7 @@
       "is_tax_included": false,
       "transit_days": "7-9工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMIN SIZE: 16cm*11cm*1cm",
+      "max_dimensions": "60*40*40cm; MIN SIZE: 16cm*11cm*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -12382,31 +13456,31 @@
         {
           "min_w": 0,
           "max_w": 0.2,
-          "rate_per_kg": 58,
+          "rate_per_kg": 60,
           "fixed_fee": 21
         },
         {
           "min_w": 0.2,
           "max_w": 0.4,
-          "rate_per_kg": 58,
+          "rate_per_kg": 60,
           "fixed_fee": 21
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 57,
+          "rate_per_kg": 59,
           "fixed_fee": 21
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 57,
+          "rate_per_kg": 59,
           "fixed_fee": 21
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 56,
+          "rate_per_kg": 58,
           "fixed_fee": 21
         }
       ]
@@ -12414,7 +13488,7 @@
     {
       "id": "custom_1792656174312_x5xny",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "DE",
       "attribute": "sensitive",
@@ -12422,7 +13496,7 @@
       "is_tax_included": false,
       "transit_days": "6-10工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMIN SIZE: 15cm*11cm*1cm",
+      "max_dimensions": "60*40*40cm; MIN SIZE: 15cm*11cm*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -12468,7 +13542,7 @@
     {
       "id": "custom_1792656174310_o1anf",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "UK",
       "attribute": "sensitive",
@@ -12484,31 +13558,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 50,
+          "rate_per_kg": 54,
           "fixed_fee": 16
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 53,
+          "rate_per_kg": 57,
           "fixed_fee": 16
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 54,
+          "rate_per_kg": 58,
           "fixed_fee": 16
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 55,
+          "rate_per_kg": 59,
           "fixed_fee": 16
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 57,
+          "rate_per_kg": 61,
           "fixed_fee": 16
         }
       ]
@@ -12516,7 +13590,7 @@
     {
       "id": "wb_us_ecslr_nationwide",
       "carrier": "万邦速达",
-      "name": "万邦敏感专线",
+      "name": "万邦速达敏感专线",
       "code": "ECSLR",
       "country": "US",
       "attribute": "sensitive",
@@ -12524,7 +13598,7 @@
       "is_tax_included": true,
       "transit_days": "9-12工作日",
       "max_weight": 30,
-      "max_dimensions": "55cm*45cm*40cm\nMin size:15*10",
+      "max_dimensions": "55cm*45cm*40cm; Min size:15*10cm",
       "volumetric_factor": 8000,
       "remark": "50G起重",
       "notes": "50G起重",
@@ -12585,27 +13659,27 @@
       "is_tax_included": false,
       "transit_days": "10-12工作日",
       "max_weight": 30,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm",
-      "volumetric_factor": 18000,
+      "max_dimensions": "L<60cm; L+W+H<=90cm",
+      "volumetric_factor": 8000,
       "remark": "3倍免泡",
       "notes": "3倍免泡",
       "tiers": [
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 45,
+          "rate_per_kg": 48,
           "fixed_fee": 20
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 43,
+          "rate_per_kg": 46,
           "fixed_fee": 20
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 43,
+          "rate_per_kg": 46,
           "fixed_fee": 20
         }
       ]
@@ -12622,38 +13696,38 @@
       "transit_days": "8-12工作日",
       "max_weight": 30,
       "max_dimensions": "60*40*40cm",
-      "volumetric_factor": 18000,
+      "volumetric_factor": 8000,
       "remark": "3倍免泡",
       "notes": "3倍免泡",
       "tiers": [
         {
           "min_w": 0,
           "max_w": 0.25,
-          "rate_per_kg": 39,
+          "rate_per_kg": 43,
           "fixed_fee": 18
         },
         {
           "min_w": 0.25,
           "max_w": 0.5,
-          "rate_per_kg": 39,
+          "rate_per_kg": 43,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 39,
+          "rate_per_kg": 43,
           "fixed_fee": 18
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 40,
+          "rate_per_kg": 44,
           "fixed_fee": 18
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 40,
+          "rate_per_kg": 44,
           "fixed_fee": 18
         }
       ]
@@ -12670,7 +13744,7 @@
       "transit_days": "8-12工作日",
       "max_weight": 5,
       "max_dimensions": "60*40*40cm",
-      "volumetric_factor": 18000,
+      "volumetric_factor": 8000,
       "remark": "3倍免泡",
       "notes": "3倍免泡",
       "tiers": [
@@ -12711,39 +13785,39 @@
       "is_tax_included": false,
       "transit_days": "6-11工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
-      "volumetric_factor": 18000,
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
       "remark": "3倍免泡",
       "notes": "3倍免泡",
       "tiers": [
         {
           "min_w": 0,
           "max_w": 0.2,
-          "rate_per_kg": 49,
+          "rate_per_kg": 51,
           "fixed_fee": 20
         },
         {
           "min_w": 0.2,
           "max_w": 0.4,
-          "rate_per_kg": 49,
+          "rate_per_kg": 51,
           "fixed_fee": 20
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 48,
+          "rate_per_kg": 51,
           "fixed_fee": 21
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 48,
+          "rate_per_kg": 51,
           "fixed_fee": 21
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 47,
+          "rate_per_kg": 50,
           "fixed_fee": 21
         }
       ]
@@ -12759,45 +13833,45 @@
       "is_tax_included": false,
       "transit_days": "6-10工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
-      "volumetric_factor": 18000,
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
+      "volumetric_factor": 8000,
       "remark": "3倍免泡",
       "notes": "3倍免泡",
       "tiers": [
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 34,
+          "rate_per_kg": 38,
           "fixed_fee": 21
         },
         {
           "min_w": 0.1,
           "max_w": 0.3,
-          "rate_per_kg": 36,
+          "rate_per_kg": 40,
           "fixed_fee": 22
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 36,
+          "rate_per_kg": 40,
           "fixed_fee": 23
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 38,
+          "rate_per_kg": 42,
           "fixed_fee": 23
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 42,
+          "rate_per_kg": 46,
           "fixed_fee": 23
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 42,
+          "rate_per_kg": 46,
           "fixed_fee": 23
         }
       ]
@@ -12814,38 +13888,38 @@
       "transit_days": "7-10工作日",
       "max_weight": 20,
       "max_dimensions": "60*40*40cm",
-      "volumetric_factor": 18000,
-      "remark": "3倍免泡；偏远地区限重20KG；偏远地区体积限制0.031m³",
-      "notes": "3倍免泡；偏远地区限重20KG；偏远地区体积限制0.031m³",
+      "volumetric_factor": 8000,
+      "remark": "偏远地区限重20KG；偏远地区体积限制0.031m³；3倍免泡",
+      "notes": "偏远地区限重20KG；偏远地区体积限制0.031m³；3倍免泡",
       "tiers": [
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 38,
+          "rate_per_kg": 44,
           "fixed_fee": 16
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 40,
+          "rate_per_kg": 46,
           "fixed_fee": 16
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 42,
+          "rate_per_kg": 48,
           "fixed_fee": 16
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 43,
+          "rate_per_kg": 49,
           "fixed_fee": 16
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 44,
+          "rate_per_kg": 50,
           "fixed_fee": 16
         }
       ]
@@ -21167,7 +22241,7 @@
       "is_tax_included": true,
       "transit_days": "8-13工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -21175,25 +22249,25 @@
         {
           "min_w": 0,
           "max_w": 0.4,
-          "rate_per_kg": 70,
+          "rate_per_kg": 74,
           "fixed_fee": 24
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 70,
+          "rate_per_kg": 74,
           "fixed_fee": 25
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 69,
+          "rate_per_kg": 73,
           "fixed_fee": 25
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 69,
+          "rate_per_kg": 73,
           "fixed_fee": 25
         }
       ]
@@ -21263,7 +22337,7 @@
       "is_tax_included": false,
       "transit_days": "6-11工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -21271,31 +22345,31 @@
         {
           "min_w": 0,
           "max_w": 0.2,
-          "rate_per_kg": 52,
+          "rate_per_kg": 54,
           "fixed_fee": 20
         },
         {
           "min_w": 0.2,
           "max_w": 0.4,
-          "rate_per_kg": 52,
+          "rate_per_kg": 54,
           "fixed_fee": 20
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 51,
+          "rate_per_kg": 54,
           "fixed_fee": 21
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 51,
+          "rate_per_kg": 55,
           "fixed_fee": 21
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 50,
+          "rate_per_kg": 54,
           "fixed_fee": 21
         }
       ]
@@ -21311,7 +22385,7 @@
       "is_tax_included": true,
       "transit_days": "8-13工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -21319,25 +22393,25 @@
         {
           "min_w": 0,
           "max_w": 0.4,
-          "rate_per_kg": 77,
+          "rate_per_kg": 80,
           "fixed_fee": 24
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 74,
+          "rate_per_kg": 77,
           "fixed_fee": 25
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 71,
+          "rate_per_kg": 74,
           "fixed_fee": 25
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 71,
+          "rate_per_kg": 74,
           "fixed_fee": 25
         }
       ]
@@ -21353,7 +22427,7 @@
       "is_tax_included": false,
       "transit_days": "6-9工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -21361,31 +22435,31 @@
         {
           "min_w": 0,
           "max_w": 0.2,
-          "rate_per_kg": 55,
+          "rate_per_kg": 57,
           "fixed_fee": 21
         },
         {
           "min_w": 0.2,
           "max_w": 0.4,
-          "rate_per_kg": 55,
+          "rate_per_kg": 57,
           "fixed_fee": 21
         },
         {
           "min_w": 0.4,
           "max_w": 1,
-          "rate_per_kg": 54,
+          "rate_per_kg": 56,
           "fixed_fee": 21
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 54,
+          "rate_per_kg": 56,
           "fixed_fee": 21
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 53,
+          "rate_per_kg": 55,
           "fixed_fee": 21
         }
       ]
@@ -21401,7 +22475,7 @@
       "is_tax_included": true,
       "transit_days": "8-12工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -21409,37 +22483,37 @@
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 63,
+          "rate_per_kg": 69,
           "fixed_fee": 26
         },
         {
           "min_w": 0.1,
           "max_w": 0.3,
-          "rate_per_kg": 62,
+          "rate_per_kg": 68,
           "fixed_fee": 26
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 62,
+          "rate_per_kg": 68,
           "fixed_fee": 26
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 62,
+          "rate_per_kg": 68,
           "fixed_fee": 27
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 62,
+          "rate_per_kg": 68,
           "fixed_fee": 27
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 62,
+          "rate_per_kg": 68,
           "fixed_fee": 27
         }
       ]
@@ -21509,7 +22583,7 @@
       "is_tax_included": true,
       "transit_days": "8-12工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -21517,37 +22591,37 @@
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 74,
+          "rate_per_kg": 77,
           "fixed_fee": 26
         },
         {
           "min_w": 0.1,
           "max_w": 0.3,
-          "rate_per_kg": 76,
+          "rate_per_kg": 79,
           "fixed_fee": 26
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 76,
+          "rate_per_kg": 79,
           "fixed_fee": 26
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 74,
+          "rate_per_kg": 77,
           "fixed_fee": 27
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 74,
+          "rate_per_kg": 77,
           "fixed_fee": 27
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 74,
+          "rate_per_kg": 77,
           "fixed_fee": 27
         }
       ]
@@ -21563,7 +22637,7 @@
       "is_tax_included": false,
       "transit_days": "6-10工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -21625,31 +22699,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 42,
+          "rate_per_kg": 48,
           "fixed_fee": 16
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 45,
+          "rate_per_kg": 51,
           "fixed_fee": 16
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 47,
+          "rate_per_kg": 53,
           "fixed_fee": 16
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 48,
+          "rate_per_kg": 54,
           "fixed_fee": 16
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 49,
+          "rate_per_kg": 55,
           "fixed_fee": 16
         }
       ]
@@ -21733,31 +22807,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 46,
+          "rate_per_kg": 50,
           "fixed_fee": 16
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 49,
+          "rate_per_kg": 53,
           "fixed_fee": 16
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 50,
+          "rate_per_kg": 54,
           "fixed_fee": 16
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 51,
+          "rate_per_kg": 55,
           "fixed_fee": 16
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 53,
+          "rate_per_kg": 57,
           "fixed_fee": 16
         }
       ]
@@ -21782,20 +22856,20 @@
           "min_w": 0,
           "max_w": 0.15,
           "rate_per_kg": 60,
-          "fixed_fee": 18,
+          "fixed_fee": 13.5,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.15,
           "max_w": 0.45,
           "rate_per_kg": 62,
-          "fixed_fee": 19
+          "fixed_fee": 15.5
         },
         {
           "min_w": 0.45,
           "max_w": 0.75,
           "rate_per_kg": 70,
-          "fixed_fee": 19
+          "fixed_fee": 16.5
         },
         {
           "min_w": 0.75,
@@ -21934,7 +23008,7 @@
     {
       "id": "wb_au_std_general",
       "carrier": "万邦速达",
-      "name": "万邦专线挂号普货（4区）",
+      "name": "万邦专线挂号普货",
       "code": "EUSLPHR",
       "country": "AU",
       "attribute": "general",
@@ -21950,32 +23024,32 @@
         {
           "min_w": 0,
           "max_w": 0.25,
-          "rate_per_kg": 70,
+          "rate_per_kg": 72,
           "fixed_fee": 60,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.25,
           "max_w": 0.5,
-          "rate_per_kg": 70,
+          "rate_per_kg": 72,
           "fixed_fee": 60
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 81,
+          "rate_per_kg": 83,
           "fixed_fee": 85
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 81,
+          "rate_per_kg": 83,
           "fixed_fee": 85
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 81,
+          "rate_per_kg": 83,
           "fixed_fee": 85
         }
       ]
@@ -22089,31 +23163,31 @@
         {
           "min_w": 0,
           "max_w": 0.25,
-          "rate_per_kg": 42,
+          "rate_per_kg": 46,
           "fixed_fee": 21
         },
         {
           "min_w": 0.25,
           "max_w": 0.5,
-          "rate_per_kg": 42,
+          "rate_per_kg": 46,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 42,
+          "rate_per_kg": 46,
           "fixed_fee": 18
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 43,
+          "rate_per_kg": 47,
           "fixed_fee": 18
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 43,
+          "rate_per_kg": 47,
           "fixed_fee": 18
         }
       ]
@@ -22138,20 +23212,20 @@
           "min_w": 0,
           "max_w": 0.15,
           "rate_per_kg": 71,
-          "fixed_fee": 18,
+          "fixed_fee": 12.5,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.15,
           "max_w": 0.45,
           "rate_per_kg": 71,
-          "fixed_fee": 19
+          "fixed_fee": 14.5
         },
         {
           "min_w": 0.45,
           "max_w": 0.75,
           "rate_per_kg": 79,
-          "fixed_fee": 19
+          "fixed_fee": 15
         },
         {
           "min_w": 0.75,
@@ -22192,19 +23266,19 @@
         {
           "min_w": 0,
           "max_w": 0.2,
-          "rate_per_kg": 67,
+          "rate_per_kg": 70,
           "fixed_fee": 12
         },
         {
           "min_w": 0.2,
           "max_w": 2,
-          "rate_per_kg": 50,
+          "rate_per_kg": 53,
           "fixed_fee": 15
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 51,
+          "rate_per_kg": 54,
           "fixed_fee": 15
         }
       ]
@@ -22228,19 +23302,19 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 48,
+          "rate_per_kg": 50,
           "fixed_fee": 20
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 48,
+          "rate_per_kg": 50,
           "fixed_fee": 20
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 48,
+          "rate_per_kg": 50,
           "fixed_fee": 20
         }
       ]
@@ -22276,13 +23350,13 @@
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 71,
+          "rate_per_kg": 73,
           "fixed_fee": 21
         },
         {
           "min_w": 2,
           "max_w": 30,
-          "rate_per_kg": 71,
+          "rate_per_kg": 73,
           "fixed_fee": 21
         }
       ]
@@ -22306,31 +23380,31 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 61,
+          "rate_per_kg": 66,
           "fixed_fee": 24
         },
         {
           "min_w": 0.3,
           "max_w": 0.5,
-          "rate_per_kg": 60,
+          "rate_per_kg": 65,
           "fixed_fee": 24
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 53,
+          "rate_per_kg": 59,
           "fixed_fee": 21
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 50,
+          "rate_per_kg": 56,
           "fixed_fee": 21
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 50,
+          "rate_per_kg": 56,
           "fixed_fee": 21
         }
       ]
@@ -22354,13 +23428,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 71,
+          "rate_per_kg": 74,
           "fixed_fee": 23
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 49,
+          "rate_per_kg": 52,
           "fixed_fee": 23
         }
       ]
@@ -22384,13 +23458,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 51,
+          "rate_per_kg": 54,
           "fixed_fee": 22
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 47,
+          "rate_per_kg": 50,
           "fixed_fee": 22
         }
       ]
@@ -22414,13 +23488,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 48,
+          "rate_per_kg": 51,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 48,
+          "rate_per_kg": 51,
           "fixed_fee": 21
         }
       ]
@@ -22444,13 +23518,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 32,
+          "rate_per_kg": 35,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 20,
-          "rate_per_kg": 48,
+          "rate_per_kg": 51,
           "fixed_fee": 21
         }
       ]
@@ -22474,13 +23548,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 111,
+          "rate_per_kg": 113,
           "fixed_fee": 32
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 95,
+          "rate_per_kg": 97,
           "fixed_fee": 32
         }
       ]
@@ -22496,7 +23570,7 @@
       "is_tax_included": false,
       "transit_days": "8-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -22504,13 +23578,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 49,
+          "rate_per_kg": 52,
           "fixed_fee": 26
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 49,
+          "rate_per_kg": 52,
           "fixed_fee": 26
         }
       ]
@@ -22526,7 +23600,7 @@
       "is_tax_included": false,
       "transit_days": "8-12工作日",
       "max_weight": 10,
-      "max_dimensions": "L≤60cm\nW≤58cm\nH≤36cm",
+      "max_dimensions": "L≤60cm; W≤58cm; H≤36cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -22534,13 +23608,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 90,
+          "rate_per_kg": 92,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 81,
+          "rate_per_kg": 83,
           "fixed_fee": 21
         }
       ]
@@ -22556,7 +23630,7 @@
       "is_tax_included": false,
       "transit_days": "8-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -22594,13 +23668,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 81,
+          "rate_per_kg": 83,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 79,
+          "rate_per_kg": 81,
           "fixed_fee": 21
         }
       ]
@@ -22616,7 +23690,7 @@
       "is_tax_included": false,
       "transit_days": "10-12工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -22624,13 +23698,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 42,
+          "rate_per_kg": 45,
           "fixed_fee": 26
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 52,
+          "rate_per_kg": 55,
           "fixed_fee": 26
         }
       ]
@@ -22654,13 +23728,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 74,
+          "rate_per_kg": 76,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 55,
+          "rate_per_kg": 57,
           "fixed_fee": 18
         }
       ]
@@ -22684,13 +23758,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 44,
+          "rate_per_kg": 47,
           "fixed_fee": 20
         },
         {
           "min_w": 0.5,
           "max_w": 30,
-          "rate_per_kg": 44,
+          "rate_per_kg": 47,
           "fixed_fee": 20
         }
       ]
@@ -22714,19 +23788,19 @@
         {
           "min_w": 0,
           "max_w": 0.3,
-          "rate_per_kg": 90,
+          "rate_per_kg": 96,
           "fixed_fee": 36
         },
         {
           "min_w": 0.3,
           "max_w": 1,
-          "rate_per_kg": 88,
+          "rate_per_kg": 94,
           "fixed_fee": 36
         },
         {
           "min_w": 1,
           "max_w": 20,
-          "rate_per_kg": 80,
+          "rate_per_kg": 86,
           "fixed_fee": 30
         }
       ]
@@ -22742,7 +23816,7 @@
       "is_tax_included": false,
       "transit_days": "8-12工作日",
       "max_weight": 20,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "50G起重",
       "notes": "50G起重",
@@ -22750,26 +23824,26 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 69,
+          "rate_per_kg": 74,
           "fixed_fee": 21,
           "min_bill_w": 0.05
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 73,
+          "rate_per_kg": 78,
           "fixed_fee": 21
         },
         {
           "min_w": 1,
           "max_w": 2,
-          "rate_per_kg": 75,
+          "rate_per_kg": 80,
           "fixed_fee": 21
         },
         {
           "min_w": 2,
           "max_w": 20,
-          "rate_per_kg": 75,
+          "rate_per_kg": 80,
           "fixed_fee": 21
         }
       ]
@@ -22823,13 +23897,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 55,
+          "rate_per_kg": 57,
           "fixed_fee": 18
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 55,
+          "rate_per_kg": 57,
           "fixed_fee": 18
         }
       ]
@@ -22845,7 +23919,7 @@
       "is_tax_included": true,
       "transit_days": "7-11工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "尾程纯DPD",
       "notes": "尾程纯DPD",
@@ -22853,37 +23927,37 @@
         {
           "min_w": 0,
           "max_w": 0.1,
-          "rate_per_kg": 133,
+          "rate_per_kg": 135,
           "fixed_fee": 30
         },
         {
           "min_w": 0.1,
           "max_w": 0.2,
-          "rate_per_kg": 135,
+          "rate_per_kg": 137,
           "fixed_fee": 25
         },
         {
           "min_w": 0.2,
           "max_w": 0.5,
-          "rate_per_kg": 103,
+          "rate_per_kg": 105,
           "fixed_fee": 22
         },
         {
           "min_w": 0.5,
           "max_w": 1,
-          "rate_per_kg": 85,
+          "rate_per_kg": 87,
           "fixed_fee": 18
         },
         {
           "min_w": 1,
           "max_w": 5,
-          "rate_per_kg": 75,
+          "rate_per_kg": 77,
           "fixed_fee": 18
         },
         {
           "min_w": 5,
           "max_w": 30,
-          "rate_per_kg": 63,
+          "rate_per_kg": 65,
           "fixed_fee": 14
         }
       ]
@@ -22899,7 +23973,7 @@
       "is_tax_included": true,
       "transit_days": "12-15工作日",
       "max_weight": 5,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -22943,13 +24017,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 85,
+          "rate_per_kg": 87,
           "fixed_fee": 21
         },
         {
           "min_w": 0.5,
           "max_w": 10,
-          "rate_per_kg": 83,
+          "rate_per_kg": 85,
           "fixed_fee": 21
         }
       ]
@@ -22965,7 +24039,7 @@
       "is_tax_included": false,
       "transit_days": "12-15工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -22995,7 +24069,7 @@
       "is_tax_included": false,
       "transit_days": "12-15工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -23003,13 +24077,13 @@
         {
           "min_w": 0,
           "max_w": 0.5,
-          "rate_per_kg": 117,
+          "rate_per_kg": 119,
           "fixed_fee": 24
         },
         {
           "min_w": 0.5,
           "max_w": 2,
-          "rate_per_kg": 117,
+          "rate_per_kg": 119,
           "fixed_fee": 24
         }
       ]
@@ -23025,7 +24099,7 @@
       "is_tax_included": true,
       "transit_days": "12-15工作日",
       "max_weight": 2,
-      "max_dimensions": "L<60cm\nL+W+H<=90cm\nMin size:15*11*1cm",
+      "max_dimensions": "L<60cm; L+W+H<=90cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -23512,7 +24586,7 @@
       "is_tax_included": true,
       "transit_days": "15-25工作日",
       "max_weight": 20,
-      "max_dimensions": "L<=60cm\nL+W+H<=90cm",
+      "max_dimensions": "L<=60cm; L+W+H<=90cm",
       "volumetric_factor": 8000,
       "remark": "50G起重",
       "notes": "50G起重",
@@ -23555,7 +24629,7 @@
       "is_tax_included": true,
       "transit_days": "8-10工作日",
       "max_weight": 30,
-      "max_dimensions": "60*40*40cm\nMin size:15*11*1cm",
+      "max_dimensions": "60*40*40cm; Min size:15*11*1cm",
       "volumetric_factor": 8000,
       "remark": "",
       "notes": "",
@@ -27178,7 +28252,7 @@
       "transit_days": "7-9工作日",
       "max_weight": 8,
       "max_dimensions": "55cm*40cm*40cm",
-      "volumetric_factor": 18000,
+      "volumetric_factor": 8000,
       "remark": "50G起重；软包装：3倍免泡",
       "notes": "50G起重；软包装：3倍免泡",
       "tiers": [
@@ -27239,7 +28313,7 @@
       "transit_days": "7-9工作日",
       "max_weight": 8,
       "max_dimensions": "55cm*40cm*40cm",
-      "volumetric_factor": 18000,
+      "volumetric_factor": 8000,
       "remark": "50G起重；软包装：3倍免泡",
       "notes": "50G起重；软包装：3倍免泡",
       "tiers": [
@@ -27544,7 +28618,7 @@
       "transit_days": "9-12工作日",
       "max_weight": 30,
       "max_dimensions": "55cm*45cm*40cm",
-      "volumetric_factor": 18000,
+      "volumetric_factor": 8000,
       "remark": "50G起重；3倍免泡",
       "notes": "50G起重；3倍免泡",
       "tiers": [
@@ -27663,7 +28737,7 @@
     {
       "id": "wb_us_wbslhc_nationwide",
       "carrier": "万邦速达",
-      "name": "万邦特敏专线B",
+      "name": "万邦速达特敏专线B",
       "code": "WBSLHC",
       "country": "US",
       "attribute": "sensitive",
@@ -27671,7 +28745,7 @@
       "is_tax_included": true,
       "transit_days": "9-12工作日",
       "max_weight": 30,
-      "max_dimensions": "55cm*45cm*40cm\nMin size:15*10",
+      "max_dimensions": "55cm*45cm*40cm; Min size:15*10cm",
       "volumetric_factor": 8000,
       "remark": "50G起重",
       "notes": "50G起重",
