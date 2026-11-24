@@ -7,3 +7,4 @@ scratch_*.txt
 patch_*.py
 build_*.py
 test_*.py
+cloudflared
