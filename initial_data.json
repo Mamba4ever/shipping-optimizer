@@ -18316,21 +18316,21 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.251,
+          "min_w": 0.25,
           "max_w": 0.5,
           "rate_per_kg": 47,
           "fixed_fee": 19,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 2,
           "rate_per_kg": 47,
           "fixed_fee": 19,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 30,
           "rate_per_kg": 47,
           "fixed_fee": 19,
@@ -18362,21 +18362,21 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 53,
           "fixed_fee": 24,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 55,
           "fixed_fee": 24,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 5,
           "rate_per_kg": 55,
           "fixed_fee": 24,
@@ -18408,21 +18408,21 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.301,
+          "min_w": 0.3,
           "max_w": 1,
           "rate_per_kg": 67,
           "fixed_fee": 25,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 67,
           "fixed_fee": 25,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 30,
           "rate_per_kg": 67,
           "fixed_fee": 25,
@@ -18454,35 +18454,35 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.101,
+          "min_w": 0.1,
           "max_w": 0.3,
           "rate_per_kg": 60,
           "fixed_fee": 24,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.301,
+          "min_w": 0.3,
           "max_w": 0.5,
           "rate_per_kg": 60,
           "fixed_fee": 24,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 60,
           "fixed_fee": 24,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 60,
           "fixed_fee": 24,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 30,
           "rate_per_kg": 60,
           "fixed_fee": 24,
@@ -18514,21 +18514,21 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.301,
+          "min_w": 0.3,
           "max_w": 1,
           "rate_per_kg": 67,
           "fixed_fee": 16,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 71,
           "fixed_fee": 16,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 20,
           "rate_per_kg": 73,
           "fixed_fee": 16,
@@ -18560,7 +18560,7 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 2,
           "rate_per_kg": 125,
           "fixed_fee": 30,
@@ -22637,7 +22637,7 @@
           "min_bill_w": 0
         },
         {
-          "min_w": 0.454,
+          "min_w": 0.453,
           "max_w": 0.55,
           "rate_per_kg": 118,
           "fixed_fee": 33,
@@ -25490,28 +25490,28 @@
           "min_bill_w": 0.05
         },
         {
-          "min_w": 0.251,
+          "min_w": 0.25,
           "max_w": 0.5,
           "rate_per_kg": 53,
           "fixed_fee": 24,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 53,
           "fixed_fee": 26,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 55,
           "fixed_fee": 26,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 20,
           "rate_per_kg": 58,
           "fixed_fee": 26,
@@ -25541,28 +25541,28 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.251,
+          "min_w": 0.25,
           "max_w": 0.5,
           "rate_per_kg": 62,
           "fixed_fee": 29,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 62,
           "fixed_fee": 29,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 62,
           "fixed_fee": 27,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 20,
           "rate_per_kg": 62,
           "fixed_fee": 27,
@@ -25592,28 +25592,28 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.251,
+          "min_w": 0.25,
           "max_w": 0.5,
           "rate_per_kg": 77,
           "fixed_fee": 50,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 77,
           "fixed_fee": 60,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 77,
           "fixed_fee": 60,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 20,
           "rate_per_kg": 77,
           "fixed_fee": 60,
@@ -25643,28 +25643,28 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.251,
+          "min_w": 0.25,
           "max_w": 0.5,
           "rate_per_kg": 87,
           "fixed_fee": 60,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 95,
           "fixed_fee": 85,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 93,
           "fixed_fee": 85,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 20,
           "rate_per_kg": 93,
           "fixed_fee": 85,
@@ -25694,28 +25694,28 @@
           "min_bill_w": 0.05
         },
         {
-          "min_w": 0.251,
+          "min_w": 0.25,
           "max_w": 0.5,
           "rate_per_kg": 50,
           "fixed_fee": 24,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 50,
           "fixed_fee": 26,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 52,
           "fixed_fee": 28,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 20,
           "rate_per_kg": 52,
           "fixed_fee": 28,
@@ -25745,28 +25745,28 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.251,
+          "min_w": 0.25,
           "max_w": 0.5,
           "rate_per_kg": 59,
           "fixed_fee": 34,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 61,
           "fixed_fee": 34,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 61,
           "fixed_fee": 36,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 20,
           "rate_per_kg": 61,
           "fixed_fee": 36,
@@ -25796,28 +25796,28 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.251,
+          "min_w": 0.25,
           "max_w": 0.5,
           "rate_per_kg": 70,
           "fixed_fee": 55,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 75,
           "fixed_fee": 66,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 75,
           "fixed_fee": 68,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 20,
           "rate_per_kg": 75,
           "fixed_fee": 70,
@@ -25847,28 +25847,28 @@
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.251,
+          "min_w": 0.25,
           "max_w": 0.5,
           "rate_per_kg": 80,
           "fixed_fee": 65,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 0.501,
+          "min_w": 0.5,
           "max_w": 1,
           "rate_per_kg": 90,
           "fixed_fee": 90,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 1.001,
+          "min_w": 1,
           "max_w": 2,
           "rate_per_kg": 105,
           "fixed_fee": 110,
           "min_bill_w": 0.03
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 20,
           "rate_per_kg": 105,
           "fixed_fee": 110,
@@ -28951,42 +28951,42 @@
           "min_bill_w": 0.05
         },
         {
-          "min_w": 0.101,
+          "min_w": 0.1,
           "max_w": 0.2,
           "rate_per_kg": 115,
           "fixed_fee": 21,
           "min_bill_w": 0.05
         },
         {
-          "min_w": 0.201,
+          "min_w": 0.2,
           "max_w": 0.3,
           "rate_per_kg": 110,
           "fixed_fee": 19,
           "min_bill_w": 0.05
         },
         {
-          "min_w": 0.301,
+          "min_w": 0.3,
           "max_w": 0.45,
           "rate_per_kg": 110,
           "fixed_fee": 19,
           "min_bill_w": 0.05
         },
         {
-          "min_w": 0.451,
+          "min_w": 0.45,
           "max_w": 0.7,
           "rate_per_kg": 106,
           "fixed_fee": 19,
           "min_bill_w": 0.05
         },
         {
-          "min_w": 0.701,
+          "min_w": 0.7,
           "max_w": 2,
           "rate_per_kg": 106,
           "fixed_fee": 12,
           "min_bill_w": 0.05
         },
         {
-          "min_w": 2.001,
+          "min_w": 2,
           "max_w": 30,
           "rate_per_kg": 97,
           "fixed_fee": 12,
