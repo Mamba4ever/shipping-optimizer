@@ -30,7 +30,7 @@
             <div class="flex items-center flex-wrap gap-2.5">
               <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
                 <span>跨境物流智能比价看板</span>
-                <span class="text-xs bg-indigo-500/30 text-indigo-200 border border-indigo-400/40 px-2 py-0.5 rounded-full font-mono">v9.0 全球团队协作版</span>
+                <span class="text-xs bg-indigo-500/30 text-indigo-200 border border-indigo-400/40 px-2 py-0.5 rounded-full font-mono">v10.0 全链路工作台</span>
               </h1>
               <!-- 实时云端同步状态指示灯 -->
               <span v-if="cloudStatus.connected" class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-2xs">
@@ -49,27 +49,33 @@
         </div>
 
         <!-- 导航选项卡 -->
-        <nav class="flex space-x-1 bg-slate-800 p-1 rounded-xl text-xs font-medium">
+        <nav class="flex flex-wrap space-x-1 bg-slate-800 p-1 rounded-xl text-xs font-medium">
           <button @click="currentTab = 'compare'" 
                   :class="currentTab === 'compare' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'"
-                  class="px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                  class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
             <span>⚡ 实时比价看板</span>
+          </button>
+          <button @click="currentTab = 'quote'" 
+                  :class="currentTab === 'quote' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'"
+                  class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+            <span>🧾 客户英文报价台</span>
+            <span v-if="quoteHistory.length > 0" class="bg-emerald-900/50 text-emerald-100 text-[10px] px-1.5 rounded-full">{{ quoteHistory.length }}</span>
           </button>
           <button @click="currentTab = 'chart'" 
                   :class="currentTab === 'chart' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'"
-                  class="px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
-            <span>📈 全重量段敏感性折线图</span>
+                  class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+            <span>📈 敏感性折线图</span>
           </button>
           <button @click="currentTab = 'import'" 
                   :class="currentTab === 'import' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'"
-                  class="px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
-            <span>📥 价格表录入与覆盖维护</span>
-            <span class="bg-amber-400 text-amber-950 text-[10px] px-1.5 py-0.2 rounded-full font-black">多国整表</span>
+                  class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+            <span>📥 录入·Excel·PK沙盘</span>
+            <span class="bg-amber-400 text-amber-950 text-[10px] px-1.5 py-0.2 rounded-full font-black">v10</span>
           </button>
           <button @click="currentTab = 'settings'" 
                   :class="currentTab === 'settings' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'"
-                  class="px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
-            <span>⚙️ 属性与国家配置</span>
+                  class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+            <span>⚙️ 配置</span>
             <span class="bg-slate-700 text-slate-200 text-[10px] px-1.5 rounded-full">{{ countries.length }}国</span>
           </button>
         </nav>
@@ -87,9 +93,21 @@
         <!-- 条件筛选面板 -->
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between border-b border-slate-100 pb-3 gap-3">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-3">
               <span class="text-base font-bold text-slate-900">🎯 比价查询条件</span>
-              <span class="text-xs text-slate-500">（选择多属性与参数，客观横向比对真实全成本）</span>
+              <!-- 双模式切换：按属性比价 vs 指定线路直查 -->
+              <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+                <button type="button" @click="compareMode = 'attribute'"
+                        :class="compareMode === 'attribute' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'text-slate-600 hover:text-slate-900 font-medium'"
+                        class="px-3 py-1 rounded-lg transition-all">
+                  🏷️ 按商品属性全网比价
+                </button>
+                <button type="button" @click="compareMode = 'route'"
+                        :class="compareMode === 'route' ? 'bg-amber-600 text-white font-bold shadow-xs' : 'text-slate-600 hover:text-slate-900 font-medium'"
+                        class="px-3 py-1 rounded-lg transition-all">
+                  🎯 按指定货代/线路直查 (忽略属性)
+                </button>
+              </div>
             </div>
             
             <!-- 欧盟汇率微调 -->
@@ -120,20 +138,51 @@
                 <span v-if="c.is_eu" class="text-[10px] opacity-75">(欧)</span>
               </button>
               
-              <!-- 更多国家下拉 -->
-              <select v-model="selectedCountry" class="text-xs bg-slate-100 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium cursor-pointer">
-                <option v-for="c in sortedCountries" :key="c.code" :value="c.code">
-                  {{ c.flag || '🌐' }} {{ c.name }} ({{ c.code }}) {{ c.is_eu ? '· 欧盟' : '' }}
-                </option>
-              </select>
+              <!-- 更多国家实时搜索下拉框（支持中文/二字码/全拼/拼音首字母） -->
+              <div class="relative">
+                <div class="flex items-center bg-white border border-indigo-300 rounded-lg px-2.5 py-1 shadow-2xs focus-within:ring-2 focus-within:ring-indigo-400">
+                  <span class="text-slate-400 text-xs mr-1.5">🔍</span>
+                  <input type="text"
+                         v-model="countryComboQuery"
+                         @focus="openCountryCombo"
+                         @blur="closeCountryComboDelayed"
+                         @keydown.down.prevent="moveCountryCombo(1)"
+                         @keydown.up.prevent="moveCountryCombo(-1)"
+                         @keydown.enter.prevent="selectHighlightedCountry"
+                         @keydown.esc="countryComboOpen = false"
+                         :placeholder="'搜国家: 中文/代码/拼音 (如 xby, ES, 西班牙) · 当前: ' + getCountryName(selectedCountry)"
+                         class="text-xs text-slate-800 placeholder-slate-400 bg-transparent outline-none w-64 sm:w-72 font-medium py-0.5">
+                  <button v-if="countryComboQuery" type="button" @mousedown.prevent="countryComboQuery = ''; openCountryCombo()" class="text-slate-400 hover:text-slate-600 text-xs ml-1">✕</button>
+                </div>
+                <div v-if="countryComboOpen" class="absolute left-0 mt-1 w-80 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto divide-y divide-slate-50">
+                  <button v-for="(c, cIdx) in filteredCountryComboList" :key="c.code"
+                          type="button"
+                          @mousedown.prevent="chooseCountryFromCombo(c.code)"
+                          :class="[cIdx === countryComboHiIdx ? 'bg-indigo-50 text-indigo-900' : 'hover:bg-slate-50', selectedCountry === c.code ? 'font-bold text-indigo-700' : 'text-slate-700']"
+                          class="w-full text-left px-3 py-2 text-xs flex items-center justify-between transition-colors">
+                    <span class="flex items-center gap-2">
+                      <span class="text-base">{{ c.flag || '🌐' }}</span>
+                      <span>{{ c.name }}</span>
+                      <span class="font-mono text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{{ c.code }}</span>
+                    </span>
+                    <span v-if="c.is_eu" class="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-semibold">欧盟 +5€</span>
+                  </button>
+                  <div v-if="filteredCountryComboList.length === 0" class="px-3 py-4 text-center text-xs text-slate-400">
+                    未匹配到国家，可点击右侧“+ 新增国家/地区”
+                  </div>
+                </div>
+              </div>
+              <span v-if="compareMode === 'route'" class="text-[11px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-1 rounded-lg font-medium">
+                当前选定：{{ getCountryName(selectedCountry) }} ({{ selectedCountry }})
+              </span>
             </div>
           </div>
 
-          <!-- 第二行：商品属性多选（核心功能：同台PK） -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
+          <!-- 第二行（模式A）：商品属性多选 + 防旧线干扰开关 -->
+          <div v-show="compareMode === 'attribute'" class="space-y-3">
+            <div class="flex items-center justify-between">
               <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider">
-                商品属性 <span class="text-indigo-600 font-normal">（可多选，选中的所有属性线路将在同一表格内公平横向比价）</span>
+                商品属性 <span class="text-indigo-600 font-normal">（可多选；勾选“敏感品”已自动兼容特敏A/B等线路）</span>
               </label>
               <span class="text-xs text-slate-500">已选 {{ selectedAttributes.length }} 个属性分类</span>
             </div>
@@ -146,6 +195,82 @@
                 <span>{{ attr.name }}</span>
                 <span class="text-[10px] text-slate-400">({{ getRouteCount(selectedCountry, attr.id) }}条线)</span>
               </label>
+            </div>
+
+            <!-- 过滤与防旧线干扰工具条 -->
+            <div class="flex flex-wrap items-center gap-3 pt-1 text-xs bg-slate-50/80 px-3 py-2 rounded-lg border border-slate-200/70">
+              <label class="flex items-center gap-1.5 cursor-pointer font-semibold" :class="filterCoreOnly ? 'text-amber-700' : 'text-slate-600'">
+                <input type="checkbox" v-model="filterCoreOnly" class="rounded text-amber-600">
+                <span>⭐ 仅看主力常用线 ({{ coreRouteCount }}条已标星)</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer font-semibold" :class="hideInactiveRoutes ? 'text-emerald-700' : 'text-slate-600'">
+                <input type="checkbox" v-model="hideInactiveRoutes" class="rounded text-emerald-600">
+                <span>🛡️ 自动隐藏已停用旧版线</span>
+              </label>
+              <div class="flex items-center gap-1.5 ml-auto">
+                <span class="text-slate-500">限定货代:</span>
+                <select v-model="compareCarrierFilter" class="border border-slate-300 rounded px-2 py-1 text-xs bg-white font-medium">
+                  <option value="ALL">全部合作货代</option>
+                  <option v-for="c in carriers" :key="c" :value="c">{{ c }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 第二行（模式B）：按指定货代/线路直接查价（完全忽略属性归类） -->
+          <div v-show="compareMode === 'route'" class="bg-amber-50/50 border border-amber-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+                  <span>🎯 指定线路直查模式</span>
+                  <span class="bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded text-[10px]">无视入库属性分类 · 业务员说走哪条直接搜来算</span>
+                </h3>
+                <p class="text-[11px] text-amber-800/80 mt-0.5">适用于：不确定当初归到哪个属性，或货代业务员私下推荐了某条特定线路（如“华速通”、“特敏B”、“大货18000”），想直接看精确运费。</p>
+              </div>
+              <label class="flex items-center gap-1.5 text-xs font-bold text-amber-900 cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-amber-200">
+                <input type="checkbox" v-model="directAllCountries" class="rounded text-amber-600">
+                <span>🌐 查看所选/搜索线路的全部国家报价（不限上方单国）</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">1. 选择货代公司</label>
+                <select v-model="directCarrierFilter" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
+                  <option value="ALL">全部货代 ({{ routes.length }}条)</option>
+                  <option v-for="c in carriers" :key="c" :value="c">{{ c }}</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1 flex items-center justify-between">
+                  <span>2. 搜索线路名称 / 渠道代码 / 备注</span>
+                  <button v-if="pinnedDirectRouteKeys.length > 0" type="button" @click="pinnedDirectRouteKeys = []" class="text-[11px] text-rose-600 hover:underline font-bold">
+                    清空已勾选对比 ({{ pinnedDirectRouteKeys.length }})
+                  </button>
+                </label>
+                <input type="text" v-model="directRouteQuery" placeholder="输入关键词如: 华速通、特敏B、18000、EUSL、THPHR（留空显示当前条件全部线路）"
+                       class="w-full border border-amber-300 rounded-lg px-3 py-1.5 bg-white font-medium focus:ring-2 focus:ring-amber-400 outline-none">
+              </div>
+            </div>
+
+            <!-- 候选线路快捷勾选条（支持点选锁定多条线路同台PK） -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold text-slate-600 flex items-center justify-between">
+                <span>点击下方渠道标签可锁定多条指定线路对比（不点则默认展示全部匹配结果）：</span>
+                <span class="text-slate-400">共匹配 {{ directCandidateGroups.length }} 个渠道系列</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-1">
+                <button v-for="g in directCandidateGroups.slice(0, 40)" :key="g.key"
+                        type="button"
+                        @click="togglePinDirectGroup(g.key)"
+                        :class="pinnedDirectRouteKeys.includes(g.key) ? 'bg-amber-600 text-white border-amber-700 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400'"
+                        class="border rounded-lg px-2.5 py-1 text-[11px] font-medium flex items-center gap-1.5 transition-all">
+                  <span class="font-bold">{{ g.carrier }}</span>
+                  <span>{{ g.name }}</span>
+                  <span v-if="g.code" class="font-mono text-[10px] opacity-75">[{{ g.code }}]</span>
+                  <span class="text-[10px] px-1 rounded bg-black/10">{{ getAttributeName(g.attribute) }}</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -249,11 +374,12 @@
                   <th class="p-3 text-right">国内寄仓费</th>
                   <th class="p-3 text-right font-black text-slate-900 bg-indigo-50/50">真实总成本</th>
                   <th class="p-3 text-center">与最低差价</th>
+                  <th class="p-3 text-center">报价 / 标记</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
                 <tr v-for="(item, idx) in comparedRoutes" :key="item.route.id"
-                    :class="idx === 0 ? 'bg-amber-50/40 hover:bg-amber-50/60 font-medium' : 'hover:bg-slate-50'"
+                    :class="[idx === 0 ? 'bg-amber-50/40 hover:bg-amber-50/60 font-medium' : 'hover:bg-slate-50', item.route.is_active === false ? 'opacity-55 bg-slate-100/70' : '']"
                     class="transition-colors">
                   
                   <!-- 排名 -->
@@ -266,17 +392,26 @@
 
                   <!-- 线路名 -->
                   <td class="p-3">
-                    <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                    <div class="font-bold text-slate-900 flex items-center flex-wrap gap-1.5">
+                      <button type="button" @click="toggleRouteCore(item.route)" :title="item.route.is_core ? '取消主力常用标记' : '标为⭐主力常用线'" class="text-sm leading-none hover:scale-110 transition-transform">
+                        <span v-if="item.route.is_core" class="text-amber-500">⭐</span>
+                        <span v-else class="text-slate-300 hover:text-amber-400">☆</span>
+                      </button>
                       <span>{{ item.route.name }}</span>
+                      <span v-if="compareMode === 'route' && directAllCountries" class="text-[10px] bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">{{ getCountryName(item.route.country) }} ({{ item.route.country }})</span>
                       <span v-if="idx === 0" class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-bold">当前最低</span>
+                      <span v-if="item.route.is_active === false" class="text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.2 rounded font-bold">已停用旧线</span>
                     </div>
                     <div class="text-[11px] text-slate-500 flex items-center flex-wrap gap-2 mt-0.5">
                       <span class="font-medium text-slate-700">{{ item.route.carrier }}</span>
                       <span class="text-slate-300">|</span>
-                      <span>代码: {{ item.route.code }}</span>
+                      <span>代码: {{ item.route.code || '-' }}</span>
                       <span class="text-slate-300">|</span>
                       <span class="font-mono text-indigo-700 font-semibold">➗/{{ item.route.volumetric_factor || 8000 }}</span>
-                      <span v-if="isCurrentCountryEu">
+                      <span v-if="getRouteFreshness(item.route)" :class="getRouteFreshness(item.route).badgeClass" class="px-1.5 py-0.2 rounded text-[10px] font-semibold">
+                        {{ getRouteFreshness(item.route).label }}
+                      </span>
+                      <span v-if="isCountryEu(item.route.country)">
                         <span v-if="item.route.is_tax_included" class="text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-1 rounded text-[10px]">🟢 欧盟包税</span>
                         <span v-else class="text-amber-800 font-medium bg-amber-50 border border-amber-200 px-1 rounded text-[10px]">🟡 欧盟特惠(+5欧)</span>
                       </span>
@@ -343,11 +478,27 @@
                     <span v-if="idx === 0" class="text-emerald-600 font-bold text-xs">最低基准</span>
                     <span v-else class="text-rose-600 font-semibold font-mono text-xs">+¥{{ item.diffVsBest.toFixed(2) }}</span>
                   </td>
+
+                  <!-- 操作 -->
+                  <td class="p-3 text-center whitespace-nowrap">
+                    <div class="flex items-center justify-center gap-1.5">
+                      <button type="button" @click="openQuoteFromResult(item)"
+                              class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-2xs transition-all">
+                        🧾 报价
+                      </button>
+                      <button type="button" @click="toggleRouteActive(item.route)"
+                              :title="item.route.is_active === false ? '重新启用此线路' : '停用此旧线路（不再参与比价，不删除数据）'"
+                              :class="item.route.is_active === false ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-700'"
+                              class="text-[11px] px-2 py-1 rounded-lg font-medium transition-all">
+                        {{ item.route.is_active === false ? '恢复' : '停用' }}
+                      </button>
+                    </div>
+                  </td>
                 </tr>
 
                 <tr v-if="comparedRoutes.length === 0">
-                  <td colspan="10" class="p-8 text-center text-slate-400">
-                    未找到匹配线路。请检查是否勾选了商品属性，或当前国家暂无录入线路。
+                  <td colspan="11" class="p-8 text-center text-slate-400">
+                    未找到匹配线路。请检查筛选条件、是否启用了“仅看主力常用线”，或切换为“按指定货代/线路直查”。
                   </td>
                 </tr>
               </tbody>
@@ -361,6 +512,373 @@
               <span class="font-bold">风控与尺寸校验提醒：</span>
               <span>当前输入的包裹尺寸为 {{ inputL }}*{{ inputW }}*{{ inputH }} cm。请特别注意：部分欧洲专线（如法国急速等）单边超过 55cm 或长宽高之和超标可能产生 200~400 元超尺寸罚款；克罗地亚/卢森堡/爱沙尼亚等国限重 2~10kg。发货前请务必确认外箱实测尺寸。</span>
             </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB: 客户英文报价单生成与存档工作台 -->
+      <!-- ========================================== -->
+      <div v-show="currentTab === 'quote'" class="space-y-6" @paste="handleQuotePasteImage">
+
+        <!-- 顶部提示与配置快捷入口 -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span>🧾 客户纯英文报价单工作台</span>
+              <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold">成本加成率 · 可选 /7.0 EUR 或 /6.5 USD · 一键同步 Google Sheet</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              支持从比价结果一键带入物流底价与时效；页面任意位置可直接 <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-mono">Cmd+V / Ctrl+V</kbd> 粘贴 1688 商品截图。对外报价单自动隐藏采购价与内部货代名称。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button type="button" @click="showGsheetGuideModal = true" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+              <span>⚙️ Google Sheet 对接与默认汇率设置</span>
+              <span v-if="quoteConfig.gsheet_webhook_url" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- 左侧：内部成本核算与产品信息输入 (6列) -->
+          <div class="lg:col-span-6 bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h3 class="font-bold text-slate-900 text-sm">1️⃣ 内部成本核算与产品信息（仅自己可见）</h3>
+              <button type="button" @click="resetQuoteForm" class="text-xs text-slate-500 hover:text-slate-700 font-medium">🔄 清空重填</button>
+            </div>
+
+            <!-- 选定物流线路回显条 -->
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 text-xs space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-indigo-950">🚚 关联物流线路参考</span>
+                <button type="button" @click="currentTab = 'compare'" class="text-indigo-600 hover:underline font-bold">← 回比价看板重选线路</button>
+              </div>
+              <div class="text-slate-700 flex flex-wrap items-center gap-2">
+                <span class="font-bold">{{ quoteDraft.internalCarrier || '未从看板带入（可手动填物流费）' }}</span>
+                <span v-if="quoteDraft.internalRouteName">· {{ quoteDraft.internalRouteName }}</span>
+                <span class="bg-white px-2 py-0.5 rounded border border-indigo-200 font-mono font-bold text-indigo-700">
+                  {{ quoteDraft.destinationCountryName }} ({{ quoteDraft.destinationCountryCode }})
+                </span>
+                <span v-if="quoteDraft.weightKg" class="font-mono text-slate-600">{{ quoteDraft.weightKg }}kg</span>
+              </div>
+            </div>
+
+            <!-- 客户与产品基础信息 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Customer Name (客户名称)</label>
+                <input type="text" v-model="quoteDraft.customerName" placeholder="e.g. Alex / ABC Store" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">SKU / Item No. (产品编号)</label>
+                <input type="text" v-model="quoteDraft.sku" placeholder="e.g. SKU-2026-01" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-mono">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1">Product Name (英文产品名称)</label>
+                <input type="text" v-model="quoteDraft.productName" placeholder="e.g. Portable Mini Hair Straightener Brush" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1">Product Description (英文规格/卖点描述)</label>
+                <textarea v-model="quoteDraft.productDescription" rows="2" placeholder="e.g. Material: ABS + Ceramic; Color: Matte Black; Custom logo package included." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"></textarea>
+              </div>
+            </div>
+
+            <!-- 产品图片上传 / Ctrl+V 粘贴 -->
+            <div class="border border-dashed border-slate-300 rounded-xl p-3 bg-slate-50/70 text-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-slate-700">🖼️ Product Image（支持直接 Cmd+V / Ctrl+V 粘贴 1688 截图）</span>
+                <div class="flex items-center gap-2">
+                  <label class="bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 px-2.5 py-1 rounded-lg cursor-pointer font-semibold">
+                    <span>选择图片</span>
+                    <input type="file" accept="image/*" @change="handleQuoteImageUpload" class="hidden">
+                  </label>
+                  <button v-if="quoteDraft.productImage" type="button" @click="quoteDraft.productImage = ''" class="text-rose-600 hover:underline font-bold">移除</button>
+                </div>
+              </div>
+              <div v-if="quoteDraft.productImage" class="flex items-center gap-3">
+                <img :src="quoteDraft.productImage" alt="Product" class="w-20 h-20 object-cover rounded-lg border border-slate-200 bg-white">
+                <span class="text-[11px] text-emerald-700 font-semibold">✅ 图片已就绪，将显示在英文报价单与导出的 PNG 卡片中</span>
+              </div>
+              <div v-else class="text-[11px] text-slate-400 py-2 text-center">
+                暂无图片：截图后按 Ctrl+V / Cmd+V 直接粘贴，或点击右上角“选择图片”
+              </div>
+            </div>
+
+            <!-- 成本、加成率与可选汇率算价区 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3 text-xs">
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">采购单价 (RMB)</label>
+                  <input type="number" step="0.1" min="0" v-model.number="quoteDraft.purchasePriceRmb" @input="recalcQuoteFromMarkup" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-mono font-bold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">包材/杂费 (RMB)</label>
+                  <input type="number" step="0.1" min="0" v-model.number="quoteDraft.extraCostRmb" @input="recalcQuoteFromMarkup" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-mono font-bold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">物流总成本 (RMB)</label>
+                  <input type="number" step="0.01" min="0" v-model.number="quoteDraft.shippingCostRmb" @input="recalcQuoteFromMarkup" class="w-full border border-indigo-300 rounded-lg px-2.5 py-1.5 bg-white font-mono font-bold text-indigo-700">
+                </div>
+              </div>
+
+              <!-- 成本加成率 + 币种与汇率开关 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/80">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1 flex items-center justify-between">
+                    <span>成本加成率 (%)</span>
+                    <span class="text-[10px] text-indigo-600 font-semibold">售价 = 总成本 × (1 + 加成%)</span>
+                  </label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="number" step="1" v-model.number="quoteDraft.markupPercent" @input="recalcQuoteFromMarkup" class="w-24 border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-mono font-bold text-emerald-700">
+                    <button v-for="m in [20, 30, 40, 50]" :key="m" type="button" @click="quoteDraft.markupPercent = m; recalcQuoteFromMarkup()"
+                            :class="quoteDraft.markupPercent === m ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 border border-slate-200'"
+                            class="px-2 py-1 rounded text-[11px] font-bold">
+                      +{{ m }}%
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">报价币种与汇率除数（可选）</label>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" @click="setQuoteCurrency('EUR', quoteConfig.eur_rate)"
+                            :class="quoteDraft.currency === 'EUR' ? 'bg-indigo-600 text-white font-bold shadow-2xs' : 'bg-white text-slate-700 border border-slate-300'"
+                            class="px-2.5 py-1 rounded-lg text-[11px]">
+                      🇪🇺 EUR ÷ {{ quoteConfig.eur_rate }}
+                    </button>
+                    <button type="button" @click="setQuoteCurrency('USD', quoteConfig.usd_rate)"
+                            :class="quoteDraft.currency === 'USD' ? 'bg-emerald-600 text-white font-bold shadow-2xs' : 'bg-white text-slate-700 border border-slate-300'"
+                            class="px-2.5 py-1 rounded-lg text-[11px]">
+                      🇺🇸 USD ÷ {{ quoteConfig.usd_rate }}
+                    </button>
+                    <button type="button" @click="setQuoteCurrency('GBP', quoteConfig.gbp_rate)"
+                            :class="quoteDraft.currency === 'GBP' ? 'bg-purple-600 text-white font-bold shadow-2xs' : 'bg-white text-slate-700 border border-slate-300'"
+                            class="px-2.5 py-1 rounded-lg text-[11px]">
+                      🇬🇧 GBP ÷ {{ quoteConfig.gbp_rate }}
+                    </button>
+                    <div class="flex items-center gap-1 ml-1">
+                      <span class="text-slate-500">÷</span>
+                      <input type="number" step="0.05" min="0.1" v-model.number="quoteDraft.exchangeRate" @input="recalcQuoteFromMarkup" class="w-16 border border-slate-300 rounded px-1.5 py-1 bg-white font-mono font-bold text-center">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 双向微调最终外币报价 + 利润摘要 -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200/80 items-center">
+                <div class="bg-white rounded-lg p-2 border border-slate-200">
+                  <div class="text-[10px] text-slate-400">总成本 (RMB)</div>
+                  <div class="font-mono font-bold text-slate-800 text-sm">¥{{ quoteTotalCostRmb.toFixed(2) }}</div>
+                </div>
+                <div class="bg-white rounded-lg p-2 border border-slate-200">
+                  <div class="text-[10px] text-slate-400">单件净利润 (RMB)</div>
+                  <div class="font-mono font-bold text-sm" :class="quoteProfitRmb >= 0 ? 'text-emerald-600' : 'text-rose-600'">
+                    ¥{{ quoteProfitRmb.toFixed(2) }}
+                  </div>
+                </div>
+                <div class="bg-white rounded-lg p-2 border border-slate-200">
+                  <div class="text-[10px] text-slate-400">参考销售毛利率</div>
+                  <div class="font-mono font-bold text-slate-700 text-sm">{{ quoteGrossMarginPct.toFixed(1) }}%</div>
+                </div>
+                <div class="bg-emerald-50 rounded-lg p-2 border border-emerald-300">
+                  <label class="block text-[10px] text-emerald-800 font-bold">对外报价 ({{ quoteDraft.currency }}) 可反算</label>
+                  <input type="number" step="0.01" v-model.number="quoteDraft.quotedPriceForeign" @input="recalcMarkupFromPrice"
+                         class="w-full font-mono font-black text-base text-emerald-700 bg-transparent outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- 交付条款 (纯英文) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Trade Terms</label>
+                <select v-model="quoteDraft.tradeTerm" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-bold">
+                  <option value="DDP">DDP (Tax Included)</option>
+                  <option value="DDU">DDU</option>
+                  <option value="CIF">CIF</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Processing Time</label>
+                <input type="text" v-model="quoteDraft.processingTime" placeholder="1-3 Business Days" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Shipping Time (可修改)</label>
+                <input type="text" v-model="quoteDraft.shippingTime" placeholder="8-12 Business Days" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">MOQ / Remarks</label>
+                <input type="text" v-model="quoteDraft.moq" placeholder="MOQ: 1 pc" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧：纯英文客户报价单实时预览与导出 (6列) -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+              <!-- Pure English Quotation Card Header -->
+              <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] uppercase tracking-widest text-indigo-300 font-bold">Official Commercial Quotation</div>
+                  <h3 class="text-lg font-extrabold tracking-tight mt-0.5">{{ quoteDraft.productName || 'Product Quotation' }}</h3>
+                </div>
+                <div class="text-right">
+                  <span class="inline-block bg-emerald-500 text-white text-xs font-black px-3 py-1 rounded-full">{{ quoteDraft.tradeTerm }} PRICE</span>
+                  <div class="text-[10px] text-slate-400 mt-1">Date: {{ new Date().toISOString().slice(0, 10) }}</div>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-6 space-y-4 text-sm">
+                <div class="flex gap-4 items-start">
+                  <div v-if="quoteDraft.productImage" class="w-28 h-28 rounded-xl border border-slate-200 overflow-hidden shrink-0 bg-slate-50">
+                    <img :src="quoteDraft.productImage" alt="Product" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex-1 space-y-2">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <span v-if="quoteDraft.sku" class="bg-slate-100 text-slate-700 font-mono px-2 py-0.5 rounded font-bold">SKU: {{ quoteDraft.sku }}</span>
+                      <span v-if="quoteDraft.customerName" class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-semibold">To: {{ quoteDraft.customerName }}</span>
+                      <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">Destination: {{ getCountryEnglishName(quoteDraft.destinationCountryCode) }} ({{ quoteDraft.destinationCountryCode }})</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">
+                      {{ quoteDraft.productDescription || 'High quality product with custom safe export packaging.' }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Highlight Price Box -->
+                <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider">{{ quoteDraft.tradeTerm }} Unit Price (Shipping Included)</div>
+                    <div class="text-[11px] text-emerald-700 mt-0.5">Destination: {{ getCountryEnglishName(quoteDraft.destinationCountryCode) }} · {{ quoteDraft.moq || 'MOQ: 1 pc' }}</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-3xl font-black text-emerald-700 font-mono">
+                      {{ getCurrencySymbol(quoteDraft.currency) }}{{ Number(quoteDraft.quotedPriceForeign || 0).toFixed(2) }}
+                    </div>
+                    <div class="text-[11px] font-bold text-emerald-800">{{ quoteDraft.currency }} / Unit</div>
+                  </div>
+                </div>
+
+                <!-- Spec Table -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
+                  <div class="grid grid-cols-2 border-b border-slate-100 bg-slate-50/70">
+                    <div class="p-2.5 font-bold text-slate-600 border-r border-slate-100">Processing Time</div>
+                    <div class="p-2.5 font-semibold text-slate-900">{{ quoteDraft.processingTime || '1-3 Business Days' }}</div>
+                  </div>
+                  <div class="grid grid-cols-2 border-b border-slate-100">
+                    <div class="p-2.5 font-bold text-slate-600 border-r border-slate-100">Shipping Time</div>
+                    <div class="p-2.5 font-semibold text-slate-900">{{ quoteDraft.shippingTime || '8-12 Business Days' }}</div>
+                  </div>
+                  <div class="grid grid-cols-2 border-b border-slate-100 bg-slate-50/70">
+                    <div class="p-2.5 font-bold text-slate-600 border-r border-slate-100">Trade Term</div>
+                    <div class="p-2.5 font-semibold text-slate-900">{{ quoteDraft.tradeTerm }} (Delivered to Door)</div>
+                  </div>
+                  <div class="grid grid-cols-2">
+                    <div class="p-2.5 font-bold text-slate-600 border-r border-slate-100">Package Reference</div>
+                    <div class="p-2.5 font-mono text-slate-700">{{ quoteDraft.weightKg || 0.5 }} kg · {{ quoteDraft.dimensionsCm || '20*15*10 cm' }}</div>
+                  </div>
+                </div>
+
+                <div v-if="quoteDraft.customerNotes" class="text-xs text-slate-500 bg-slate-50 rounded-lg p-2.5 border border-slate-200/70">
+                  <span class="font-bold text-slate-700">Note:</span> {{ quoteDraft.customerNotes }}
+                </div>
+              </div>
+            </div>
+
+            <!-- 导出与存档操作按钮组 -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-2.5">
+              <div class="text-xs font-bold text-slate-700">📤 发送给客户 / 留存数据库</div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <button type="button" @click="copyEnglishQuoteText" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-lg shadow-xs transition-all">
+                  📋 复制纯英文报价文案
+                </button>
+                <button type="button" @click="downloadQuoteCardPng" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-lg shadow-xs transition-all">
+                  🖼️ 导出英文报价单图片 (PNG)
+                </button>
+                <button type="button" @click="printEnglishQuote" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-3 py-2 rounded-lg transition-all">
+                  🖨️ 打印 / 存PDF
+                </button>
+                <button type="button" @click="exportQuotesCsv" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-3 py-2 rounded-lg transition-all">
+                  📊 导出台账 CSV
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 text-xs">
+                <button type="button" @click="saveQuoteToLocal(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg shadow-xs transition-all">
+                  💾 保存到本地报价台账
+                </button>
+                <button type="button" @click="saveAndSyncQuoteToGsheet" :disabled="gsheetSyncing"
+                        class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold px-4 py-2 rounded-lg shadow-xs transition-all disabled:opacity-50">
+                  <span v-if="gsheetSyncing">⏳ 正在同步 Google Sheet...</span>
+                  <span v-else>☁️ 保存并同步到 Google Sheet</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本地报价历史数据库 -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">📚 历史客户报价台账 (共 {{ quoteHistory.length }} 条记录)</h3>
+              <p class="text-xs text-slate-500">自动留存每次客户报价的成本、选用路线、汇率、利润与外币报价，随时复查复用</p>
+            </div>
+            <input type="text" v-model="quoteHistorySearch" placeholder="搜索客户名 / SKU / 产品名 / 国家..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs w-64">
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+                  <th class="p-2.5">日期</th>
+                  <th class="p-2.5">客户 / SKU</th>
+                  <th class="p-2.5">产品名称</th>
+                  <th class="p-2.5">国家</th>
+                  <th class="p-2.5">内部选用线路 (仅内部)</th>
+                  <th class="p-2.5 text-right">总成本 (RMB)</th>
+                  <th class="p-2.5 text-right">加成率</th>
+                  <th class="p-2.5 text-right">对外报价</th>
+                  <th class="p-2.5 text-right">利润 (RMB)</th>
+                  <th class="p-2.5 text-center">Google Sheet</th>
+                  <th class="p-2.5 text-center">操作</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="q in filteredQuoteHistory" :key="q.id" class="hover:bg-slate-50">
+                  <td class="p-2.5 font-mono text-slate-500 whitespace-nowrap">{{ (q.createdAt || '').slice(0, 10) }}</td>
+                  <td class="p-2.5">
+                    <div class="font-bold text-slate-800">{{ q.customerName || '-' }}</div>
+                    <div class="font-mono text-[10px] text-slate-500">{{ q.sku || '-' }}</div>
+                  </td>
+                  <td class="p-2.5">
+                    <div class="flex items-center gap-2">
+                      <img v-if="q.productImage" :src="q.productImage" class="w-8 h-8 rounded object-cover border border-slate-200">
+                      <span class="font-medium text-slate-900 max-w-[180px] truncate">{{ q.productName }}</span>
+                    </div>
+                  </td>
+                  <td class="p-2.5 font-semibold">{{ q.destinationCountryCode }}</td>
+                  <td class="p-2.5 text-[11px] text-slate-600">{{ q.internalCarrier }} · {{ q.internalRouteName }}</td>
+                  <td class="p-2.5 text-right font-mono">¥{{ Number(q.totalCostRmb || 0).toFixed(2) }}</td>
+                  <td class="p-2.5 text-right font-mono text-indigo-600 font-bold">+{{ q.markupPercent }}%</td>
+                  <td class="p-2.5 text-right font-mono font-black text-emerald-700">{{ getCurrencySymbol(q.currency) }}{{ Number(q.quotedPriceForeign || 0).toFixed(2) }} {{ q.currency }}</td>
+                  <td class="p-2.5 text-right font-mono text-emerald-600">¥{{ Number(q.profitRmb || 0).toFixed(2) }}</td>
+                  <td class="p-2.5 text-center">
+                    <span v-if="q.gsheetSynced" class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">✅ 已同步</span>
+                    <button v-else type="button" @click="syncHistoryQuoteToGsheet(q)" class="text-[10px] bg-slate-100 hover:bg-emerald-100 text-slate-700 px-2 py-0.5 rounded font-bold">推送</button>
+                  </td>
+                  <td class="p-2.5 text-center whitespace-nowrap">
+                    <button type="button" @click="loadQuoteFromHistory(q)" class="text-indigo-600 hover:underline font-bold mr-2">载入编辑</button>
+                    <button type="button" @click="deleteQuoteHistory(q.id)" class="text-rose-500 hover:underline font-bold">删除</button>
+                  </td>
+                </tr>
+                <tr v-if="filteredQuoteHistory.length === 0">
+                  <td colspan="11" class="p-6 text-center text-slate-400">暂无历史报价记录，点击上方“保存到本地报价台账”即可留存。</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -455,11 +973,32 @@
                 支持任何货代（如云途、万邦、极速、顺丰、守务国际等）报价表。粘贴后<strong>系统自动识别公司、代码、属性与阶梯</strong>，入库前<strong>弹窗对比即将覆盖的旧线路与新增的新线路</strong>，杜绝误操作！
               </p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="/api/export-excel-template" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                <span>📥 下载标准空白 Excel 模板</span>
+              </a>
+              <a href="/api/export-excel" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                <span>📤 导出当前全库标准 Excel ({{ routes.length }}条)</span>
+              </a>
+              <label class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-1.5 rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 transition-all">
+                <span>📊 上传标准 Excel (.xlsx) 零幻觉直读</span>
+                <input type="file" accept=".xlsx,.xlsm" @change="handleStandardExcelUpload($event, 'partner')" class="hidden">
+              </label>
               <button @click="loadMasterWanbSample" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold px-3 py-1.5 rounded-lg transition-all">
-                填入万邦含电整表范例 (44条线路)
+                填入范例
               </button>
             </div>
+          </div>
+
+          <!-- 标准 Excel 解析审计提醒条 -->
+          <div v-if="excelImportWarnings.length > 0" class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-900 space-y-1">
+            <div class="font-bold flex items-center justify-between">
+              <span>⚠️ Excel 确定性解析审计提醒 ({{ excelImportWarnings.length }} 项)</span>
+              <button type="button" @click="excelImportWarnings = []" class="text-amber-700 hover:underline">关闭</button>
+            </div>
+            <ul class="list-disc list-inside space-y-0.5 max-h-28 overflow-y-auto text-[11px]">
+              <li v-for="(w, wi) in excelImportWarnings" :key="wi">{{ w }}</li>
+            </ul>
           </div>
 
           <!-- 参数选择 (第一行：服务商、属性、欧盟关税模式、覆盖策略) -->
@@ -766,6 +1305,30 @@
             </div>
           </div>
 
+          <!-- PK 基准池选择 + Excel 上传直通 PK -->
+          <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-bold text-purple-950">🎯 选择对比基准（拿新报价去 PK 谁？）：</span>
+              <select v-model="sandboxBenchmarkMode" class="border border-purple-300 rounded-lg px-2.5 py-1.5 bg-white font-bold text-purple-900">
+                <option value="core">⭐ 仅对比我方【主力常用线路】({{ coreRouteCount }}条)</option>
+                <option value="carrier">🏢 指定对比某家老货代（如只PK万邦/云途）</option>
+                <option value="all">🌐 对比全库所有启用线路</option>
+              </select>
+              <select v-if="sandboxBenchmarkMode === 'carrier'" v-model="sandboxBenchmarkCarrier" class="border border-purple-300 rounded-lg px-2.5 py-1.5 bg-white font-bold text-slate-800">
+                <option v-for="c in carriers" :key="c" :value="c">{{ c }}</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-3 py-1.5 rounded-lg cursor-pointer shadow-2xs flex items-center gap-1">
+                <span>📊 直接上传标准 Excel 进入 PK</span>
+                <input type="file" accept=".xlsx,.xlsm" @change="handleStandardExcelUpload($event, 'sandbox')" class="hidden">
+              </label>
+              <button v-if="sandboxParsedRoutes.length > 0" type="button" @click="exportSandboxPkReport" class="bg-white hover:bg-purple-100 text-purple-800 border border-purple-300 font-bold px-3 py-1.5 rounded-lg">
+                📤 导出 PK 对比简报 (CSV)
+              </button>
+            </div>
+          </div>
+
           <!-- 新货代基础配置 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div>
@@ -872,13 +1435,19 @@
                 <div class="font-semibold text-slate-800 text-[11px] truncate">{{ br.name }}</div>
 
                 <!-- 体检优劣势具体描述 -->
-                <div class="rounded p-2 text-[11px] space-y-1"
+                <div class="rounded p-2 text-[11px] space-y-1.5"
                      :class="br.eval.status === 'advantage' || br.eval.status === 'new_country' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : (br.eval.status === 'inferior' ? 'bg-rose-50 text-rose-900 border border-rose-200' : 'bg-amber-50 text-amber-900 border border-amber-200')">
                   <div class="font-bold flex items-center justify-between">
                     <span>{{ br.eval.summary }}</span>
                   </div>
-                  <div v-if="br.eval.cheaperPoints && br.eval.cheaperPoints.length > 0" class="text-[10px] text-emerald-700">
-                    胜出重量点: <span v-for="cp in br.eval.cheaperPoints.slice(0, 3)" :key="cp.weight" class="mr-1.5 font-mono font-bold">{{ cp.weight }}kg(省¥{{ cp.savedYuan }})</span>
+                  <div v-if="br.eval.matrix && br.eval.matrix.length > 0" class="grid grid-cols-4 gap-1 pt-1 border-t border-black/10 text-[10px] font-mono">
+                    <div v-for="m in br.eval.matrix" :key="m.weight"
+                         :class="m.diff < -0.5 ? 'bg-emerald-100 text-emerald-800' : (m.diff > 0.5 ? 'bg-rose-100 text-rose-800' : 'bg-white text-slate-600')"
+                         class="px-1 py-0.5 rounded text-center"
+                         :title="'新:' + m.newCost + ' vs 基准(' + m.benchCarrier + '):' + m.benchCost">
+                      <div>{{ m.weight }}kg</div>
+                      <div class="font-bold">{{ m.diff > 0 ? '+' : '' }}{{ m.diff.toFixed(1) }}</div>
+                    </div>
                   </div>
                 </div>
 
@@ -1072,6 +1641,13 @@
 
             <!-- 操作与筛选器 -->
             <div class="flex items-center flex-wrap gap-2 text-xs">
+              <input type="text" v-model="manageFilterKeyword" placeholder="搜索线路名/代码/备注..." class="border border-slate-300 rounded-lg px-2.5 py-1 text-slate-700 w-44">
+              <select v-model="manageFilterStatus" class="border border-slate-300 rounded px-2 py-1 text-slate-700 font-medium">
+                <option value="ALL">全部状态</option>
+                <option value="active">🟢 仅看已启用</option>
+                <option value="core">⭐ 仅看主力常用</option>
+                <option value="inactive">⚪ 仅看已停用旧线</option>
+              </select>
               <button @click="manualDeduplicate" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all shadow-2xs">
                 <span>🧹 检查并一键合并重复线路</span>
               </button>
@@ -1108,7 +1684,11 @@
                 <tr v-for="(r, rIdx) in filteredManageRoutes" :key="r.id || (r.carrier + '_' + r.code + '_' + r.country + '_' + r.attribute + '_' + rIdx)" class="hover:bg-slate-50">
                   <td class="p-2.5 font-bold text-slate-800">{{ r.carrier }}</td>
                   <td class="p-2.5 font-medium">
-                    <span>{{ r.name }}</span>
+                    <button type="button" @click="toggleRouteCore(r)" class="mr-1" :title="r.is_core ? '取消主力' : '标为主力'">
+                      <span v-if="r.is_core" class="text-amber-500">⭐</span>
+                      <span v-else class="text-slate-300 hover:text-amber-400">☆</span>
+                    </button>
+                    <span :class="r.is_active === false ? 'line-through text-slate-400' : ''">{{ r.name }}</span>
                     <span v-if="r.is_tax_included" class="text-[10px] text-indigo-600 ml-1 font-bold">[包税]</span>
                   </td>
                   <td class="p-2.5 text-slate-500 font-mono">{{ r.code }}</td>
@@ -1143,7 +1723,10 @@
                   </td>
                   <td class="p-2.5 font-medium text-indigo-600 whitespace-nowrap">{{ r.tiers ? r.tiers.length : 0 }} 阶梯</td>
                   <td class="p-2.5 text-center whitespace-nowrap">
-                    <button @click="startEditRoute(r)" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2 py-1 rounded font-bold text-xs mr-2 transition-all">✏️ 编辑/覆盖调价</button>
+                    <button @click="toggleRouteActive(r)" :class="r.is_active === false ? 'bg-slate-200 text-slate-600' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'" class="px-2 py-0.5 rounded font-bold text-[10px] mr-1.5">
+                      {{ r.is_active === false ? '已停用' : '启用中' }}
+                    </button>
+                    <button @click="startEditRoute(r)" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2 py-1 rounded font-bold text-xs mr-1.5 transition-all">✏️ 编辑</button>
                     <button @click="deleteRoute(r.id)" class="text-rose-600 hover:text-rose-800 font-bold text-xs">删除</button>
                   </td>
                 </tr>
@@ -1433,6 +2016,26 @@
               </div>
             </div>
           </div>
+
+          <!-- 3. 半更新防漏：本货代未在本批出现的旧线路提示 -->
+          <div v-if="batchConfirmPlan.staleRoutes && batchConfirmPlan.staleRoutes.length > 0" class="border border-rose-200 bg-rose-50/50 rounded-xl p-3.5 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-rose-900 flex items-center gap-1.5">
+                <span>🛡️ 防旧报价干扰提醒：</span>
+                <span>同货代还有 {{ batchConfirmPlan.staleRoutes.length }} 条旧线路未出现在本次更新中</span>
+              </div>
+              <label class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-rose-300 cursor-pointer font-bold text-rose-800">
+                <input type="checkbox" v-model="batchConfirmPlan.deactivateStale" class="rounded text-rose-600">
+                <span>将这些未更新旧线一键标记为【已停用】（不删除数据，仅不参与日常比价）</span>
+              </label>
+            </div>
+            <div class="text-[11px] text-rose-800/80 max-h-20 overflow-y-auto flex flex-wrap gap-1.5">
+              <span v-for="sr in batchConfirmPlan.staleRoutes.slice(0, 20)" :key="sr.id" class="bg-white/90 border border-rose-200 px-1.5 py-0.5 rounded">
+                {{ sr.carrier }}·{{ sr.name }}({{ sr.country }})
+              </span>
+              <span v-if="batchConfirmPlan.staleRoutes.length > 20" class="text-rose-700 font-bold">...等共 {{ batchConfirmPlan.staleRoutes.length }} 条</span>
+            </div>
+          </div>
         </div>
 
         <!-- 弹窗底部操作按钮 -->
@@ -1443,6 +2046,66 @@
           <button type="button" @click="executeBatchSave" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shadow-md flex items-center gap-2 transition-all">
             <span>✅ 确认无误，执行入库生效</span>
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 弹窗 4: Google Sheets 方案 A 对接与默认汇率配置 -->
+    <div v-if="showGsheetGuideModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 space-y-4 my-8 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="font-bold text-slate-900 text-base">⚙️ Google Sheets 对接 (方案 A) 与默认报价参数</h3>
+          <button type="button" @click="showGsheetGuideModal = false" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">默认 EUR 汇率</label>
+            <input type="number" step="0.05" v-model.number="quoteConfig.eur_rate" class="w-full border rounded px-2 py-1.5 bg-white font-mono font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">默认 USD 汇率</label>
+            <input type="number" step="0.05" v-model.number="quoteConfig.usd_rate" class="w-full border rounded px-2 py-1.5 bg-white font-mono font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">默认 GBP 汇率</label>
+            <input type="number" step="0.05" v-model.number="quoteConfig.gbp_rate" class="w-full border rounded px-2 py-1.5 bg-white font-mono font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">默认加成率 (%)</label>
+            <input type="number" step="1" v-model.number="quoteConfig.default_markup" class="w-full border rounded px-2 py-1.5 bg-white font-mono font-bold">
+          </div>
+          <div class="col-span-2 sm:col-span-4">
+            <label class="block font-bold text-slate-700 mb-1">默认 Processing Time (英文)</label>
+            <input type="text" v-model="quoteConfig.default_processing_time" class="w-full border rounded px-2.5 py-1.5 bg-white">
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <label class="block font-bold text-slate-800">Google Apps Script Web App Webhook URL：</label>
+          <input type="url" v-model="quoteConfig.gsheet_webhook_url" placeholder="https://script.google.com/macros/s/xxxxx/exec"
+                 class="w-full border border-emerald-300 rounded-lg px-3 py-2 font-mono text-xs bg-white focus:ring-2 focus:ring-emerald-400 outline-none">
+          <p class="text-[11px] text-slate-500">填写后，点击“保存并同步到 Google Sheet”即可自动在您的表格里追加一行报价台账。</p>
+        </div>
+
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-300">📖 3 步零成本接通自己的 Google Sheet：</span>
+            <button type="button" @click="copyAppsScriptCode" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded font-bold text-[11px]">
+              📋 复制 Apps Script 代码
+            </button>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-300 text-[11px]">
+            <li>新建或打开您的 Google Sheet，菜单点击 <strong>扩展程序 (Extensions) → Apps Script</strong>；</li>
+            <li>清空默认代码，粘贴下方代码并保存；</li>
+            <li>点击右上角 <strong>部署 (Deploy) → 新建部署 (New deployment)</strong> → 类型选 <strong>Web 应用</strong> → 执行身份选“我”，谁可以访问选 <strong>“任何人 (Anyone)”</strong> → 复制生成的 <code class="text-emerald-300">/exec</code> 链接贴到上方保存即可！</li>
+          </ol>
+          <pre class="bg-slate-800 p-2.5 rounded text-[10px] font-mono text-emerald-200 overflow-x-auto leading-relaxed">{{ GSHEET_APPS_SCRIPT_CODE }}</pre>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" @click="showGsheetGuideModal = false" class="px-4 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg font-bold">取消</button>
+          <button type="button" @click="saveQuoteConfig" class="px-5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm">💾 保存设置</button>
         </div>
       </div>
     </div>
@@ -1462,10 +2125,190 @@
         const currentTab = ref('compare');
         const entryMode = ref('partner'); // 'partner', 'sandbox', 'single'
 
-        // 全局设置
+        // 全局设置（保持原有欧盟5欧关税结算汇率不变）
         const settings = ref({
           eur_rate: 7.85 // 欧盟5欧关税结算汇率
         });
+
+        // ── v10.0 新增：比价双模式 & 防旧线干扰 & 国家拼音搜 ────────────
+        const compareMode = ref('attribute'); // 'attribute' | 'route'
+        const filterCoreOnly = ref(false);
+        const hideInactiveRoutes = ref(true);
+        const compareCarrierFilter = ref('ALL');
+        const directCarrierFilter = ref('ALL');
+        const directRouteQuery = ref('');
+        const directAllCountries = ref(false);
+        const pinnedDirectRouteKeys = ref([]);
+
+        // 国家搜索下拉状态
+        const countryComboQuery = ref('');
+        const countryComboOpen = ref(false);
+        const countryComboHiIdx = ref(0);
+
+        // Excel 导入与 PK 基准池状态
+        const excelImportWarnings = ref([]);
+        const sandboxBenchmarkMode = ref('core'); // 'core' | 'carrier' | 'all'
+        const sandboxBenchmarkCarrier = ref('万邦速达');
+
+        // 客户英文报价台与 Google Sheet 配置（方案A）
+        const showGsheetGuideModal = ref(false);
+        const gsheetSyncing = ref(false);
+        const quoteConfig = ref({
+          eur_rate: 7.0,
+          usd_rate: 6.5,
+          gbp_rate: 9.0,
+          default_markup: 30,
+          default_processing_time: '1-3 Business Days',
+          gsheet_webhook_url: ''
+        });
+        const quoteHistory = ref([]);
+        const quoteHistorySearch = ref('');
+        const quoteDraft = ref({
+          id: '',
+          customerName: '',
+          sku: '',
+          productName: '',
+          productDescription: '',
+          productImage: '',
+          destinationCountryCode: 'DE',
+          destinationCountryName: '德国',
+          internalCarrier: '',
+          internalRouteName: '',
+          internalRouteCode: '',
+          weightKg: 0.5,
+          dimensionsCm: '20*15*10 cm',
+          purchasePriceRmb: 0,
+          extraCostRmb: 0,
+          shippingCostRmb: 0,
+          markupPercent: 30,
+          currency: 'EUR',
+          exchangeRate: 7.0,
+          quotedPriceForeign: 0,
+          tradeTerm: 'DDP',
+          processingTime: '1-3 Business Days',
+          shippingTime: '7-12 Business Days',
+          moq: 'MOQ: 1 pc',
+          customerNotes: ''
+        });
+
+        const GSHEET_APPS_SCRIPT_CODE = `function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "Date", "Customer", "SKU", "Product Name", "Country",
+      "Internal Route", "Total Cost (RMB)", "Markup %",
+      "Currency", "FX Rate", "Quoted Price", "Profit (RMB)",
+      "Trade Term", "Processing Time", "Shipping Time"
+    ]);
+  }
+  sheet.appendRow([
+    data.createdAt || new Date().toISOString().slice(0, 10),
+    data.customerName || "",
+    data.sku || "",
+    data.productName || "",
+    data.destinationCountryCode || "",
+    (data.internalCarrier || "") + " - " + (data.internalRouteName || ""),
+    data.totalCostRmb || 0,
+    (data.markupPercent || 0) + "%",
+    data.currency || "EUR",
+    data.exchangeRate || 7.0,
+    data.quotedPriceForeign || 0,
+    data.profitRmb || 0,
+    data.tradeTerm || "DDP",
+    data.processingTime || "",
+    data.shippingTime || ""
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status: "ok"}))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+        // 83+国中文/英文/全拼/拼音首字母索引表
+        const COUNTRY_SEARCH_META = {
+          US: { en: 'United States', py: 'meiguo', ini: 'mg usa' },
+          UK: { en: 'United Kingdom', py: 'yingguo', ini: 'yg uk gb' },
+          GB: { en: 'United Kingdom', py: 'yingguo', ini: 'yg uk gb' },
+          CA: { en: 'Canada', py: 'jianada', ini: 'jnd' },
+          AU: { en: 'Australia', py: 'aodaliya', ini: 'adly' },
+          MX: { en: 'Mexico', py: 'moxige', ini: 'mxg' },
+          BR: { en: 'Brazil', py: 'baxi', ini: 'bx' },
+          NZ: { en: 'New Zealand', py: 'xinxilan', ini: 'xxl' },
+          DE: { en: 'Germany', py: 'deguo', ini: 'dg' },
+          FR: { en: 'France', py: 'faguo', ini: 'fg' },
+          IT: { en: 'Italy', py: 'yidali', ini: 'ydl' },
+          ES: { en: 'Spain', py: 'xibanya', ini: 'xby' },
+          NL: { en: 'Netherlands', py: 'helan', ini: 'hl' },
+          PL: { en: 'Poland', py: 'bolan', ini: 'bl' },
+          BE: { en: 'Belgium', py: 'bilishi', ini: 'bls' },
+          AT: { en: 'Austria', py: 'aodili', ini: 'adl' },
+          CZ: { en: 'Czech Republic', py: 'jieke', ini: 'jk' },
+          SE: { en: 'Sweden', py: 'ruidian', ini: 'rd' },
+          DK: { en: 'Denmark', py: 'danmai', ini: 'dm' },
+          FI: { en: 'Finland', py: 'fenlan', ini: 'fl' },
+          IE: { en: 'Ireland', py: 'aierlan', ini: 'ael' },
+          PT: { en: 'Portugal', py: 'putaoya', ini: 'pty' },
+          HU: { en: 'Hungary', py: 'xiongyali', ini: 'xyl' },
+          SK: { en: 'Slovakia', py: 'siluofake', ini: 'slfk' },
+          RO: { en: 'Romania', py: 'luomaniya', ini: 'lmny' },
+          BG: { en: 'Bulgaria', py: 'baojialiya', ini: 'bjly' },
+          HR: { en: 'Croatia', py: 'keluodiya', ini: 'kldy' },
+          LT: { en: 'Lithuania', py: 'litaowan', ini: 'ltw' },
+          SI: { en: 'Slovenia', py: 'siluowenniya', ini: 'slwny' },
+          LV: { en: 'Latvia', py: 'latuoweiya', ini: 'ltwy' },
+          EE: { en: 'Estonia', py: 'aishaniya', ini: 'asny' },
+          LU: { en: 'Luxembourg', py: 'lusenbao', ini: 'lsb' },
+          CY: { en: 'Cyprus', py: 'saipulusi', ini: 'spls' },
+          MT: { en: 'Malta', py: 'maerta', ini: 'met' },
+          GR: { en: 'Greece', py: 'xila', ini: 'xl' },
+          CH: { en: 'Switzerland', py: 'ruishi', ini: 'rs' },
+          NO: { en: 'Norway', py: 'nuowei', ini: 'nw' },
+          IS: { en: 'Iceland', py: 'bingdao', ini: 'bd' },
+          JP: { en: 'Japan', py: 'riben', ini: 'rb' },
+          KR: { en: 'South Korea', py: 'hanguo', ini: 'hg' },
+          SG: { en: 'Singapore', py: 'xinjiapo', ini: 'xjp' },
+          MY: { en: 'Malaysia', py: 'malaixiya', ini: 'mlxy' },
+          TH: { en: 'Thailand', py: 'taiguo', ini: 'tg' },
+          PH: { en: 'Philippines', py: 'feilvbin', ini: 'flb' },
+          VN: { en: 'Vietnam', py: 'yuenan', ini: 'yn' },
+          IL: { en: 'Israel', py: 'yiselie', ini: 'ysl' },
+          SA: { en: 'Saudi Arabia', py: 'shatealabo', ini: 'stalb st' },
+          AE: { en: 'UAE', py: 'alianqiu', ini: 'alq' },
+          CL: { en: 'Chile', py: 'zhili', ini: 'zl' },
+          CO: { en: 'Colombia', py: 'gelunbiya', ini: 'glby' },
+          ZA: { en: 'South Africa', py: 'nanfei', ini: 'nf' },
+          KW: { en: 'Kuwait', py: 'keweite', ini: 'kwt' },
+          QA: { en: 'Qatar', py: 'kataer', ini: 'kte' },
+          BH: { en: 'Bahrain', py: 'balin', ini: 'bl' },
+          JO: { en: 'Jordan', py: 'yuedan', ini: 'yd' },
+          PK: { en: 'Pakistan', py: 'bajisitan', ini: 'bjst' },
+          NG: { en: 'Nigeria', py: 'niriliya', ini: 'nrly' },
+          GH: { en: 'Ghana', py: 'jiana', ini: 'jn' },
+          UG: { en: 'Uganda', py: 'wuganda', ini: 'wgd' },
+          KE: { en: 'Kenya', py: 'kenniya', ini: 'kny' },
+          TZ: { en: 'Tanzania', py: 'tansangniya', ini: 'tsny' },
+          RW: { en: 'Rwanda', py: 'luwangda', ini: 'lwd' },
+          AO: { en: 'Angola', py: 'angela', ini: 'agl' },
+          MA: { en: 'Morocco', py: 'moluoge', ini: 'mlg' },
+          SN: { en: 'Senegal', py: 'saineijiaer', ini: 'snje' },
+          MU: { en: 'Mauritius', py: 'maoliqiusi', ini: 'mlqs' },
+          RE: { en: 'Reunion', py: 'liuniwang', ini: 'lnw' },
+          MG: { en: 'Madagascar', py: 'madajiasijia', ini: 'mdjsj' },
+          SC: { en: 'Seychelles', py: 'saisheer', ini: 'sse' },
+          ZM: { en: 'Zambia', py: 'zanbiya', ini: 'zby' },
+          YT: { en: 'Mayotte', py: 'mayuete', ini: 'myt' },
+          PE: { en: 'Peru', py: 'milu', ini: 'ml' },
+          AZ: { en: 'Azerbaijan', py: 'asaibaijiang', ini: 'asbj' },
+          HK: { en: 'Hong Kong', py: 'xianggang', ini: 'xg hk' },
+          MO: { en: 'Macau', py: 'aomen', ini: 'am mo' },
+          AR: { en: 'Argentina', py: 'agenting', ini: 'agt' },
+          LB: { en: 'Lebanon', py: 'libanen', ini: 'lbn' },
+          OM: { en: 'Oman', py: 'aman', ini: 'am' },
+          ID: { en: 'Indonesia', py: 'yinni', ini: 'yn' },
+          '阿根廷': { en: 'Argentina', py: 'agenting', ini: 'agt ar' },
+          '中国香': { en: 'Hong Kong', py: 'xianggang', ini: 'xg hk' },
+          '中国澳': { en: 'Macau', py: 'aomen', ini: 'am mo' },
+          '阿拉伯': { en: 'UAE', py: 'alianqiu', ini: 'alq ae' }
+        };
 
         // 用户输入
         const selectedCountry = ref('US');
@@ -1661,7 +2504,7 @@ JSON 格式规范如下：
         const showGeminiGuide = ref(false);
         // 批量导入确认弹窗与快捷调整状态
         const showBatchConfirmModal = ref(false);
-        const batchConfirmPlan = ref({ overwrites: [], adds: [] });
+        const batchConfirmPlan = ref({ overwrites: [], adds: [], staleRoutes: [], deactivateStale: false });
         const batchUniformCarrier = ref('');
         const batchUniformAttr = ref('');
 
@@ -1708,11 +2551,15 @@ JSON 格式规范如下：
 
           const overwrites = [];
           const adds = [];
+          const importedCarriers = new Set();
+          const matchedExistingIds = new Set();
 
           batchParsedRoutes.value.forEach(r => {
             r.carrier = normalizeCarrier(r.carrier || batchCarrier.value || '其他货代');
+            importedCarriers.add(r.carrier);
             const match = getMatchingRoute(r);
             if (match) {
+              matchedExistingIds.add(match.id);
               overwrites.push({
                 newRoute: r,
                 existingRoute: match,
@@ -1725,7 +2572,14 @@ JSON 格式规范如下：
             }
           });
 
-          batchConfirmPlan.value = { overwrites, adds };
+          // 检测同货代库内未出现在本次更新中的已启用旧线路（防半更新残留污染）
+          const staleRoutes = routes.value.filter(r =>
+            importedCarriers.has(normalizeCarrier(r.carrier)) &&
+            r.is_active !== false &&
+            !matchedExistingIds.has(r.id)
+          );
+
+          batchConfirmPlan.value = { overwrites, adds, staleRoutes, deactivateStale: false };
           showBatchConfirmModal.value = true;
         };
 
@@ -1734,6 +2588,7 @@ JSON 格式规范如下：
 
           let updatedCount = 0;
           let addedCount = 0;
+          const todayStr = new Date().toISOString().slice(0, 10);
 
           // 1. 执行覆盖更新
           batchConfirmPlan.value.overwrites.forEach(item => {
@@ -1752,6 +2607,9 @@ JSON 格式规范如下：
               max_weight: newR.max_weight,
               max_dimensions: newR.max_dimensions,
               volumetric_factor: newR.volumetric_factor || 8000,
+              is_active: newR.is_active !== undefined ? newR.is_active : true,
+              is_core: newR.is_core !== undefined ? newR.is_core : !!existing.is_core,
+              updated_at: newR.updated_at || todayStr,
               remark: newR.remark || '',
               notes: newR.notes || newR.remark || '',
               tiers: JSON.parse(JSON.stringify(newR.tiers))
@@ -1767,7 +2625,6 @@ JSON 格式规范如下：
                 addedCount++;
               }
             } else {
-              // 用户取消覆盖，作为新线路独立入库
               routeObj.id = `custom_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
               routes.value.unshift(routeObj);
               addedCount++;
@@ -1790,6 +2647,9 @@ JSON 格式规范如下：
               max_weight: newR.max_weight,
               max_dimensions: newR.max_dimensions,
               volumetric_factor: newR.volumetric_factor || 8000,
+              is_active: newR.is_active !== undefined ? newR.is_active : true,
+              is_core: !!newR.is_core,
+              updated_at: newR.updated_at || todayStr,
               remark: newR.remark || '',
               notes: newR.notes || newR.remark || '',
               tiers: JSON.parse(JSON.stringify(newR.tiers))
@@ -1798,6 +2658,18 @@ JSON 格式规范如下：
             addedCount++;
           });
 
+          // 2.5 若用户勾选停用同货代未更新旧线
+          let deactivatedCount = 0;
+          if (batchConfirmPlan.value.deactivateStale && batchConfirmPlan.value.staleRoutes.length > 0) {
+            const staleIds = new Set(batchConfirmPlan.value.staleRoutes.map(s => s.id));
+            routes.value.forEach(r => {
+              if (staleIds.has(r.id)) {
+                r.is_active = false;
+                deactivatedCount++;
+              }
+            });
+          }
+
           // 3. 安全二次排重与数据保存
           const { cleaned } = deduplicateRoutes(routes.value);
           routes.value = cleaned;
@@ -1805,7 +2677,7 @@ JSON 格式规范如下：
           saveToStorage();
           showBatchConfirmModal.value = false;
 
-          alert(`🎉 批量导入大功告成！\n\n已成功覆盖更新 ${updatedCount} 条已有线路，全新入库 ${addedCount} 条全新线路。\n系统已自动完成查重与安全清洗。当前共有 ${routes.value.length} 条健康有效线路！`);
+          alert(`🎉 批量导入大功告成！\n\n已覆盖更新 ${updatedCount} 条，新增 ${addedCount} 条${deactivatedCount > 0 ? `，已将 ${deactivatedCount} 条未更新旧线标为停用` : ''}。\n当前库共有 ${routes.value.length} 条线路！`);
           batchParsedRoutes.value = [];
           batchPasteText.value = '';
         };
@@ -1932,6 +2804,8 @@ JSON 格式规范如下：
         // 线路管理筛选
         const manageFilterCountry = ref('ALL');
         const manageFilterCarrier = ref('ALL');
+        const manageFilterKeyword = ref('');
+        const manageFilterStatus = ref('ALL');
 
         // 国家搜索与管理
         const countrySearchQuery = ref('');
@@ -1952,7 +2826,10 @@ JSON 格式规范如下：
           if (s.includes('云途') || s.includes('yunexpress') || s.includes('ytu')) return '云途物流';
           if (s.includes('万邦') || s.includes('wanb')) return '万邦速达';
           if (s.includes('急速') || s.includes('极速') || s.includes('js')) return '极速国际';
-          if (s.includes('顺丰') || s.includes('sf')) return '顺丰速运';
+          if (s.includes('顺丰') || s === 'sf') return '顺丰速运';
+          if (s.includes('华翰')) return '华翰速递';
+          if (s.includes('守务')) return '守务国际';
+          if (s.includes('优时达')) return '优时达';
           return c.trim();
         };
 
@@ -2090,6 +2967,36 @@ JSON 格式规范如下：
 
           routes.value = finalRoutes;
           saveToStorage();
+
+          // 4. 加载报价工作台配置与历史报价台账
+          try {
+            const cfgRes = await fetch('/api/config?t=' + Date.now());
+            if (cfgRes.ok) {
+              const cfg = await cfgRes.json();
+              quoteConfig.value = { ...quoteConfig.value, ...cfg };
+            }
+          } catch (e) {
+            const rawCfg = localStorage.getItem('shipping_quote_config_v10');
+            if (rawCfg) {
+              try { quoteConfig.value = { ...quoteConfig.value, ...JSON.parse(rawCfg) }; } catch (_) {}
+            }
+          }
+          quoteDraft.value.markupPercent = quoteConfig.value.default_markup || 30;
+          quoteDraft.value.processingTime = quoteConfig.value.default_processing_time || '1-3 Business Days';
+          quoteDraft.value.exchangeRate = quoteDraft.value.currency === 'USD' ? quoteConfig.value.usd_rate : quoteConfig.value.eur_rate;
+
+          try {
+            const qRes = await fetch('/api/quotes?t=' + Date.now());
+            if (qRes.ok) {
+              const qData = await qRes.json();
+              if (Array.isArray(qData.quotes)) quoteHistory.value = qData.quotes;
+            }
+          } catch (e) {
+            const rawQ = localStorage.getItem('shipping_quote_history_v10');
+            if (rawQ) {
+              try { quoteHistory.value = JSON.parse(rawQ); } catch (_) {}
+            }
+          }
         };
 
         const saveToStorage = async () => {
@@ -2221,37 +3128,190 @@ JSON 格式规范如下：
         const filteredCountriesList = computed(() => {
           if (!countrySearchQuery.value.trim()) return sortedCountries.value;
           const q = countrySearchQuery.value.trim().toLowerCase();
-          return sortedCountries.value.filter(c => 
-            c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
-          );
+          return sortedCountries.value.filter(c => {
+            const meta = COUNTRY_SEARCH_META[c.code] || COUNTRY_SEARCH_META[c.name] || {};
+            return c.name.toLowerCase().includes(q) ||
+                   c.code.toLowerCase().includes(q) ||
+                   (meta.en && meta.en.toLowerCase().includes(q)) ||
+                   (meta.py && meta.py.includes(q)) ||
+                   (meta.ini && meta.ini.includes(q));
+          });
         });
+
+        // 顶部比价看板：支持中文/代码/全拼/首字母的组合国家搜索
+        const filteredCountryComboList = computed(() => {
+          const q = countryComboQuery.value.trim().toLowerCase();
+          if (!q) return sortedCountries.value;
+          return sortedCountries.value.filter(c => {
+            const meta = COUNTRY_SEARCH_META[c.code] || COUNTRY_SEARCH_META[c.name] || {};
+            return c.name.toLowerCase().includes(q) ||
+                   c.code.toLowerCase().includes(q) ||
+                   (meta.en && meta.en.toLowerCase().includes(q)) ||
+                   (meta.py && meta.py.includes(q)) ||
+                   (meta.ini && meta.ini.includes(q));
+          });
+        });
+
+        const openCountryCombo = () => {
+          countryComboOpen.value = true;
+          countryComboHiIdx.value = 0;
+        };
+
+        const closeCountryComboDelayed = () => {
+          setTimeout(() => { countryComboOpen.value = false; }, 180);
+        };
+
+        const moveCountryCombo = (delta) => {
+          if (!countryComboOpen.value) countryComboOpen.value = true;
+          const len = filteredCountryComboList.value.length;
+          if (len === 0) return;
+          countryComboHiIdx.value = (countryComboHiIdx.value + delta + len) % len;
+        };
+
+        const chooseCountryFromCombo = (code) => {
+          selectedCountry.value = code;
+          countryComboQuery.value = '';
+          countryComboOpen.value = false;
+        };
+
+        const selectHighlightedCountry = () => {
+          const list = filteredCountryComboList.value;
+          if (list.length > 0) {
+            const target = list[countryComboHiIdx.value] || list[0];
+            chooseCountryFromCombo(target.code);
+          }
+        };
+
+        const getCountryEnglishName = (code) => {
+          const meta = COUNTRY_SEARCH_META[code];
+          if (meta && meta.en) return meta.en;
+          return getCountryName(code) || code;
+        };
+
+        // 属性兼容匹配：不改动原始数据时，勾选"敏感品"自动兼容特敏A/B(special_sensitive)，勾选"服装类"兼容apparel
+        const doesRouteMatchAttr = (routeAttr, attrList) => {
+          if (!attrList || attrList.length === 0) return false;
+          if (attrList.includes(routeAttr)) return true;
+          if (routeAttr === 'special_sensitive' && attrList.includes('sensitive')) return true;
+          if (routeAttr === 'apparel' && attrList.includes('clothing')) return true;
+          return false;
+        };
+
+        const coreRouteCount = computed(() => {
+          return routes.value.filter(r => r.is_core && r.is_active !== false).length;
+        });
+
+        const toggleRouteCore = (r) => {
+          r.is_core = !r.is_core;
+          saveToStorage();
+        };
+
+        const toggleRouteActive = (r) => {
+          r.is_active = r.is_active === false ? true : false;
+          saveToStorage();
+        };
+
+        // 解析报价更新日期/新鲜度（优先取 updated_at，其次解析备注中"生效时间"）
+        const getRouteFreshness = (r) => {
+          let dateStr = r.updated_at || '';
+          if (!dateStr) {
+            const text = (r.remark || '') + ' ' + (r.notes || '');
+            const m = text.match(/生效时间[：:\s]*(\d{4}-\d{2}-\d{2})/);
+            if (m) dateStr = m[1];
+          }
+          if (!dateStr) return null;
+          const dt = new Date(dateStr);
+          if (isNaN(dt.getTime())) return null;
+          const diffDays = Math.floor((Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24));
+          if (diffDays <= 14) {
+            return { label: `🟢 ${dateStr}`, badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200' };
+          } else if (diffDays <= 35) {
+            return { label: `📅 ${dateStr}`, badgeClass: 'bg-slate-100 text-slate-600' };
+          }
+          return { label: `🟡 历史(${dateStr})`, badgeClass: 'bg-amber-50 text-amber-800 border border-amber-200' };
+        };
+
+        // 指定线路直查模式：按货代+关键词分组候选系列
+        const directCandidateGroups = computed(() => {
+          const q = directRouteQuery.value.trim().toLowerCase();
+          const map = new Map();
+          routes.value.forEach(r => {
+            if (hideInactiveRoutes.value && r.is_active === false) return;
+            if (!directAllCountries.value && r.country !== selectedCountry.value) return;
+            if (directCarrierFilter.value !== 'ALL' && normalizeCarrier(r.carrier) !== normalizeCarrier(directCarrierFilter.value)) return;
+            if (q) {
+              const hay = `${r.carrier || ''} ${r.name || ''} ${r.code || ''} ${r.remark || ''} ${r.country || ''}`.toLowerCase();
+              if (!hay.includes(q)) return;
+            }
+            const key = `${normalizeCarrier(r.carrier)}||${r.name || ''}||${r.code || ''}||${r.attribute || ''}`;
+            if (!map.has(key)) {
+              map.set(key, {
+                key,
+                carrier: normalizeCarrier(r.carrier),
+                name: r.name,
+                code: r.code,
+                attribute: r.attribute
+              });
+            }
+          });
+          return Array.from(map.values());
+        });
+
+        const togglePinDirectGroup = (key) => {
+          const idx = pinnedDirectRouteKeys.value.indexOf(key);
+          if (idx >= 0) pinnedDirectRouteKeys.value.splice(idx, 1);
+          else pinnedDirectRouteKeys.value.push(key);
+        };
 
         const isCurrentCountryEu = computed(() => {
           const c = countries.value.find(x => x.code === selectedCountry.value);
           return c ? c.is_eu : false;
         });
 
-        // 当前符合条件的横向大PK比价列表
+        // 当前符合条件的横向大PK比价列表（支持按属性全网比价 & 指定线路直查双模式）
         const comparedRoutes = computed(() => {
-          if (!selectedCountry.value || selectedAttributes.value.length === 0) return [];
+          let matched = [];
 
-          let matched = routes.value.filter(r => {
-            if (r.country !== selectedCountry.value) return false;
-            if (!selectedAttributes.value.includes(r.attribute)) return false;
+          if (compareMode.value === 'route') {
+            const q = directRouteQuery.value.trim().toLowerCase();
+            const hasPins = pinnedDirectRouteKeys.value.length > 0;
+            matched = routes.value.filter(r => {
+              if (hideInactiveRoutes.value && r.is_active === false) return false;
+              if (!directAllCountries.value && r.country !== selectedCountry.value) return false;
+              if (directCarrierFilter.value !== 'ALL' && normalizeCarrier(r.carrier) !== normalizeCarrier(directCarrierFilter.value)) return false;
 
-            if (selectedCountry.value === 'US' && usCoverageFilter.value !== 'all') {
-              if (usCoverageFilter.value === 'zip') {
-                if (r.coverage_type !== 'commercial_zip' && r.coverage_type !== 'commercial_plus') return false;
-              } else if (usCoverageFilter.value === 'commercial_zip') {
-                if (r.coverage_type !== 'commercial_zip') return false;
-              } else if (usCoverageFilter.value === 'commercial_plus') {
-                if (r.coverage_type !== 'commercial_plus') return false;
-              } else if (usCoverageFilter.value === 'nationwide') {
-                if (r.coverage_type !== 'nationwide') return false;
+              if (hasPins) {
+                const key = `${normalizeCarrier(r.carrier)}||${r.name || ''}||${r.code || ''}||${r.attribute || ''}`;
+                if (!pinnedDirectRouteKeys.value.includes(key)) return false;
+              } else if (q) {
+                const hay = `${r.carrier || ''} ${r.name || ''} ${r.code || ''} ${r.remark || ''} ${r.country || ''}`.toLowerCase();
+                if (!hay.includes(q)) return false;
               }
-            }
-            return true;
-          });
+              return true;
+            });
+          } else {
+            if (!selectedCountry.value || selectedAttributes.value.length === 0) return [];
+            matched = routes.value.filter(r => {
+              if (hideInactiveRoutes.value && r.is_active === false) return false;
+              if (filterCoreOnly.value && !r.is_core) return false;
+              if (compareCarrierFilter.value !== 'ALL' && normalizeCarrier(r.carrier) !== normalizeCarrier(compareCarrierFilter.value)) return false;
+              if (r.country !== selectedCountry.value) return false;
+              if (!doesRouteMatchAttr(r.attribute, selectedAttributes.value)) return false;
+
+              if (selectedCountry.value === 'US' && usCoverageFilter.value !== 'all') {
+                if (usCoverageFilter.value === 'zip') {
+                  if (r.coverage_type !== 'commercial_zip' && r.coverage_type !== 'commercial_plus') return false;
+                } else if (usCoverageFilter.value === 'commercial_zip') {
+                  if (r.coverage_type !== 'commercial_zip') return false;
+                } else if (usCoverageFilter.value === 'commercial_plus') {
+                  if (r.coverage_type !== 'commercial_plus') return false;
+                } else if (usCoverageFilter.value === 'nationwide') {
+                  if (r.coverage_type !== 'nationwide') return false;
+                }
+              }
+              return true;
+            });
+          }
 
           const results = [];
           for (const r of matched) {
@@ -2282,8 +3342,10 @@ JSON 格式规范如下：
         const weightSegments = ref([]);
         const calculateSegments = () => {
           const matched = routes.value.filter(r => {
+            if (hideInactiveRoutes.value && r.is_active === false) return false;
+            if (filterCoreOnly.value && !r.is_core) return false;
             if (r.country !== selectedCountry.value) return false;
-            if (!selectedAttributes.value.includes(r.attribute)) return false;
+            if (!doesRouteMatchAttr(r.attribute, selectedAttributes.value)) return false;
             return true;
           });
 
@@ -2358,8 +3420,10 @@ JSON 格式规范如下：
           }
 
           const matched = routes.value.filter(r => {
+            if (hideInactiveRoutes.value && r.is_active === false) return false;
+            if (filterCoreOnly.value && !r.is_core) return false;
             if (r.country !== selectedCountry.value) return false;
-            if (!selectedAttributes.value.includes(r.attribute)) return false;
+            if (!doesRouteMatchAttr(r.attribute, selectedAttributes.value)) return false;
             return true;
           });
 
@@ -2858,6 +3922,187 @@ JSON 格式规范如下：
           return results;
         };
 
+        // ── 标准 Excel 上传确定性解析（0幻觉，供合作货代导入与PK沙盘通用） ───
+        const handleStandardExcelUpload = (event, targetMode) => {
+          const file = event.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async (e) => {
+            try {
+              const res = await fetch('/api/import-excel', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  filename: file.name,
+                  data_base64: e.target.result
+                })
+              });
+              const data = await res.json();
+              if (!res.ok || data.status !== 'ok') {
+                alert(data.message || 'Excel 解析失败，请检查格式是否符合标准模板。');
+                return;
+              }
+              excelImportWarnings.value = data.warnings || [];
+              if (!data.routes || data.routes.length === 0) {
+                alert('未从 Excel 中解析出有效线路行，请检查表头与必填列（货代/国家/最小重/最大重/单价）。');
+                return;
+              }
+              if (targetMode === 'sandbox') {
+                data.routes.forEach(r => {
+                  r.eval = analyzeCompetitiveAdvantage(r);
+                });
+                sandboxParsedRoutes.value = data.routes;
+                if (!sandboxCarrier.value.trim() && data.routes[0].carrier) {
+                  sandboxCarrier.value = data.routes[0].carrier;
+                }
+              } else {
+                batchParsedRoutes.value = data.routes;
+                if (data.routes[0].carrier) batchCarrier.value = data.routes[0].carrier;
+              }
+            } catch (err) {
+              alert('Excel 上传解析请求失败：请确保本地 server.py 正在运行。\n' + err.message);
+            } finally {
+              event.target.value = '';
+            }
+          };
+          reader.readAsDataURL(file);
+        };
+
+        // ── 新货代多重量段 PK 体检引擎（聚焦 PK 基准池：主力线 / 指定货代 / 全库） ───
+        const analyzeCompetitiveAdvantage = (newRoute) => {
+          const testWeights = [0.1, 0.2, 0.3, 0.5, 1.0, 1.5, 2.0];
+          let benchmarkPool = routes.value.filter(r => {
+            if (r.is_active === false) return false;
+            if (r.country !== newRoute.country) return false;
+            if (!doesRouteMatchAttr(r.attribute, [newRoute.attribute])) return false;
+            if (sandboxBenchmarkMode.value === 'core') {
+              return !!r.is_core;
+            }
+            if (sandboxBenchmarkMode.value === 'carrier') {
+              return normalizeCarrier(r.carrier) === normalizeCarrier(sandboxBenchmarkCarrier.value);
+            }
+            return true;
+          });
+
+          // 若用户选了“仅主力”但目前还没标星任何该国线路，自动降级为全部启用线并提示
+          let fallbackToAll = false;
+          if (benchmarkPool.length === 0 && sandboxBenchmarkMode.value === 'core') {
+            fallbackToAll = true;
+            benchmarkPool = routes.value.filter(r =>
+              r.is_active !== false &&
+              r.country === newRoute.country &&
+              doesRouteMatchAttr(r.attribute, [newRoute.attribute])
+            );
+          }
+
+          if (benchmarkPool.length === 0) {
+            return {
+              status: 'new_country',
+              tag: '🌟 填补空白国',
+              badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold',
+              summary: `基准池暂无 ${newRoute.country} 同属性线路，可直接作为新覆盖引入！`,
+              cheaperPoints: [],
+              matrix: [],
+              isSelected: true
+            };
+          }
+
+          const cheaperPoints = [];
+          const matrix = [];
+          let winCount = 0;
+          let tieCount = 0;
+
+          testWeights.forEach(w => {
+            if (newRoute.max_weight && w > newRoute.max_weight) return;
+            const newRes = calculateRouteCost(newRoute, w, 10, 10, 5, domesticShippingFee.value);
+            if (!newRes) return;
+
+            let bestBench = null;
+            benchmarkPool.forEach(br => {
+              if (br.max_weight && w > br.max_weight) return;
+              const bRes = calculateRouteCost(br, w, 10, 10, 5, domesticShippingFee.value);
+              if (bRes && (!bestBench || bRes.totalCost < bestBench.totalCost)) {
+                bestBench = { totalCost: bRes.totalCost, carrier: br.carrier, name: br.name };
+              }
+            });
+
+            if (!bestBench) return;
+            const diff = newRes.totalCost - bestBench.totalCost;
+            matrix.push({
+              weight: w,
+              newCost: newRes.totalCost.toFixed(1),
+              benchCost: bestBench.totalCost.toFixed(1),
+              benchCarrier: bestBench.carrier,
+              diff
+            });
+            if (diff < -0.5) {
+              winCount++;
+              cheaperPoints.push({ weight: w, savedYuan: Math.abs(diff).toFixed(1), vsCarrier: bestBench.carrier });
+            } else if (Math.abs(diff) <= 0.5) {
+              tieCount++;
+            }
+          });
+
+          const totalPts = matrix.length || 1;
+          const benchLabel = sandboxBenchmarkMode.value === 'carrier'
+            ? sandboxBenchmarkCarrier.value
+            : (sandboxBenchmarkMode.value === 'core' && !fallbackToAll ? '主力线' : '全库最低');
+
+          if (winCount > 0) {
+            const maxSave = Math.max(...cheaperPoints.map(p => parseFloat(p.savedYuan)));
+            return {
+              status: 'advantage',
+              tag: `🟢 ${winCount}/${totalPts}段胜出`,
+              badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold',
+              summary: `对比【${benchLabel}】：在 ${winCount} 个重量段更便宜（最高省 ¥${maxSave.toFixed(1)}）`,
+              cheaperPoints,
+              matrix,
+              isSelected: true
+            };
+          } else if (tieCount > 0) {
+            return {
+              status: 'comparable',
+              tag: '🟡 价格持平',
+              badgeClass: 'bg-amber-100 text-amber-800 border-amber-300 font-bold',
+              summary: `对比【${benchLabel}】：价格接近，可作备用渠道`,
+              cheaperPoints: [],
+              matrix,
+              isSelected: false
+            };
+          } else {
+            const minLoss = matrix.length > 0 ? Math.min(...matrix.map(m => m.diff)).toFixed(1) : '?';
+            return {
+              status: 'inferior',
+              tag: '🔴 全面偏贵',
+              badgeClass: 'bg-rose-100 text-rose-800 border-rose-300 font-bold',
+              summary: `对比【${benchLabel}】：全重量段偏贵（最少贵 ¥${minLoss}）`,
+              cheaperPoints: [],
+              matrix,
+              isSelected: false
+            };
+          }
+        };
+
+        const exportSandboxPkReport = () => {
+          if (sandboxParsedRoutes.value.length === 0) return;
+          const headers = ['国家', '代码', '新货代', '线路名', '结论', '摘要', '0.1kg差价', '0.3kg差价', '0.5kg差价', '1.0kg差价', '2.0kg差价'];
+          const rows = sandboxParsedRoutes.value.map(r => {
+            const getDiff = (w) => {
+              const m = (r.eval.matrix || []).find(x => x.weight === w);
+              return m ? (m.diff > 0 ? '+' : '') + m.diff.toFixed(2) : '-';
+            };
+            return [r.country_name || r.country, r.country, r.carrier, r.name, r.eval.tag, r.eval.summary, getDiff(0.1), getDiff(0.3), getDiff(0.5), getDiff(1.0), getDiff(2.0)];
+          });
+          const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `PK_Report_${sandboxCarrier.value || 'NewCarrier'}_${new Date().toISOString().slice(0, 10)}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+
         const parseSandboxTable = () => {
           if (!sandboxCarrier.value.trim()) {
             alert('请先输入新货代服务商全称（如: 递四方4PX、纵腾等）！');
@@ -3350,14 +4595,489 @@ JSON 格式规范如下：
           }
         };
 
-        // 线路管理列表过滤（严格品牌隔离，杜绝跨货代窜显）
+        // 线路管理列表过滤（关键词 + 状态 + 国家 + 品牌隔离）
         const filteredManageRoutes = computed(() => {
+          const kw = manageFilterKeyword.value.trim().toLowerCase();
           return routes.value.filter(r => {
             const countryMatch = manageFilterCountry.value === 'ALL' || r.country === manageFilterCountry.value;
             const carrierMatch = manageFilterCarrier.value === 'ALL' || normalizeCarrier(r.carrier) === normalizeCarrier(manageFilterCarrier.value);
-            return countryMatch && carrierMatch;
+            let statusMatch = true;
+            if (manageFilterStatus.value === 'active') statusMatch = r.is_active !== false;
+            else if (manageFilterStatus.value === 'core') statusMatch = !!r.is_core;
+            else if (manageFilterStatus.value === 'inactive') statusMatch = r.is_active === false;
+            const kwMatch = !kw || `${r.carrier || ''} ${r.name || ''} ${r.code || ''} ${r.remark || ''}`.toLowerCase().includes(kw);
+            return countryMatch && carrierMatch && statusMatch && kwMatch;
           });
         });
+
+        // ── 客户纯英文报价单工作台逻辑（成本加成率 + 可选汇率 + Google Sheet 方案A） ───
+        const getCurrencySymbol = (cur) => {
+          if (cur === 'EUR') return '€';
+          if (cur === 'GBP') return '£';
+          return '$';
+        };
+
+        const quoteTotalCostRmb = computed(() => {
+          return (Number(quoteDraft.value.purchasePriceRmb) || 0) +
+                 (Number(quoteDraft.value.extraCostRmb) || 0) +
+                 (Number(quoteDraft.value.shippingCostRmb) || 0);
+        });
+
+        const quoteSellingRmb = computed(() => {
+          return (Number(quoteDraft.value.quotedPriceForeign) || 0) * (Number(quoteDraft.value.exchangeRate) || 1);
+        });
+
+        const quoteProfitRmb = computed(() => {
+          return quoteSellingRmb.value - quoteTotalCostRmb.value;
+        });
+
+        const quoteGrossMarginPct = computed(() => {
+          if (quoteSellingRmb.value <= 0) return 0;
+          return (quoteProfitRmb.value / quoteSellingRmb.value) * 100;
+        });
+
+        const recalcQuoteFromMarkup = () => {
+          const total = quoteTotalCostRmb.value;
+          const markup = Number(quoteDraft.value.markupPercent) || 0;
+          const fx = Number(quoteDraft.value.exchangeRate) || 1;
+          const targetRmb = total * (1 + markup / 100);
+          quoteDraft.value.quotedPriceForeign = parseFloat((targetRmb / fx).toFixed(2));
+        };
+
+        const recalcMarkupFromPrice = () => {
+          const total = quoteTotalCostRmb.value;
+          if (total <= 0) return;
+          const fx = Number(quoteDraft.value.exchangeRate) || 1;
+          const targetRmb = (Number(quoteDraft.value.quotedPriceForeign) || 0) * fx;
+          quoteDraft.value.markupPercent = parseFloat((((targetRmb - total) / total) * 100).toFixed(1));
+        };
+
+        const setQuoteCurrency = (cur, rate) => {
+          quoteDraft.value.currency = cur;
+          quoteDraft.value.exchangeRate = Number(rate) || (cur === 'EUR' ? 7.0 : 6.5);
+          recalcQuoteFromMarkup();
+        };
+
+        const formatTransitToEnglish = (rawTransit) => {
+          if (!rawTransit) return '8-12 Business Days';
+          return String(rawTransit)
+            .replace(/工作日/g, ' Business Days')
+            .replace(/自然日/g, ' Calendar Days')
+            .replace(/天/g, ' Days')
+            .replace(/\s+/g, ' ')
+            .trim();
+        };
+
+        const openQuoteFromResult = (item) => {
+          const r = item.route;
+          const isEu = isCountryEu(r.country);
+          quoteDraft.value.id = '';
+          quoteDraft.value.destinationCountryCode = r.country;
+          quoteDraft.value.destinationCountryName = getCountryName(r.country);
+          quoteDraft.value.internalCarrier = r.carrier;
+          quoteDraft.value.internalRouteName = r.name;
+          quoteDraft.value.internalRouteCode = r.code || '';
+          quoteDraft.value.weightKg = inputWeight.value;
+          quoteDraft.value.dimensionsCm = `${inputL.value}*${inputW.value}*${inputH.value} cm`;
+          quoteDraft.value.shippingCostRmb = parseFloat(item.totalCost.toFixed(2));
+          quoteDraft.value.shippingTime = formatTransitToEnglish(r.transit_days);
+          quoteDraft.value.processingTime = quoteConfig.value.default_processing_time || '1-3 Business Days';
+          quoteDraft.value.markupPercent = quoteConfig.value.default_markup || 30;
+          quoteDraft.value.tradeTerm = (isEu && !r.is_tax_included) ? 'DDP' : 'DDP';
+          if (isEu) {
+            setQuoteCurrency('EUR', quoteConfig.value.eur_rate || 7.0);
+          } else {
+            setQuoteCurrency('USD', quoteConfig.value.usd_rate || 6.5);
+          }
+          currentTab.value = 'quote';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const resetQuoteForm = () => {
+          quoteDraft.value.id = '';
+          quoteDraft.value.customerName = '';
+          quoteDraft.value.sku = '';
+          quoteDraft.value.productName = '';
+          quoteDraft.value.productDescription = '';
+          quoteDraft.value.productImage = '';
+          quoteDraft.value.purchasePriceRmb = 0;
+          quoteDraft.value.extraCostRmb = 0;
+          quoteDraft.value.customerNotes = '';
+          recalcQuoteFromMarkup();
+        };
+
+        const compressImageBlobToDataUrl = (blob) => {
+          return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = () => {
+                const maxDim = 600;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                  if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                  else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL('image/jpeg', 0.85));
+              };
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(blob);
+          });
+        };
+
+        const handleQuotePasteImage = async (event) => {
+          const items = (event.clipboardData || {}).items || [];
+          for (const item of items) {
+            if (item.type && item.type.startsWith('image/')) {
+              const blob = item.getAsFile();
+              if (blob) {
+                quoteDraft.value.productImage = await compressImageBlobToDataUrl(blob);
+              }
+              break;
+            }
+          }
+        };
+
+        const handleQuoteImageUpload = async (event) => {
+          const file = event.target.files[0];
+          if (!file) return;
+          quoteDraft.value.productImage = await compressImageBlobToDataUrl(file);
+          event.target.value = '';
+        };
+
+        const buildQuoteRecord = () => {
+          return {
+            id: quoteDraft.value.id || ('Q_' + Date.now()),
+            createdAt: new Date().toISOString().slice(0, 19).replace('T', ' '),
+            customerName: quoteDraft.value.customerName.trim(),
+            sku: quoteDraft.value.sku.trim(),
+            productName: quoteDraft.value.productName.trim() || 'Custom Product',
+            productDescription: quoteDraft.value.productDescription.trim(),
+            productImage: quoteDraft.value.productImage || '',
+            destinationCountryCode: quoteDraft.value.destinationCountryCode,
+            destinationCountryName: quoteDraft.value.destinationCountryName,
+            internalCarrier: quoteDraft.value.internalCarrier,
+            internalRouteName: quoteDraft.value.internalRouteName,
+            internalRouteCode: quoteDraft.value.internalRouteCode,
+            weightKg: quoteDraft.value.weightKg,
+            dimensionsCm: quoteDraft.value.dimensionsCm,
+            purchasePriceRmb: Number(quoteDraft.value.purchasePriceRmb) || 0,
+            extraCostRmb: Number(quoteDraft.value.extraCostRmb) || 0,
+            shippingCostRmb: Number(quoteDraft.value.shippingCostRmb) || 0,
+            totalCostRmb: parseFloat(quoteTotalCostRmb.value.toFixed(2)),
+            markupPercent: Number(quoteDraft.value.markupPercent) || 0,
+            currency: quoteDraft.value.currency,
+            exchangeRate: Number(quoteDraft.value.exchangeRate) || 1,
+            quotedPriceForeign: parseFloat(Number(quoteDraft.value.quotedPriceForeign || 0).toFixed(2)),
+            profitRmb: parseFloat(quoteProfitRmb.value.toFixed(2)),
+            tradeTerm: quoteDraft.value.tradeTerm,
+            processingTime: quoteDraft.value.processingTime,
+            shippingTime: quoteDraft.value.shippingTime,
+            moq: quoteDraft.value.moq,
+            customerNotes: quoteDraft.value.customerNotes,
+            gsheetSynced: false
+          };
+        };
+
+        const persistQuoteHistory = async () => {
+          localStorage.setItem('shipping_quote_history_v10', JSON.stringify(quoteHistory.value));
+          try {
+            await fetch('/api/quotes/save', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ quotes: quoteHistory.value })
+            });
+          } catch (_) {}
+        };
+
+        const saveQuoteToLocal = async (showAlert = true) => {
+          const rec = buildQuoteRecord();
+          quoteDraft.value.id = rec.id;
+          const idx = quoteHistory.value.findIndex(q => q.id === rec.id);
+          if (idx >= 0) quoteHistory.value[idx] = rec;
+          else quoteHistory.value.unshift(rec);
+          await persistQuoteHistory();
+          if (showAlert) alert(`✅ 已保存到本地报价台账！（当前共 ${quoteHistory.value.length} 条记录）`);
+          return rec;
+        };
+
+        const pushRecordToGsheet = async (rec) => {
+          const url = (quoteConfig.value.gsheet_webhook_url || '').trim();
+          if (!url) {
+            showGsheetGuideModal.value = true;
+            throw new Error('请先在设置弹窗中填入 Google Apps Script Web App URL');
+          }
+          // 发送时剥离 base64 图片避免单元格超限
+          const cleanPayload = { ...rec, productImage: rec.productImage ? '[Image Attached Locally]' : '' };
+          try {
+            const res = await fetch('/api/sync-gsheet', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ webhook_url: url, record: cleanPayload })
+            });
+            const data = await res.json();
+            if (!res.ok || data.status !== 'ok') {
+              throw new Error(data.message || 'Webhook 返回异常');
+            }
+          } catch (err) {
+            // 若脱离本地 server.py 离线运行，尝试浏览器直接 no-cors 推送
+            if (!cloudStatus.value.connected) {
+              await fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify(cleanPayload)
+              });
+            } else {
+              throw err;
+            }
+          }
+          rec.gsheetSynced = true;
+          await persistQuoteHistory();
+        };
+
+        const saveAndSyncQuoteToGsheet = async () => {
+          gsheetSyncing.value = true;
+          try {
+            const rec = await saveQuoteToLocal(false);
+            await pushRecordToGsheet(rec);
+            alert('✅ 已成功保存到本地并实时写入您的 Google Sheet！');
+          } catch (err) {
+            alert('❌ Google Sheet 同步提示：' + err.message);
+          } finally {
+            gsheetSyncing.value = false;
+          }
+        };
+
+        const syncHistoryQuoteToGsheet = async (q) => {
+          gsheetSyncing.value = true;
+          try {
+            await pushRecordToGsheet(q);
+            alert('✅ 该条历史报价已补推至 Google Sheet！');
+          } catch (err) {
+            alert('❌ 同步失败：' + err.message);
+          } finally {
+            gsheetSyncing.value = false;
+          }
+        };
+
+        const loadQuoteFromHistory = (q) => {
+          quoteDraft.value = { ...quoteDraft.value, ...JSON.parse(JSON.stringify(q)) };
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const deleteQuoteHistory = async (id) => {
+          if (!confirm('确定删除该条报价存档吗？')) return;
+          quoteHistory.value = quoteHistory.value.filter(q => q.id !== id);
+          await persistQuoteHistory();
+        };
+
+        const filteredQuoteHistory = computed(() => {
+          const kw = quoteHistorySearch.value.trim().toLowerCase();
+          if (!kw) return quoteHistory.value;
+          return quoteHistory.value.filter(q =>
+            `${q.customerName || ''} ${q.sku || ''} ${q.productName || ''} ${q.destinationCountryCode || ''}`.toLowerCase().includes(kw)
+          );
+        });
+
+        const copyEnglishQuoteText = () => {
+          const q = quoteDraft.value;
+          const sym = getCurrencySymbol(q.currency);
+          const countryEn = getCountryEnglishName(q.destinationCountryCode);
+          const text = [
+            `QUOTATION - ${q.productName || 'Product'}`,
+            q.sku ? `SKU: ${q.sku}` : null,
+            `Destination: ${countryEn} (${q.destinationCountryCode})`,
+            `Trade Term: ${q.tradeTerm} Price (Shipping & Duties Included)`,
+            `Unit Price: ${sym}${Number(q.quotedPriceForeign || 0).toFixed(2)} ${q.currency}`,
+            `Processing Time: ${q.processingTime || '1-3 Business Days'}`,
+            `Shipping Time: ${q.shippingTime || '8-12 Business Days'}`,
+            q.moq ? `${q.moq}` : null,
+            q.productDescription ? `Description: ${q.productDescription}` : null,
+            q.customerNotes ? `Note: ${q.customerNotes}` : null
+          ].filter(Boolean).join('\n');
+          navigator.clipboard.writeText(text).then(() => {
+            alert('📋 纯英文报价文案已复制，可直接发送给客户！');
+          });
+        };
+
+        const downloadQuoteCardPng = async () => {
+          const q = quoteDraft.value;
+          const canvas = document.createElement('canvas');
+          const W = 900;
+          const H = 620;
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+
+          // Background
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          // Top Header
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, W, 110);
+          ctx.fillStyle = '#818cf8';
+          ctx.font = 'bold 14px -apple-system, Arial, sans-serif';
+          ctx.fillText('OFFICIAL COMMERCIAL QUOTATION', 40, 38);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 28px -apple-system, Arial, sans-serif';
+          ctx.fillText((q.productName || 'Product Quotation').slice(0, 42), 40, 78);
+
+          // Badge
+          ctx.fillStyle = '#10b981';
+          ctx.fillRect(W - 210, 34, 170, 42);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 16px -apple-system, Arial, sans-serif';
+          ctx.fillText(`${q.tradeTerm} QUOTE`, W - 180, 61);
+
+          // Product Image
+          let textX = 40;
+          if (q.productImage) {
+            await new Promise((resolve) => {
+              const img = new Image();
+              img.onload = () => {
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(40, 140, 210, 210);
+                ctx.drawImage(img, 40, 140, 210, 210);
+                resolve();
+              };
+              img.onerror = resolve;
+              img.src = q.productImage;
+            });
+            textX = 280;
+          }
+
+          // Meta & Description
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 16px -apple-system, Arial, sans-serif';
+          const countryEn = getCountryEnglishName(q.destinationCountryCode);
+          ctx.fillText(`Destination: ${countryEn} (${q.destinationCountryCode})`, textX, 165);
+          if (q.sku) {
+            ctx.fillStyle = '#64748b';
+            ctx.font = '15px monospace';
+            ctx.fillText(`SKU: ${q.sku}`, textX, 195);
+          }
+          ctx.fillStyle = '#475569';
+          ctx.font = '15px -apple-system, Arial, sans-serif';
+          const descLines = (q.productDescription || 'Export quality standard packaging.').match(/.{1,48}/g) || [];
+          descLines.slice(0, 4).forEach((line, i) => {
+            ctx.fillText(line, textX, 232 + i * 24);
+          });
+
+          // Price Highlight Box
+          ctx.fillStyle = '#ecfdf5';
+          ctx.fillRect(40, 380, W - 80, 95);
+          ctx.strokeStyle = '#6ee7b7';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(40, 380, W - 80, 95);
+          ctx.fillStyle = '#065f46';
+          ctx.font = 'bold 16px -apple-system, Arial, sans-serif';
+          ctx.fillText(`${q.tradeTerm} UNIT PRICE (Shipping Included)`, 65, 418);
+          ctx.fillStyle = '#047857';
+          ctx.font = '14px -apple-system, Arial, sans-serif';
+          ctx.fillText(`${q.moq || 'MOQ: 1 pc'} · Date: ${new Date().toISOString().slice(0, 10)}`, 65, 448);
+
+          ctx.fillStyle = '#047857';
+          ctx.font = 'bold 40px monospace';
+          const priceStr = `${getCurrencySymbol(q.currency)}${Number(q.quotedPriceForeign || 0).toFixed(2)} ${q.currency}`;
+          ctx.fillText(priceStr, W - 65 - ctx.measureText(priceStr).width, 442);
+
+          // Terms Footer Box
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(40, 495, W - 80, 90);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(40, 495, W - 80, 90);
+          ctx.fillStyle = '#1e293b';
+          ctx.font = 'bold 16px -apple-system, Arial, sans-serif';
+          ctx.fillText(`Processing Time: ${q.processingTime || '1-3 Business Days'}`, 65, 532);
+          ctx.fillText(`Shipping Time: ${q.shippingTime || '8-12 Business Days'}`, 460, 532);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '14px -apple-system, Arial, sans-serif';
+          ctx.fillText(`Trade Term: ${q.tradeTerm} · Ref Package: ${q.weightKg}kg (${q.dimensionsCm})`, 65, 565);
+
+          const link = document.createElement('a');
+          link.download = `Quotation_${q.sku || 'Product'}_${q.destinationCountryCode}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        };
+
+        const printEnglishQuote = () => {
+          const q = quoteDraft.value;
+          const sym = getCurrencySymbol(q.currency);
+          const countryEn = getCountryEnglishName(q.destinationCountryCode);
+          const win = window.open('', '_blank', 'width=820,height=700');
+          if (!win) { alert('请允许弹窗以打开打印视图'); return; }
+          win.document.write(`<!DOCTYPE html><html><head><title>Quotation - ${q.productName || 'Product'}</title>
+            <style>body{font-family:Arial,sans-serif;padding:40px;color:#0f172a;max-width:740px;margin:auto}
+            .hdr{background:#0f172a;color:#fff;padding:24px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+            .box{border:1px solid #cbd5e1;border-radius:10px;padding:18px;margin-top:20px}
+            .price{background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:18px;margin-top:20px;display:flex;justify-content:space-between;align-items:center}
+            table{width:100%;border-collapse:collapse;margin-top:20px}td{padding:10px;border:1px solid #e2e8f0;font-size:14px}
+            </style></head><body>
+            <div class="hdr"><div><div style="font-size:11px;color:#93c5fd">COMMERCIAL QUOTATION</div><h2 style="margin:6px 0 0">${q.productName || 'Product Quotation'}</h2></div>
+            <div style="text-align:right"><b>${q.tradeTerm} PRICE</b><div style="font-size:12px;color:#cbd5e1">${new Date().toISOString().slice(0,10)}</div></div></div>
+            <div class="box" style="display:flex;gap:20px;align-items:flex-start">
+              ${q.productImage ? `<img src="${q.productImage}" style="width:140px;height:140px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0">` : ''}
+              <div><p><b>To:</b> ${q.customerName || '-'} &nbsp; | &nbsp; <b>SKU:</b> ${q.sku || '-'}</p>
+              <p><b>Destination:</b> ${countryEn} (${q.destinationCountryCode})</p>
+              <p style="color:#475569;line-height:1.5">${(q.productDescription || '').replace(/\n/g,'<br>')}</p></div>
+            </div>
+            <div class="price"><div><b>${q.tradeTerm} Unit Price</b><div style="font-size:12px;color:#047857">${q.moq || 'MOQ: 1 pc'}</div></div>
+            <div style="font-size:32px;font-weight:bold;color:#047857">${sym}${Number(q.quotedPriceForeign||0).toFixed(2)} ${q.currency}</div></div>
+            <table>
+              <tr><td style="width:35%;background:#f8fafc"><b>Processing Time</b></td><td>${q.processingTime}</td></tr>
+              <tr><td style="background:#f8fafc"><b>Shipping Time</b></td><td>${q.shippingTime}</td></tr>
+              <tr><td style="background:#f8fafc"><b>Trade Term</b></td><td>${q.tradeTerm} (Delivered Duty Paid)</td></tr>
+            </table>
+            <script>window.onload=function(){window.print();}<\/script></body></html>`);
+          win.document.close();
+        };
+
+        const exportQuotesCsv = () => {
+          const headers = ['Date', 'Customer', 'SKU', 'Product', 'Country', 'InternalRoute', 'TotalCostRMB', 'MarkupPct', 'Currency', 'FXRate', 'QuotedPrice', 'ProfitRMB', 'ProcessingTime', 'ShippingTime'];
+          const rows = quoteHistory.value.map(q => [
+            q.createdAt, q.customerName, q.sku, q.productName, q.destinationCountryCode,
+            `${q.internalCarrier}-${q.internalRouteName}`, q.totalCostRmb, q.markupPercent,
+            q.currency, q.exchangeRate, q.quotedPriceForeign, q.profitRmb, q.processingTime, q.shippingTime
+          ]);
+          const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `Customer_Quotes_${new Date().toISOString().slice(0, 10)}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+
+        const saveQuoteConfig = async () => {
+          localStorage.setItem('shipping_quote_config_v10', JSON.stringify(quoteConfig.value));
+          try {
+            await fetch('/api/config', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(quoteConfig.value)
+            });
+          } catch (_) {}
+          showGsheetGuideModal.value = false;
+          alert('✅ 报价台默认汇率与 Google Sheet 配置已保存！');
+        };
+
+        const copyAppsScriptCode = () => {
+          navigator.clipboard.writeText(GSHEET_APPS_SCRIPT_CODE).then(() => {
+            alert('📋 Google Apps Script 代码已复制！请打开 Google Sheet → 扩展程序 → Apps Script 粘贴部署。');
+          });
+        };
         // 国家管理
         const isProtectedCountry = (code) => {
           return ['US', 'UK', 'DE', 'FR', 'CA', 'AU'].includes(code);
@@ -3497,6 +5217,8 @@ JSON 格式规范如下：
         };
         // 辅助显示方法
         const getAttributeName = (id) => {
+          if (id === 'special_sensitive') return '特敏品(敏感)';
+          if (id === 'apparel') return '服装类';
           const a = attributes.value.find(x => x.id === id);
           return a ? a.name : id;
         };
@@ -3507,7 +5229,7 @@ JSON 格式规范如下：
         };
 
         const getRouteCount = (country, attrId) => {
-          return routes.value.filter(r => r.country === country && r.attribute === attrId).length;
+          return routes.value.filter(r => r.country === country && r.is_active !== false && doesRouteMatchAttr(r.attribute, [attrId])).length;
         };
 
         const getAttributeBadgeClass = (attr) => {
@@ -3559,6 +5281,65 @@ JSON 格式规范如下：
           currentTab,
           entryMode,
           settings,
+          compareMode,
+          filterCoreOnly,
+          hideInactiveRoutes,
+          compareCarrierFilter,
+          directCarrierFilter,
+          directRouteQuery,
+          directAllCountries,
+          pinnedDirectRouteKeys,
+          directCandidateGroups,
+          togglePinDirectGroup,
+          countryComboQuery,
+          countryComboOpen,
+          countryComboHiIdx,
+          filteredCountryComboList,
+          openCountryCombo,
+          closeCountryComboDelayed,
+          moveCountryCombo,
+          chooseCountryFromCombo,
+          selectHighlightedCountry,
+          getCountryEnglishName,
+          coreRouteCount,
+          toggleRouteCore,
+          toggleRouteActive,
+          getRouteFreshness,
+          excelImportWarnings,
+          handleStandardExcelUpload,
+          sandboxBenchmarkMode,
+          sandboxBenchmarkCarrier,
+          exportSandboxPkReport,
+          showGsheetGuideModal,
+          gsheetSyncing,
+          quoteConfig,
+          quoteHistory,
+          quoteHistorySearch,
+          filteredQuoteHistory,
+          quoteDraft,
+          quoteTotalCostRmb,
+          quoteProfitRmb,
+          quoteGrossMarginPct,
+          GSHEET_APPS_SCRIPT_CODE,
+          getCurrencySymbol,
+          recalcQuoteFromMarkup,
+          recalcMarkupFromPrice,
+          setQuoteCurrency,
+          openQuoteFromResult,
+          resetQuoteForm,
+          handleQuotePasteImage,
+          handleQuoteImageUpload,
+          saveQuoteToLocal,
+          saveAndSyncQuoteToGsheet,
+          syncHistoryQuoteToGsheet,
+          loadQuoteFromHistory,
+          deleteQuoteHistory,
+          copyEnglishQuoteText,
+          downloadQuoteCardPng,
+          printEnglishQuote,
+          exportQuotesCsv,
+          saveQuoteConfig,
+          copyAppsScriptCode,
           selectedCountry,
           selectedAttributes,
           inputWeight,
@@ -3646,6 +5427,8 @@ JSON 格式规范如下：
           manualDeduplicate,
           manageFilterCountry,
           manageFilterCarrier,
+          manageFilterKeyword,
+          manageFilterStatus,
           filteredManageRoutes,
           countrySearchQuery,
           showAddCountryModal,
