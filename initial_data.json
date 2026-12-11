@@ -543,6 +543,7 @@
     "万邦速达",
     "极速国际",
     "顺丰速运",
+    "闪电猴",
     "华翰速递",
     "云速递",
     "守务国际",
@@ -553,6 +554,678 @@
     "优时达"
   ],
   "routes": [
+    {
+      "id": "custom_1797006546501_r98st",
+      "carrier": "闪电猴",
+      "name": "美国美猴敏感专线(偏远)",
+      "code": "18821",
+      "country": "US",
+      "attribute": "sensitive",
+      "coverage_type": "remote",
+      "is_tax_included": true,
+      "transit_days": "10-18工作日",
+      "max_weight": 5,
+      "max_dimensions": "L<=40cm；L+W+H<=90cm；最小尺寸：10*15cm",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "按克计费，0.05KG起重；SDH闪电猴经济专线（美国偏远）",
+      "notes": "按克计费，0.05KG起重；SDH闪电猴经济专线（美国偏远）",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 76,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 81,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 81,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 84,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 89,
+          "fixed_fee": 15,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546500_aegxl",
+      "carrier": "闪电猴",
+      "name": "美国美猴带电专线（偏远）",
+      "code": "19241",
+      "country": "US",
+      "attribute": "battery",
+      "coverage_type": "remote",
+      "is_tax_included": true,
+      "transit_days": "10-18工作日",
+      "max_weight": 5,
+      "max_dimensions": "L<=40cm；L+W+H<=90cm；最小尺寸：10*15cm",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "按克计费，0.05KG起重；SDH闪电猴经济专线（美国偏远）",
+      "notes": "按克计费，0.05KG起重；SDH闪电猴经济专线（美国偏远）",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 76,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 81,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 81,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 84,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 89,
+          "fixed_fee": 15,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546498_nyh52",
+      "carrier": "闪电猴",
+      "name": "美国美猴专线普货（偏远）",
+      "code": "14421",
+      "country": "US",
+      "attribute": "general",
+      "coverage_type": "remote",
+      "is_tax_included": true,
+      "transit_days": "7-15工作日",
+      "max_weight": 5,
+      "max_dimensions": "L<=40cm；L+W+H<=90cm；最小尺寸：10*15cm",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "按克计费，0.05KG起重；SDH闪电猴经济专线（美国偏远）",
+      "notes": "按克计费，0.05KG起重；SDH闪电猴经济专线（美国偏远）",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 59,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 64,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 69,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 69,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 79,
+          "fixed_fee": 15,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546496_wlmom",
+      "carrier": "闪电猴",
+      "name": "美国美猴专线敏感-混合派",
+      "code": "24064",
+      "country": "US",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "5-12工作日",
+      "max_weight": 5,
+      "max_dimensions": "最小尺寸15*10*1cm；最大尺寸55*45*35cm；任一边长超过均视为超尺寸不接受",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "0.05KG起重；SDH闪电猴专线-混合派；T11清关；USPS+商派 全美覆盖",
+      "notes": "0.05KG起重；SDH闪电猴专线-混合派；T11清关；USPS+商派 全美覆盖",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 101,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 101,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 101,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 101,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 101,
+          "fixed_fee": 11,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546494_4s7mi",
+      "carrier": "闪电猴",
+      "name": "美国美猴专线带电-混合派",
+      "code": "24063",
+      "country": "US",
+      "attribute": "battery",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "5-12工作日",
+      "max_weight": 5,
+      "max_dimensions": "最小尺寸15*10*1cm；最大尺寸55*45*35cm；任一边长超过均视为超尺寸不接受",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "0.05KG起重；SDH闪电猴专线-混合派；T11清关；USPS+商派 全美覆盖",
+      "notes": "0.05KG起重；SDH闪电猴专线-混合派；T11清关；USPS+商派 全美覆盖",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 101,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 101,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 101,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 101,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 101,
+          "fixed_fee": 11,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546492_kyywo",
+      "carrier": "闪电猴",
+      "name": "美国美猴专线普货-混合派",
+      "code": "24062",
+      "country": "US",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "5-7工作日",
+      "max_weight": 5,
+      "max_dimensions": "最小尺寸15*10*1cm；最大尺寸55*45*35cm；任一边长超过均视为超尺寸不接受",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "0.05KG起重；SDH闪电猴专线-混合派；T11清关；USPS+商派 全美覆盖",
+      "notes": "0.05KG起重；SDH闪电猴专线-混合派；T11清关；USPS+商派 全美覆盖",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 80,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 90,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 90,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 92,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 92,
+          "fixed_fee": 11,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546490_vc7r9",
+      "carrier": "闪电猴",
+      "name": "美国美猴敏感-商派",
+      "code": "24061",
+      "country": "US",
+      "attribute": "sensitive",
+      "coverage_type": "commercial_zip",
+      "is_tax_included": true,
+      "transit_days": "5-12工作日",
+      "max_weight": 5,
+      "max_dimensions": "最小尺寸15*10*1cm；最大尺寸55*45*35cm；任一边长超过均视为超尺寸不接受",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "0.05KG起重；SDH快线-商派；T11清关；派送范围参考商派可达邮编",
+      "notes": "0.05KG起重；SDH快线-商派；T11清关；派送范围参考商派可达邮编",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 96,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 96,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 96,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 99,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 99,
+          "fixed_fee": 11,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546489_0l4v8",
+      "carrier": "闪电猴",
+      "name": "美国美猴带电-商派",
+      "code": "24060",
+      "country": "US",
+      "attribute": "battery",
+      "coverage_type": "commercial_zip",
+      "is_tax_included": true,
+      "transit_days": "5-12工作日",
+      "max_weight": 5,
+      "max_dimensions": "最小尺寸15*10*1cm；最大尺寸55*45*35cm；任一边长超过均视为超尺寸不接受",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "0.05KG起重；SDH快线-商派；T11清关；派送范围参考商派可达邮编",
+      "notes": "0.05KG起重；SDH快线-商派；T11清关；派送范围参考商派可达邮编",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 96,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 96,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 96,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 99,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 99,
+          "fixed_fee": 11,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546487_j94zb",
+      "carrier": "闪电猴",
+      "name": "美国美猴普货-商派",
+      "code": "24058",
+      "country": "US",
+      "attribute": "general",
+      "coverage_type": "commercial_zip",
+      "is_tax_included": true,
+      "transit_days": "5-7工作日",
+      "max_weight": 5,
+      "max_dimensions": "最小尺寸15*10*1cm；最大尺寸55*45*35cm；任一边长超过均视为超尺寸不接受",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "0.05KG起重；SDH快线-商派；T11清关；派送范围参考商派可达邮编",
+      "notes": "0.05KG起重；SDH快线-商派；T11清关；派送范围参考商派可达邮编",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 74,
+          "fixed_fee": 21,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 82,
+          "fixed_fee": 20,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 82,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 84,
+          "fixed_fee": 18,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 84,
+          "fixed_fee": 11,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546485_9opl2",
+      "carrier": "闪电猴",
+      "name": "美国美猴经济-敏感",
+      "code": "14021",
+      "country": "US",
+      "attribute": "sensitive",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-15工作日",
+      "max_weight": 5,
+      "max_dimensions": "L<=40cm；L+W+H<=90cm；最小尺寸：10*15cm",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "按克计费，0.05KG起重；SDH闪电猴经济专线",
+      "notes": "按克计费，0.05KG起重；SDH闪电猴经济专线",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 76,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 81,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 81,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 84,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 89,
+          "fixed_fee": 10,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546483_cpcab",
+      "carrier": "闪电猴",
+      "name": "美国美猴经济-带电",
+      "code": "13601",
+      "country": "US",
+      "attribute": "battery",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "10-15工作日",
+      "max_weight": 5,
+      "max_dimensions": "L<=40cm；L+W+H<=90cm；最小尺寸：10*15cm",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "按克计费，0.05KG起重；SDH闪电猴经济专线",
+      "notes": "按克计费，0.05KG起重；SDH闪电猴经济专线",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 76,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 81,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 81,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 84,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 89,
+          "fixed_fee": 10,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
+    {
+      "id": "custom_1797006546477_vlqb9",
+      "carrier": "闪电猴",
+      "name": "美国美猴经济-普货",
+      "code": "19221",
+      "country": "US",
+      "attribute": "general",
+      "coverage_type": "nationwide",
+      "is_tax_included": true,
+      "transit_days": "5-12工作日",
+      "max_weight": 5,
+      "max_dimensions": "L<=40cm；L+W+H<=90cm；最小尺寸：10*15cm",
+      "volumetric_factor": 8000,
+      "is_active": true,
+      "is_core": false,
+      "updated_at": "2026-12-11",
+      "remark": "按克计费，0.05KG起重；SDH闪电猴经济专线",
+      "notes": "按克计费，0.05KG起重；SDH闪电猴经济专线",
+      "tiers": [
+        {
+          "min_w": 0,
+          "max_w": 0.1,
+          "rate_per_kg": 59,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.1,
+          "max_w": 0.2,
+          "rate_per_kg": 64,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.2,
+          "max_w": 0.45,
+          "rate_per_kg": 69,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.45,
+          "max_w": 0.7,
+          "rate_per_kg": 69,
+          "fixed_fee": 16,
+          "min_bill_w": 0.05
+        },
+        {
+          "min_w": 0.7,
+          "max_w": 5,
+          "rate_per_kg": 79,
+          "fixed_fee": 10,
+          "min_bill_w": 0.05
+        }
+      ]
+    },
     {
       "id": "custom_1797006382577_mrnb0",
       "carrier": "华翰速递",
