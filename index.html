@@ -268,7 +268,7 @@
                   <span class="font-bold">{{ g.carrier }}</span>
                   <span>{{ g.name }}</span>
                   <span v-if="g.code" class="font-mono text-[10px] opacity-75">[{{ g.code }}]</span>
-                  <span class="text-[10px] px-1 rounded bg-black/10">{{ getAttributeName(g.attribute) }}</span>
+                  <span class="text-[10px] px-1 rounded bg-black/10">{{ formatRouteAttributes(g.attributes || g.attribute) }}</span>
                 </button>
               </div>
             </div>
@@ -427,9 +427,10 @@
                   <!-- 属性 & 覆盖范围 -->
                   <td class="p-3">
                     <div class="flex flex-wrap gap-1">
-                      <span class="px-2 py-0.5 rounded font-semibold text-[10px]"
-                            :class="getAttributeBadgeClass(item.route.attribute)">
-                        {{ getAttributeName(item.route.attribute) }}
+                      <span v-for="aid in getRouteAttributes(item.route)" :key="'attr_' + aid"
+                            class="px-2 py-0.5 rounded font-semibold text-[10px]"
+                            :class="getAttributeBadgeClass(aid)">
+                        {{ getAttributeName(aid) }}
                       </span>
                       <span class="px-2 py-0.5 rounded font-semibold text-[10px]"
                             :class="getCoverageBadgeClass(item.route.coverage_type)">
@@ -1049,12 +1050,12 @@
             </div>
             <div class="sm:col-span-2">
               <label class="block font-bold text-slate-700 mb-1 flex items-center justify-between">
-                <span>💬 线路备注 / 走货属性提醒 (可选)</span>
-                <span class="text-[10px] text-amber-600 font-bold">仅供业务提醒，不作硬性过滤</span>
+                <span>📏 线路备注（仅尺寸/派送限制）</span>
+                <span class="text-[10px] text-emerald-600 font-bold">属性与计费规则请勿写入</span>
               </label>
-              <input type="text" v-model="batchRemark" placeholder="如: 仅接内置电池/弱磁，不接纯电；可直接在表格最下行粘贴“备注：xxx”自动识别" 
+              <input type="text" v-model="batchRemark" placeholder="如: 尺寸限制 55*40*40cm；不服务附属岛屿（属性请在上方勾选，计费规则请填阶梯）" 
                      class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-white">
-              <p class="text-[10px] text-slate-500 mt-0.5">导入后在比价表格中为业务员展示贴心提醒标签；绝不影响系统自动计算与推荐</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">系统会自动把“明确尺寸限制”写入备注，并剔除走货属性与计费规则描述</p>
             </div>
           </div>
 
@@ -1097,7 +1098,7 @@
               <li>将 Gemini 回复的 <code class="text-purple-300 bg-slate-800 px-1 py-0.5 rounded">```json ... ```</code> 代码块直接复制，粘贴到下方输入框中点击<strong>【智能批量解析】</strong>即可！</li>
             </ol>
             <div class="bg-slate-800/80 p-2.5 rounded border border-slate-700 text-[11px] text-slate-400">
-              提示：该 Prompt 已内置严谨的货代产品代码保真规则（杜绝捏造任何后缀）、美国商派与全美统派分类、欧盟包税免5欧判断规则与起重换算。
+              提示：该 Prompt 已内置货代产品代码保真、多走货属性自动合并（attributes 数组）、备注只保留尺寸/派送限制、美国商派分类、欧盟包税与起重换算等规则。
             </div>
           </div>
 
@@ -1220,11 +1221,19 @@
                   </div>
 
                   <div class="grid grid-cols-2 gap-1.5">
-                    <div>
-                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5">货物属性</label>
-                      <select v-model="br.attribute" class="w-full border border-slate-300 rounded px-1.5 py-1 bg-white font-medium text-[11px]">
-                        <option v-for="a in attributes" :key="a.id" :value="a.id">{{ a.name }}</option>
-                      </select>
+                    <div class="col-span-2">
+                      <label class="block text-[10px] font-bold text-slate-500 mb-0.5 flex items-center justify-between">
+                        <span>走货属性（可多选）</span>
+                        <span class="text-[9px] text-indigo-500 font-bold">可多选</span>
+                      </label>
+                      <div class="flex flex-wrap gap-1">
+                        <label v-for="a in attributes" :key="a.id"
+                               :class="br.attributes.includes(a.id) ? 'bg-indigo-50 border-indigo-400 text-indigo-900' : 'bg-white border-slate-200 text-slate-500'"
+                               class="cursor-pointer border rounded px-1.5 py-0.5 text-[10px] font-medium flex items-center gap-1">
+                          <input type="checkbox" :value="a.id" v-model="br.attributes" class="rounded text-indigo-600 w-3 h-3">
+                          <span>{{ a.name }}</span>
+                        </label>
+                      </div>
                     </div>
                     <div v-if="br.country === 'US'">
                       <label class="block text-[10px] font-bold text-slate-500 mb-0.5">美国派送范围</label>
@@ -1260,8 +1269,14 @@
                   </div>
 
                   <div>
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">走货备注 / 提醒</label>
-                    <input type="text" v-model="br.remark" placeholder="如: 适合软包/尾程USPS" class="w-full border border-slate-300 rounded px-2 py-0.5 text-[11px] bg-white">
+                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">尺寸限制（原表明确写出才填）</label>
+                    <input type="text" v-model="br.max_dimensions" @change="br.dims_explicit = !!br.max_dimensions"
+                           placeholder="如: 55*40*40cm" class="w-full border border-slate-300 rounded px-2 py-0.5 text-[11px] bg-white">
+                  </div>
+
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">备注（尺寸/派送）</label>
+                    <input type="text" v-model="br.remark" placeholder="如: 尺寸限制 60*40*40cm" class="w-full border border-slate-300 rounded px-2 py-0.5 text-[11px] bg-white">
                   </div>
                 </div>
 
@@ -1517,11 +1532,20 @@
                 <option v-for="c in sortedCountries" :key="c.code" :value="c.code">{{ c.flag || '🌐' }} {{ c.name }} ({{ c.code }}) {{ c.is_eu ? '· 欧盟' : '' }}</option>
               </select>
             </div>
-            <div>
-              <label class="block font-bold text-slate-700 mb-1">商品属性</label>
-              <select v-model="newRoute.attribute" class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white">
-                <option v-for="a in attributes" :key="a.id" :value="a.id">{{ a.name }}</option>
-              </select>
+            <div class="sm:col-span-2">
+              <label class="block font-bold text-slate-700 mb-1 flex items-center justify-between">
+                <span>走货属性（可多选）</span>
+                <span class="text-[10px] text-indigo-600 font-bold">第一个勾选为主属性</span>
+              </label>
+              <div class="flex flex-wrap gap-1.5">
+                <label v-for="a in attributes" :key="a.id"
+                       :class="newRoute.attributes.includes(a.id) ? 'bg-indigo-50 border-indigo-400 text-indigo-900 shadow-2xs' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'"
+                       class="cursor-pointer border rounded-lg px-2.5 py-1 text-[11px] font-medium flex items-center gap-1.5 transition-all">
+                  <input type="checkbox" :value="a.id" v-model="newRoute.attributes" class="rounded text-indigo-600 focus:ring-indigo-500">
+                  <span>{{ a.name }}</span>
+                </label>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-1">同一条线路可同时承接多种属性（如普货+带电+敏感），比价时勾选任一属性都会命中该线路。</p>
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">覆盖类型</label>
@@ -1549,12 +1573,20 @@
               </label>
               <input type="number" step="100" min="1000" v-model.number="newRoute.volumetric_factor" placeholder="8000" class="w-full border border-slate-300 rounded px-2.5 py-1.5 font-mono font-bold">
             </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1 flex items-center justify-between">
+                <span>📏 尺寸限制</span>
+                <span class="text-[10px] text-slate-400 font-bold">没写就留空</span>
+              </label>
+              <input type="text" v-model="newRoute.max_dimensions" @change="newRoute.dims_explicit = !!newRoute.max_dimensions"
+                     placeholder="如: 55*40*40cm / L<=55cm,L+W+H<=90cm" class="w-full border border-slate-300 rounded px-2.5 py-1.5">
+            </div>
             <div class="sm:col-span-2">
               <label class="block font-bold text-slate-700 mb-1 flex items-center justify-between">
-                <span>💬 线路备注 / 走货属性提醒 (可选)</span>
-                <span class="text-[10px] text-amber-600 font-bold">仅作业务提醒，不作硬性过滤</span>
+                <span>📏 线路备注（仅尺寸/派送限制）</span>
+                <span class="text-[10px] text-emerald-600 font-bold">属性与计费规则请勿写入</span>
               </label>
-              <input type="text" v-model="newRoute.remark" placeholder="如: 仅接内置电池/弱磁，不接纯电" class="w-full border border-slate-300 rounded px-2.5 py-1.5">
+              <input type="text" v-model="newRoute.remark" placeholder="如: 尺寸限制 55*40*40cm；不派送亚马逊地址" class="w-full border border-slate-300 rounded px-2.5 py-1.5">
             </div>
           </div>
 
@@ -1651,6 +1683,9 @@
               <button @click="manualDeduplicate" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all shadow-2xs">
                 <span>🧹 检查并一键合并重复线路</span>
               </button>
+              <button @click="normalizeAllRemarks" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all shadow-2xs">
+                <span>📏 一键规范化备注</span>
+              </button>
               <select v-model="manageFilterCountry" class="border border-slate-300 rounded px-2 py-1 text-slate-700">
                 <option value="ALL">全部国家 ({{ countries.length }})</option>
                 <option v-for="c in sortedCountries" :key="c.code" :value="c.code">{{ c.flag || '🌐' }} {{ c.name }} ({{ c.code }})</option>
@@ -1675,7 +1710,7 @@
                   <th class="p-2.5">关税属性 (包税/未包税)</th>
                   <th class="p-2.5">计抛比</th>
                   <th class="p-2.5">时效</th>
-                  <th class="p-2.5">备注 / 走货属性提醒</th>
+                  <th class="p-2.5">备注（尺寸限制/派送限制）</th>
                   <th class="p-2.5">阶梯数</th>
                   <th class="p-2.5 text-center">操作</th>
                 </tr>
@@ -1694,8 +1729,9 @@
                   <td class="p-2.5 text-slate-500 font-mono">{{ r.code }}</td>
                   <td class="p-2.5 font-semibold">{{ getCountryName(r.country) }}</td>
                   <td class="p-2.5">
-                    <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" :class="getAttributeBadgeClass(r.attribute)">
-                      {{ getAttributeName(r.attribute) }}
+                    <span v-for="aid in getRouteAttributes(r)" :key="'mattr_' + aid"
+                          class="px-1.5 py-0.5 rounded text-[10px] font-semibold mr-0.5" :class="getAttributeBadgeClass(aid)">
+                      {{ getAttributeName(aid) }}
                     </span>
                   </td>
                   <td class="p-2.5">
@@ -1970,7 +2006,7 @@
                     </div>
                     <div>服务商: <strong class="text-slate-800">{{ item.existingRoute.carrier }}</strong></div>
                     <div>名称: {{ item.existingRoute.name }}</div>
-                    <div>属性: {{ getAttributeName(item.existingRoute.attribute) }} | 计抛: /{{ item.existingRoute.volumetric_factor }}</div>
+                    <div>属性: {{ formatRouteAttributes(getRouteAttributes(item.existingRoute)) }} | 计抛: /{{ item.existingRoute.volumetric_factor }}</div>
                     <div>原有阶梯: <span class="font-mono font-bold">{{ (item.existingRoute.tiers||[]).length }} 个阶梯</span></div>
                   </div>
                   <!-- 本次新价格信息 -->
@@ -1981,7 +2017,7 @@
                     </div>
                     <div>服务商: <strong class="text-indigo-900">{{ item.newRoute.carrier }}</strong></div>
                     <div>名称: {{ item.newRoute.name }}</div>
-                    <div>属性: {{ getAttributeName(item.newRoute.attribute) }} | 计抛: /{{ item.newRoute.volumetric_factor }}</div>
+                    <div>属性: {{ formatRouteAttributes(getRouteAttributes(item.newRoute)) }} | 计抛: /{{ item.newRoute.volumetric_factor }}</div>
                     <div>新阶梯数: <span class="font-mono font-bold">{{ (item.newRoute.tiers||[]).length }} 个新阶梯</span></div>
                   </div>
                 </div>
@@ -2010,7 +2046,7 @@
                 <div class="font-semibold text-slate-800">{{ item.newRoute.name }}</div>
                 <div class="text-[11px] text-slate-500 flex items-center justify-between">
                   <span>服务商: <strong>{{ item.newRoute.carrier }}</strong></span>
-                  <span>属性: {{ getAttributeName(item.newRoute.attribute) }}</span>
+                  <span>属性: {{ formatRouteAttributes(getRouteAttributes(item.newRoute)) }}</span>
                   <span class="font-mono font-bold text-emerald-700">{{ (item.newRoute.tiers||[]).length }} 个阶梯</span>
                 </div>
               </div>
@@ -2359,11 +2395,12 @@
           code: '',
           country: 'US',
           attribute: 'battery',
+          attributes: ['battery'],
           coverage_type: 'nationwide',
           is_tax_included: false,
           transit_days: '8-12工作日',
           max_weight: 30.0,
-          max_dimensions: '60*40*40cm',
+          max_dimensions: '',
           volumetric_factor: 6000
         });
 
@@ -2447,7 +2484,8 @@
 - 重量阶梯如：0-0.1KG、0.101-0.2KG、0<W≤0.1、0.1＜W≤0.2；
 - 公斤单价与固定操作费（挂号费/单票费）；
 - 计抛比（如表尾注明的“计抛8000”、“长*宽*高/6000”、“软包装3倍免泡/18000”等）；
-- 走货属性提醒与备注（如“50G起重”、“不可发纯电”、“需提供MID”等）。
+- 走货属性（普货/带电/敏感/化妆品/服装/仿牌，且同一条线路可能同时支持多种属性）；
+- 尺寸/限重限制（如“60*40*40cm”、“L≤55cm 且 L+W+H≤90cm”、“单边不超过60cm”）。
 
 ### 【输出要求与严格 JSON Schema】
 只输出一段严格合法的 JSON 代码块（\`\`\`json ... \`\`\`），不要输出任何其他寒暄废话，确保可以通过 JSON.parse() 直接解析。
@@ -2459,14 +2497,15 @@ JSON 格式规范如下：
     "name": "官方渠道完整名称（如：云途全球专线挂号（特惠普货） / 美国特惠专线含电-精选邮编）",
     "code": "官方渠道代码（如：THPHR / USECSLR-ZIP / JS02-邮编普货，严禁凭空编造-ECO/-STD等后缀）",
     "country": "目的地国家二字代码（如：US / UK / DE / FR / CA / AU / ES / IT / PL）",
-    "attribute": "货物属性，仅限：general(普货) | battery(带电) | clothing(服装) | cosmetics(化妆品) | sensitive(敏感品) | imitation(仿牌)",
+    "attributes": ["general"]（走货属性数组，可多选：一条线路若同时可接多种属性，必须全部列出，如 ["general","battery"]；仅限：general(普货) | battery(带电) | clothing(服装) | cosmetics(化妆品) | sensitive(敏感品) | imitation(仿牌)）,
+    "attribute": "general"（主属性，必须等于 attributes 数组的第一个值；仅为兼容旧版保留）,
     "coverage_type": "派送覆盖范围，仅限：nationwide(全境统派) | commercial_zip(商派/精选邮编/部分邮编) | commercial_plus(商派PLUS/扩展商派)",
     "is_tax_included": true/false（布鲁塞尔一口价包税：true=包税免5欧关税；false=未包税需加5欧关税。非欧盟国家统一设为 true）,
     "volumetric_factor": 8000（数字，计抛比。若表内明确写有6000/12000/18000按实际写，未注明默认8000）,
     "transit_days": "参考时效（如：6-12工作日 / 7-9自然日）",
     "max_weight": 30.0（数字，最大重量限制KG）,
-    "max_dimensions": "尺寸限制（如：60*40*40cm）",
-    "notes": "重要走货备注与起重要求（如：50G起重；软包装3倍免泡）",
+    "max_dimensions": "尺寸限制（如：60*40*40cm / L<=55cm,L+W+H<=90cm。原表没有明确写出就填空字符串 \"\"，严禁臆造）",
+    "notes": "仅填写【尺寸限制】和无法结构化的派送限制（如：不服务Azores/Madeira及9开头邮编）。格式示例：\"尺寸限制：55*40*40cm；不服务附属岛屿\"。严禁把走货属性（普货/带电/敏感/化妆品/可接XX/不接XX）和计费规则（计抛、起重、进位、附加费、销毁费、退回费、重派费、保价、包税、关税、生效时间）写进 notes。",
     "tiers": [
       {
         "min_w": 0.0,
@@ -2481,18 +2520,29 @@ JSON 格式规范如下：
 
 ### 【核心清洗规则】
 1. 服务商与代码保真：严格提炼真实的货代品牌与产品代码。代码中若带有 -ZIP、-14、JS02、THPHR、P384 等是官方代码，务必保留；绝对不可自己胡乱添加 -ECO、-STD、-GEN 等臆想出来的后缀！
-2. 保持各线路独立性：若一张报价表包含多个不同商品属性（如普货、带电、敏感、仿牌、软包、纸箱等）或不同渠道代码，必须作为数组中多条独立的线路对象输出，每条线路保留自己真实的 name、code、attribute 和 tiers，切勿合并或覆盖成同一条！
-3. 美国商派与全覆盖分类：
+2. 一条线路可拥有多个走货属性（最高优先级）：
+   - 当同一条线路（同一 carrier + code + country + coverage_type + is_tax_included）在报价表中同时写明“可接普货/带电/敏感/化妆品/服装/仿牌”等多种属性时，必须合并为【一条】线路对象，把全部属性写进 attributes 数组，并把 attributes[0] 同时写入 attribute；
+   - 例如“可接普货、内置电池、弱磁” -> attributes: ["general","battery"]，attribute: "general"；
+   - 严禁把同一条线路按属性拆成多条重复线路；只有渠道代码不同、派送范围不同、包税状态不同或价格表不同时，才拆成多条。
+3. 备注净化（最高优先级）：
+   - notes 只允许写两类内容：① 明确的尺寸限制（以“尺寸限制：”开头）；② 无法结构化的派送限制（如“不服务Azores/Madeira及9开头邮编”“不派送亚马逊地址”）；
+   - 走货属性一律放入 attributes（含“可接/不接/仅接/普货/带电/敏感/化妆品/服装/仿牌/纯电/弱磁/液体/膏体/品牌”等描述），严禁写入 notes；
+   - 计费规则一律结构化：计抛写入 volumetric_factor，起重/进位写入 min_bill_w，单价与操作费写入 tiers；附加费/销毁费/退回费/重派费/保价费/包税/关税/生效时间等，一律不要写入 notes；
+   - 原表没有明确尺寸限制时，max_dimensions 填 ""，notes 不要编造尺寸。
+4. 美国商派与全覆盖分类：
    - 名称或代码含有“精选邮编”、“商派”、“部分邮编”、“ZIP”等 -> coverage_type: "commercial_zip"
    - 含有“PLUS”、“ZIP-14”、“扩区”等 -> coverage_type: "commercial_plus"
    - 普通专线挂号、JS11或全美覆盖 -> coverage_type: "nationwide"
-4. 欧盟包税识别：
+5. 欧盟包税识别：
    - 含有“包税”、“免税”、“DDP”、“双清”、“欧盟BS”、“一口价”等 -> is_tax_included: true
    - 普通挂号/特惠无包税字样 -> is_tax_included: false
-5. 阶梯标准化：
+6. 阶梯标准化：
    - 将 0.1<W≤0.2、0.101-0.2KG 统一提取为 min_w: 0.1, max_w: 0.2；
    - 运费/KG提取为 rate_per_kg，操作费/挂号费/处理费提取为 fixed_fee；
-   - 包含“50G起重”、“30G起重”时，将 min_bill_w 设为 0.05 或 0.03，并在首个阶梯生效。`;
+   - 包含“50G起重”、“30G起重”时，将 min_bill_w 设为 0.05 或 0.03，并在首个阶梯生效。
+7. 尺寸限制提取：
+   - 表头或表尾出现“尺寸限制/长宽高/单边/最长边/L+W+H/L*W*H”等，提取为 max_dimensions，并在 notes 写入“尺寸限制：<原文>”；
+   - 尺寸限制只写一次，多个限制用“；”连接，不要与属性、计费规则混写。`;
 
         // 云端全员实时同步状态
         const cloudStatus = ref({
@@ -2538,7 +2588,7 @@ JSON 格式规范如下：
             return;
           }
           batchParsedRoutes.value.forEach(r => {
-            r.attribute = a;
+            setRouteAttributes(r, [a]);
           });
           alert(`已将当前全部 ${batchParsedRoutes.value.length} 条线路的货物属性统一调整为: ${getAttributeName(a)}`);
         };
@@ -2600,7 +2650,8 @@ JSON 格式规范如下：
               name: newR.name,
               code: newR.code,
               country: newR.country,
-              attribute: newR.attribute,
+              attribute: getRouteAttributes(newR)[0] || newR.attribute || 'general',
+              attributes: getRouteAttributes(newR),
               coverage_type: newR.coverage_type,
               is_tax_included: newR.is_tax_included,
               transit_days: newR.transit_days,
@@ -2640,7 +2691,8 @@ JSON 格式规范如下：
               name: newR.name,
               code: newR.code,
               country: newR.country,
-              attribute: newR.attribute,
+              attribute: getRouteAttributes(newR)[0] || newR.attribute || 'general',
+              attributes: getRouteAttributes(newR),
               coverage_type: newR.coverage_type,
               is_tax_included: newR.is_tax_included,
               transit_days: newR.transit_days,
@@ -2711,12 +2763,12 @@ JSON 格式规范如下：
             if (batchCalibration.value.carrier) r.carrier = normalizeCarrier(batchCalibration.value.carrier);
             if (batchCalibration.value.name) r.name = batchCalibration.value.name;
             if (batchCalibration.value.code) r.code = batchCalibration.value.code;
-            if (batchCalibration.value.attribute) r.attribute = batchCalibration.value.attribute;
+            if (batchCalibration.value.attribute) setRouteAttributes(r, [batchCalibration.value.attribute]);
             if (batchCalibration.value.coverage_type) r.coverage_type = batchCalibration.value.coverage_type;
             if (batchCalibration.value.volumetric_factor) r.volumetric_factor = batchCalibration.value.volumetric_factor;
             if (batchCalibration.value.remark !== undefined) {
-              r.remark = batchCalibration.value.remark;
-              r.notes = batchCalibration.value.remark;
+              r.remark = composeRouteRemark({ max_dimensions: r.max_dimensions, dims_explicit: r.dims_explicit, remark: batchCalibration.value.remark });
+              r.notes = r.remark;
             }
           });
         };
@@ -2861,8 +2913,10 @@ JSON 格式规范如下：
           const cov2 = r2.coverage_type || '';
           if (cov1 && cov2 && cov1 !== cov2) return false;
 
-          // (c) 货物属性互斥 (普货 general vs 带电 battery vs 敏感品 sensitive vs 化妆品 cosmetics)
-          if (r1.attribute && r2.attribute && r1.attribute !== r2.attribute) return false;
+          // (c) 货物属性：支持多属性；只要存在交集即视为同一产品线（如新增“普货+带电”可覆盖旧的“普货”）
+          const attr1 = getRouteAttributes(r1);
+          const attr2 = getRouteAttributes(r2);
+          if (attr1.length > 0 && attr2.length > 0 && !attr1.some(a => attr2.includes(a))) return false;
 
           // (d) 关税包税状态互斥 (包税一口价 vs 不包税需加5欧)
           if (r1.is_tax_included !== undefined && r2.is_tax_included !== undefined && r1.is_tax_included !== r2.is_tax_included) {
@@ -2965,6 +3019,7 @@ JSON 格式规范如下：
             }
           }
 
+          ensureRouteAttributes(finalRoutes);
           routes.value = finalRoutes;
           saveToStorage();
 
@@ -3188,13 +3243,123 @@ JSON 格式规范如下：
           return getCountryName(code) || code;
         };
 
-        // 属性兼容匹配：不改动原始数据时，勾选"敏感品"自动兼容特敏A/B(special_sensitive)，勾选"服装类"兼容apparel
+        // ── 多走货属性支持：以 route.attributes 数组为准，attribute 保留为主属性（兼容旧数据/Excel） ──
+        const ATTR_ALIAS_MAP = {
+          '普货': 'general', '普通': 'general', 'general': 'general',
+          '带电': 'battery', '含电': 'battery', 'battery': 'battery',
+          '敏感品': 'sensitive', '敏感': 'sensitive', '敏感货': 'sensitive', 'sensitive': 'sensitive',
+          '化妆品': 'cosmetics', '膏体': 'cosmetics', '液体': 'cosmetics', 'cosmetics': 'cosmetics',
+          '服装类': 'clothing', '服装': 'clothing', '纺织品': 'clothing', 'clothing': 'clothing', 'apparel': 'clothing',
+          '仿牌': 'imitation', 'imitation': 'imitation',
+          '特敏': 'special_sensitive', 'special_sensitive': 'special_sensitive'
+        };
+
+        const normalizeAttrList = (val) => {
+          if (val === undefined || val === null) return [];
+          const arr = Array.isArray(val) ? val : String(val).split(/[\/、,，;；|+\s]+/);
+          const out = [];
+          arr.forEach(a => {
+            const v = String(a || '').trim();
+            if (!v) return;
+            const mapped = ATTR_ALIAS_MAP[v] || v;
+            if (!out.includes(mapped)) out.push(mapped);
+          });
+          return out;
+        };
+
+        const getRouteAttributes = (r) => {
+          if (!r) return [];
+          const list = normalizeAttrList(r.attributes);
+          if (list.length > 0) return list;
+          return normalizeAttrList(r.attribute);
+        };
+
+        const setRouteAttributes = (r, list) => {
+          const clean = normalizeAttrList(list);
+          r.attributes = clean.length > 0 ? clean : ['general'];
+          r.attribute = r.attributes[0];
+          return r.attributes;
+        };
+
+        const ensureRouteAttributes = (list) => {
+          (list || []).forEach(r => setRouteAttributes(r, getRouteAttributes(r)));
+          return list;
+        };
+
+        const formatRouteAttributes = (val) => {
+          return normalizeAttrList(val).map(a => getAttributeName(a)).join(' / ');
+        };
+
+        // 属性兼容匹配：支持一条线路多个属性；勾选"敏感品"自动兼容特敏A/B，勾选"服装类"兼容apparel
         const doesRouteMatchAttr = (routeAttr, attrList) => {
           if (!attrList || attrList.length === 0) return false;
-          if (attrList.includes(routeAttr)) return true;
-          if (routeAttr === 'special_sensitive' && attrList.includes('sensitive')) return true;
-          if (routeAttr === 'apparel' && attrList.includes('clothing')) return true;
+          const list = normalizeAttrList(routeAttr);
+          for (const routeA of list) {
+            if (attrList.includes(routeA)) return true;
+            if (routeA === 'special_sensitive' && attrList.includes('sensitive')) return true;
+            if (routeA === 'apparel' && attrList.includes('clothing')) return true;
+          }
           return false;
+        };
+
+        // ── 备注规范化：备注只保留“明确尺寸限制 + 派送限制”，剔除走货属性与计费规则 ──
+        const DIMENSION_RE = /(尺寸|单边|最长边|边长|长宽高|三边|L\s*[+＋]\s*W\s*[+＋]\s*H|L\s*[*×]\s*W\s*[*×]\s*H|[0-9.]+\s*[*×xX]\s*[0-9.]+\s*[*×xX]\s*[0-9.]+)/i;
+        const REMARK_ATTR_RE = /(走货属性|货物属性|可接|可发|不接|仅接|纯电|弱磁|内置电|普货|带电|敏感|化妆品|膏体|液体|仿牌|F货|F牌|F产品|品牌|服饰|纺织)/;
+        const REMARK_BILL_RE = /(计[抛泡]|泡重|材积|体积重|计费|起重|进位|最低计费重|首重|续重|附加费|销毁费|退回费|重派费|不支持重派|保价|挂号费|操作费|处理费|价格已包含|已包含关税|包税|免税|含税|不含税|DDP|双清|元\/票|RMB\/票|元\/KG|申报价值|申报限|低货值|超尺寸费|尺寸附加费|异形费|偏远费|加收|运费|赔付|不赔|限重|体积限制|免泡|报价表|关税|预缴|申报金额|参考时效|生效时间|生效日期|免除[^；]*关税|包\s*\d+\s*欧元?\s*税|每\s*\d+\s*g\s*计费)/i;
+
+        const normalizeDimsText = (d) => String(d || '').replace(/\\n/g, '；').replace(/\s*\n\s*/g, '；').replace(/；{2,}/g, '；').replace(/^；|；$/g, '').trim();
+
+        const sanitizeRouteRemark = (raw) => {
+          const text = String(raw || '').replace(/\r/g, ' ').replace(/\\n/g, '；').replace(/\\t/g, ' ').trim();
+          if (!text) return '';
+          const segs = text.split(/[；;。\n]+/).map(x => x.trim()).filter(Boolean);
+          const kept = [];
+          segs.forEach(seg => {
+            // 先剔除属性与计费类句子，避免“超尺寸费”被误认成尺寸限制
+            if (REMARK_ATTR_RE.test(seg)) return;
+            if (REMARK_BILL_RE.test(seg)) return;
+            if (DIMENSION_RE.test(seg)) {
+              const s2 = seg.replace(/^尺寸(限制)?[：:\s]*/, '').replace(/^限制[：:\s]*/, '').trim();
+              if (s2) kept.push('尺寸限制：' + s2);
+              return;
+            }
+            if (/^(备注|注意|说明)[：:]?$/.test(seg)) return;
+            kept.push(seg);
+          });
+          const uniq = [];
+          kept.forEach(k => { if (!uniq.includes(k)) uniq.push(k); });
+          return uniq.join('；');
+        };
+
+        // 尺寸限制是否“原表明确写出”（默认兜底值不算明确）
+        const isExplicitDimensions = (r) => {
+          const d = normalizeDimsText((r && r.max_dimensions) || '');
+          if (!d) return false;
+          if (r && r.dims_explicit === true) return true;
+          if (r && r.dims_explicit === false) return false;
+          const fallback = ['标准尺寸', '60*40*40cm', '60*40*40CM', '60×40×40cm'];
+          return !fallback.includes(d);
+        };
+
+        // 统一生成线路备注：明确尺寸提醒置顶，其余只保留派送限制
+        const composeRouteRemark = (r) => {
+          const parts = [];
+          const dims = normalizeDimsText((r && r.max_dimensions) || '');
+          const explicit = dims && isExplicitDimensions(r);
+          if (explicit) parts.push('尺寸限制：' + dims);
+          const extra = sanitizeRouteRemark((r && r.remark) || (r && r.notes) || '');
+          extra.split(/[；;]+/).map(x => x.trim()).filter(Boolean).forEach(seg => {
+            if (dims && (dims.includes(seg) || seg.includes(dims))) return;
+            if (DIMENSION_RE.test(seg)) {
+              if (!explicit) {
+                const s2 = seg.replace(/^尺寸(限制)?[：:\s]*/, '').trim();
+                if (s2 && !parts.some(p => p.includes(s2))) parts.push('尺寸限制：' + s2);
+              }
+              return;
+            }
+            if (!parts.includes(seg)) parts.push(seg);
+          });
+          return parts.join('；');
         };
 
         const coreRouteCount = computed(() => {
@@ -3243,14 +3408,15 @@ JSON 格式规范如下：
               const hay = `${r.carrier || ''} ${r.name || ''} ${r.code || ''} ${r.remark || ''} ${r.country || ''}`.toLowerCase();
               if (!hay.includes(q)) return;
             }
-            const key = `${normalizeCarrier(r.carrier)}||${r.name || ''}||${r.code || ''}||${r.attribute || ''}`;
+            const key = `${normalizeCarrier(r.carrier)}||${r.name || ''}||${r.code || ''}||${getRouteAttributes(r).join('+')}`;
             if (!map.has(key)) {
               map.set(key, {
                 key,
                 carrier: normalizeCarrier(r.carrier),
                 name: r.name,
                 code: r.code,
-                attribute: r.attribute
+                attribute: getRouteAttributes(r)[0],
+                attributes: getRouteAttributes(r)
               });
             }
           });
@@ -3281,7 +3447,7 @@ JSON 格式规范如下：
               if (directCarrierFilter.value !== 'ALL' && normalizeCarrier(r.carrier) !== normalizeCarrier(directCarrierFilter.value)) return false;
 
               if (hasPins) {
-                const key = `${normalizeCarrier(r.carrier)}||${r.name || ''}||${r.code || ''}||${r.attribute || ''}`;
+                const key = `${normalizeCarrier(r.carrier)}||${r.name || ''}||${r.code || ''}||${getRouteAttributes(r).join('+')}`;
                 if (!pinnedDirectRouteKeys.value.includes(key)) return false;
               } else if (q) {
                 const hay = `${r.carrier || ''} ${r.name || ''} ${r.code || ''} ${r.remark || ''} ${r.country || ''}`.toLowerCase();
@@ -3296,7 +3462,7 @@ JSON 格式规范如下：
               if (filterCoreOnly.value && !r.is_core) return false;
               if (compareCarrierFilter.value !== 'ALL' && normalizeCarrier(r.carrier) !== normalizeCarrier(compareCarrierFilter.value)) return false;
               if (r.country !== selectedCountry.value) return false;
-              if (!doesRouteMatchAttr(r.attribute, selectedAttributes.value)) return false;
+              if (!doesRouteMatchAttr(getRouteAttributes(r), selectedAttributes.value)) return false;
 
               if (selectedCountry.value === 'US' && usCoverageFilter.value !== 'all') {
                 if (usCoverageFilter.value === 'zip') {
@@ -3345,7 +3511,7 @@ JSON 格式规范如下：
             if (hideInactiveRoutes.value && r.is_active === false) return false;
             if (filterCoreOnly.value && !r.is_core) return false;
             if (r.country !== selectedCountry.value) return false;
-            if (!doesRouteMatchAttr(r.attribute, selectedAttributes.value)) return false;
+            if (!doesRouteMatchAttr(getRouteAttributes(r), selectedAttributes.value)) return false;
             return true;
           });
 
@@ -3423,7 +3589,7 @@ JSON 格式规范如下：
             if (hideInactiveRoutes.value && r.is_active === false) return false;
             if (filterCoreOnly.value && !r.is_core) return false;
             if (r.country !== selectedCountry.value) return false;
-            if (!doesRouteMatchAttr(r.attribute, selectedAttributes.value)) return false;
+            if (!doesRouteMatchAttr(getRouteAttributes(r), selectedAttributes.value)) return false;
             return true;
           });
 
@@ -3658,6 +3824,7 @@ JSON 格式规范如下：
           let curAttrVal = '';
           let curMaxW = 30.0;
           let curDims = '60*40*40cm';
+          let curDimsExplicit = false;
           let curLineRemark = '';
           let curTiers = [];
 
@@ -3737,7 +3904,7 @@ JSON 格式规范如下：
                 routeAttr = 'general';
               }
 
-              const effectiveRemark = curLineRemark || currentRemark;
+              const effectiveRemark = composeRouteRemark({ max_dimensions: curDims, dims_explicit: curDimsExplicit, remark: curLineRemark || currentRemark });
 
               results.push({
                 carrier: normalizeCarrier(defaultCarrier),
@@ -3751,10 +3918,12 @@ JSON 格式规范如下：
                 transit_days: curTransit,
                 max_weight: Math.max(curMaxW, calcMaxW),
                 max_dimensions: curDims,
+                dims_explicit: curDimsExplicit,
                 volumetric_factor: currentVolFactor,
                 remark: effectiveRemark,
                 notes: effectiveRemark,
                 attribute: routeAttr,
+                attributes: [routeAttr],
                 coverage_type: coverageType,
                 tiers: [...curTiers]
               });
@@ -3842,6 +4011,7 @@ JSON 格式规范如下：
               finishRoute();
               curCName = rowCountry;
               curZone = rowZone;
+              curDimsExplicit = false;
 
               const tCol = headerMap.transit;
               if (tCol !== undefined && parts.length > tCol && parts[tCol]) curTransit = parts[tCol];
@@ -3852,7 +4022,7 @@ JSON 格式规范如下：
 
               if (rowCode) curCode = rowCode;
 
-              if (headerMap.dims !== undefined && parts.length > headerMap.dims && parts[headerMap.dims]) curDims = parts[headerMap.dims];
+              if (headerMap.dims !== undefined && parts.length > headerMap.dims && parts[headerMap.dims]) { curDims = parts[headerMap.dims]; curDimsExplicit = true; }
               if (headerMap.max_w !== undefined && parts.length > headerMap.max_w && parts[headerMap.max_w]) {
                 const mwMatches = parts[headerMap.max_w].match(/(\d+(?:\.\d+)?)/g);
                 if (mwMatches) curMaxW = parseFloat(mwMatches[mwMatches.length - 1]);
@@ -3947,6 +4117,11 @@ JSON 格式规范如下：
                 alert('未从 Excel 中解析出有效线路行，请检查表头与必填列（货代/国家/最小重/最大重/单价）。');
                 return;
               }
+              data.routes.forEach(r => {
+                setRouteAttributes(r, getRouteAttributes(r));
+                r.remark = composeRouteRemark(r);
+                r.notes = r.remark;
+              });
               if (targetMode === 'sandbox') {
                 data.routes.forEach(r => {
                   r.eval = analyzeCompetitiveAdvantage(r);
@@ -3974,7 +4149,7 @@ JSON 格式规范如下：
           let benchmarkPool = routes.value.filter(r => {
             if (r.is_active === false) return false;
             if (r.country !== newRoute.country) return false;
-            if (!doesRouteMatchAttr(r.attribute, [newRoute.attribute])) return false;
+            if (!doesRouteMatchAttr(getRouteAttributes(r), getRouteAttributes(newRoute))) return false;
             if (sandboxBenchmarkMode.value === 'core') {
               return !!r.is_core;
             }
@@ -3991,7 +4166,7 @@ JSON 格式规范如下：
             benchmarkPool = routes.value.filter(r =>
               r.is_active !== false &&
               r.country === newRoute.country &&
-              doesRouteMatchAttr(r.attribute, [newRoute.attribute])
+              doesRouteMatchAttr(getRouteAttributes(r), getRouteAttributes(newRoute))
             );
           }
 
@@ -4127,6 +4302,7 @@ JSON 格式规范如下：
             return;
           }
 
+          ensureRouteAttributes(parsed);
           // 核心：逐条进行全网优劣势沙盘体检
           parsed.forEach(r => {
             r.eval = analyzeCompetitiveAdvantage(r);
@@ -4173,7 +4349,8 @@ JSON 格式规范如下：
               name: newR.name,
               code: newR.code,
               country: newR.country,
-              attribute: newR.attribute,
+              attribute: getRouteAttributes(newR)[0] || newR.attribute || 'general',
+              attributes: getRouteAttributes(newR),
               coverage_type: newR.coverage_type,
               is_tax_included: newR.is_tax_included,
               transit_days: newR.transit_days,
@@ -4260,6 +4437,10 @@ JSON 格式规范如下：
                     cInfo = { code: cCode, name: cName, flag: '🌐', is_eu: false };
                     countries.value.push(cInfo);
                   }
+                  const itemAttrs = normalizeAttrList(Array.isArray(item.attributes) ? item.attributes : (item.attributes || item.attribute || batchAttribute.value || 'general'));
+                  if (itemAttrs.length === 0) itemAttrs.push(batchAttribute.value || 'general');
+                  const itemDims = String(item.max_dimensions || '').trim();
+                  const itemRemark = composeRouteRemark({ max_dimensions: itemDims, dims_explicit: !!itemDims, remark: item.notes || item.remark || '' });
                   return {
                     id: `route_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
                     carrier: normalizeCarrier(item.carrier || batchCarrier.value || '云途物流'),
@@ -4268,15 +4449,17 @@ JSON 格式规范如下：
                     country: cInfo.code,
                     country_name: cInfo.name,
                     flag: cInfo.flag || '🌐',
-                    attribute: item.attribute || batchAttribute.value || 'general',
+                    attribute: itemAttrs[0],
+                    attributes: itemAttrs,
                     coverage_type: item.coverage_type || (cInfo.code === 'US' && ((item.name||'')+(item.code||'')).toLowerCase().includes('plus') ? 'commercial_plus' : ((item.name||'')+(item.code||'')).toLowerCase().includes('zip') ? 'commercial_zip' : 'nationwide'),
                     is_tax_included: item.is_tax_included !== undefined ? item.is_tax_included : (cInfo.is_eu ? false : true),
                     volumetric_factor: item.volumetric_factor || 8000,
                     transit_days: item.transit_days || '6-12工作日',
                     max_weight: item.max_weight || 30.0,
-                    max_dimensions: item.max_dimensions || '60*40*40cm',
-                    remark: item.notes || item.remark || '',
-                    notes: item.notes || item.remark || '',
+                    max_dimensions: itemDims || '标准尺寸',
+                    dims_explicit: !!itemDims,
+                    remark: itemRemark,
+                    notes: itemRemark,
                     tiers: tiers
                   };
                 });
@@ -4287,6 +4470,7 @@ JSON 格式规范如下：
           }
 
           if (isJson && jsonRoutes && jsonRoutes.length > 0) {
+            ensureRouteAttributes(jsonRoutes);
             batchParsedRoutes.value = jsonRoutes;
             return;
           }
@@ -4307,6 +4491,7 @@ JSON 格式规范如下：
             return;
           }
 
+          ensureRouteAttributes(results);
           batchParsedRoutes.value = results;
         };
         const saveBatchRoutes = () => {
@@ -4333,7 +4518,8 @@ JSON 格式规范如下：
               name: newR.name,
               code: newR.code,
               country: newR.country,
-              attribute: newR.attribute,
+              attribute: getRouteAttributes(newR)[0] || newR.attribute || 'general',
+              attributes: getRouteAttributes(newR),
               coverage_type: newR.coverage_type,
               is_tax_included: newR.is_tax_included,
               transit_days: newR.transit_days,
@@ -4369,6 +4555,24 @@ JSON 格式规范如下：
           alert(`🎉 批量导入大功告成！\n\n已成功识别并覆盖更新 ${updatedCount} 条线路，新增 ${addedCount} 条全新线路。\n系统已自动完成查重与排重清洗，确保无重复线路。当前共有 ${routes.value.length} 条健康有效线路！`);
           batchParsedRoutes.value = [];
           batchPasteText.value = '';
+        };
+
+        // 一键规范化全库备注与属性：补齐尺寸限制，剔除走货属性与计费规则
+        const normalizeAllRemarks = () => {
+          let attrFixed = 0;
+          let remarkChanged = 0;
+          routes.value.forEach(r => {
+            const beforeAttrs = getRouteAttributes(r).join('|');
+            setRouteAttributes(r, getRouteAttributes(r));
+            if (beforeAttrs !== getRouteAttributes(r).join('|')) attrFixed++;
+            const next = composeRouteRemark(r);
+            if (next !== String(r.remark || '')) remarkChanged++;
+            r.remark = next;
+            r.notes = next;
+            if (r.dims_explicit === undefined) r.dims_explicit = isExplicitDimensions(r);
+          });
+          saveToStorage();
+          alert(`✅ 备注规范化完成！\n\n已统一 ${routes.value.length} 条线路的走货属性字段（${attrFixed} 条补齐多属性数组），重写 ${remarkChanged} 条备注。\n\n• 明确尺寸限制已置顶为“尺寸限制：xxx”\n• 走货属性、计费规则已从备注移除（分别由属性字段与价格阶梯承载）`);
         };
 
         // 手动一键排重清洗功能
@@ -4474,6 +4678,7 @@ JSON 格式规范如下：
             code: r.code,
             country: r.country,
             attribute: r.attribute,
+            attributes: getRouteAttributes(r),
             coverage_type: r.coverage_type,
             is_tax_included: r.is_tax_included,
             transit_days: r.transit_days,
@@ -4499,6 +4704,9 @@ JSON 格式规范如下：
             alert('请完整填写服务商和线路名称');
             return;
           }
+          if (!Array.isArray(newRoute.value.attributes) || newRoute.value.attributes.length === 0) {
+            setRouteAttributes(newRoute.value, [newRoute.value.attribute || 'general']);
+          }
           if (parsedTiers.value.length === 0) {
             alert('请至少包含一个有效的重量阶梯');
             return;
@@ -4513,15 +4721,17 @@ JSON 格式规范如下：
                 name: newRoute.value.name,
                 code: newRoute.value.code || routes.value[idx].code,
                 country: newRoute.value.country,
-                attribute: newRoute.value.attribute,
+                attribute: getRouteAttributes(newRoute.value)[0] || 'general',
+                attributes: getRouteAttributes(newRoute.value),
                 coverage_type: newRoute.value.coverage_type,
                 is_tax_included: newRoute.value.is_tax_included,
                 transit_days: newRoute.value.transit_days || '8-12工作日',
                 max_weight: newRoute.value.max_weight || 30.0,
                 max_dimensions: newRoute.value.max_dimensions || '标准尺寸',
                 volumetric_factor: newRoute.value.volumetric_factor || 8000,
-                remark: newRoute.value.remark || '',
-                notes: newRoute.value.remark || '',
+                remark: composeRouteRemark(newRoute.value),
+                notes: composeRouteRemark(newRoute.value),
+                dims_explicit: isExplicitDimensions(newRoute.value),
                 tiers: JSON.parse(JSON.stringify(parsedTiers.value))
               };
               saveToStorage();
@@ -4545,15 +4755,17 @@ JSON 格式规范如下：
                 name: newRoute.value.name,
                 code: newRoute.value.code || existRoute.code,
                 country: newRoute.value.country,
-                attribute: newRoute.value.attribute,
+                attribute: getRouteAttributes(newRoute.value)[0] || 'general',
+                attributes: getRouteAttributes(newRoute.value),
                 coverage_type: newRoute.value.coverage_type,
                 is_tax_included: newRoute.value.is_tax_included,
                 transit_days: newRoute.value.transit_days || '8-12工作日',
                 max_weight: newRoute.value.max_weight || 30.0,
                 max_dimensions: newRoute.value.max_dimensions || '标准尺寸',
                 volumetric_factor: newRoute.value.volumetric_factor || 8000,
-                remark: newRoute.value.remark || '',
-                notes: newRoute.value.remark || '',
+                remark: composeRouteRemark(newRoute.value),
+                notes: composeRouteRemark(newRoute.value),
+                dims_explicit: isExplicitDimensions(newRoute.value),
                 tiers: JSON.parse(JSON.stringify(parsedTiers.value))
               };
               saveToStorage();
@@ -4571,13 +4783,17 @@ JSON 格式规范如下：
             name: newRoute.value.name,
             code: newRoute.value.code || id,
             country: newRoute.value.country,
-            attribute: newRoute.value.attribute,
+            attribute: getRouteAttributes(newRoute.value)[0] || 'general',
+            attributes: getRouteAttributes(newRoute.value),
             coverage_type: newRoute.value.coverage_type,
             is_tax_included: newRoute.value.is_tax_included,
             transit_days: newRoute.value.transit_days || '8-12工作日',
             max_weight: newRoute.value.max_weight || 30.0,
             max_dimensions: newRoute.value.max_dimensions || '标准尺寸',
             volumetric_factor: newRoute.value.volumetric_factor || 6000,
+            remark: composeRouteRemark(newRoute.value),
+            notes: composeRouteRemark(newRoute.value),
+            dims_explicit: isExplicitDimensions(newRoute.value),
             tiers: JSON.parse(JSON.stringify(parsedTiers.value))
           };
 
@@ -5229,7 +5445,7 @@ JSON 格式规范如下：
         };
 
         const getRouteCount = (country, attrId) => {
-          return routes.value.filter(r => r.country === country && r.is_active !== false && doesRouteMatchAttr(r.attribute, [attrId])).length;
+          return routes.value.filter(r => r.country === country && r.is_active !== false && doesRouteMatchAttr(getRouteAttributes(r), [attrId])).length;
         };
 
         const getAttributeBadgeClass = (attr) => {
@@ -5440,6 +5656,10 @@ JSON 格式规范如下：
           showAddAttrModal,
           newAttrForm,
           getAttributeName,
+          getRouteAttributes,
+          setRouteAttributes,
+          formatRouteAttributes,
+          normalizeAllRemarks,
           getCountryName,
           getRouteCount,
           getAttributeBadgeClass,

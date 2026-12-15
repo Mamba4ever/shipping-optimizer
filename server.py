@@ -15,6 +15,7 @@ import http.server
 import io
 import json
 import os
+import re
 import shutil
 import socketserver
 import sys
@@ -77,6 +78,7 @@ EXCEL_HEADERS = [
     "欧盟包税(Y/N)",
     "计抛系数",
     "参考时效",
+    "尺寸限制",
     "最小重(KG)",
     "最大重(KG)",
     "公斤单价(RMB)",
@@ -151,8 +153,8 @@ def _build_excel_bytes(routes_list, is_template=False):
 
     if is_template:
         sample_rows = [
-            ["万邦速达", "欧洲优选专线普货", "EUSLPH-P", "DE", "普货", "nationwide", "Y", 8000, "6-9工作日", 0, 0.3, 45, 16, 0.05, "Y", "Y", time.strftime("%Y-%m-%d"), "模板示例行1：请按此格式填写"],
-            ["万邦速达", "欧洲优选专线普货", "EUSLPH-P", "DE", "普货", "nationwide", "Y", 8000, "6-9工作日", 0.3, 2.0, 42, 16, 0.05, "Y", "Y", time.strftime("%Y-%m-%d"), "模板示例行2：同一线路多重量段分多行"],
+            ["万邦速达", "欧洲优选专线普货", "EUSLPH-P", "DE", "普货/带电", "nationwide", "Y", 8000, "6-9工作日", "60*40*40cm", 0, 0.3, 45, 16, 0.05, "Y", "Y", time.strftime("%Y-%m-%d"), "尺寸限制：60*40*40cm（走货属性用 / 分隔可填多个）"],
+            ["万邦速达", "欧洲优选专线普货", "EUSLPH-P", "DE", "普货/带电", "nationwide", "Y", 8000, "6-9工作日", "60*40*40cm", 0.3, 2.0, 42, 16, 0.05, "Y", "Y", time.strftime("%Y-%m-%d"), "模板示例行2：同一线路多重量段分多行"],
         ]
         for sr in sample_rows:
             ws.append(sr)
@@ -163,8 +165,9 @@ def _build_excel_bytes(routes_list, is_template=False):
             name = r.get("name", "")
             code = r.get("code", "")
             country = r.get("country", "")
-            attr_id = r.get("attribute", "general")
-            attr_cn = ATTR_ID_TO_CN.get(attr_id, attr_id)
+            attr_ids = r.get("attributes") or ([r.get("attribute")] if r.get("attribute") else ["general"])
+            attr_cn = "/".join(ATTR_ID_TO_CN.get(a, a) for a in attr_ids)
+            dims = r.get("max_dimensions", "")
             cov = r.get("coverage_type", "nationwide")
             tax = "Y" if r.get("is_tax_included") else "N"
             factor = r.get("volumetric_factor", 8000)
@@ -185,6 +188,7 @@ def _build_excel_bytes(routes_list, is_template=False):
                     tax,
                     factor,
                     transit,
+                    dims,
                     t.get("min_w", 0),
                     t.get("max_w", 0),
                     t.get("rate_per_kg", 0),
@@ -197,7 +201,7 @@ def _build_excel_bytes(routes_list, is_template=False):
                 ])
 
     ws.freeze_panes = "A2"
-    col_widths = [14, 28, 18, 10, 12, 16, 14, 10, 14, 12, 12, 14, 13, 14, 13, 13, 13, 36]
+    col_widths = [14, 28, 18, 10, 12, 16, 14, 10, 14, 18, 12, 12, 14, 13, 14, 13, 13, 13, 36]
     for idx, w in enumerate(col_widths, start=1):
         col_letter = openpyxl.utils.get_column_letter(idx)
         ws.column_dimensions[col_letter].width = w
@@ -209,10 +213,12 @@ def _build_excel_bytes(routes_list, is_template=False):
         ["线路名称", "渠道名称", "欧洲优选专线普货 / 华速通-经济"],
         ["渠道代码", "货代产品代码（如有）", "EUSLPH-P / THPHR"],
         ["国家代码", "ISO两位国家代码或系统内国家中文名", "US / DE / UK / FR / ES"],
-        ["走货属性", "归属大类属性", "普货 / 带电 / 敏感品 / 化妆品 / 服装类 / 仿牌"],
+        ["走货属性", "可多选：同一线路支持多种属性时用 / 分隔（如 普货/带电）", "普货 / 带电 / 敏感品 / 化妆品 / 服装类 / 仿牌"],
         ["覆盖范围", "美国专线覆盖类型，其他国家填 nationwide", "nationwide / commercial_zip / commercial_plus"],
         ["欧盟包税(Y/N)", "欧盟成员国是否包税（N则自动加5欧关税）", "Y 或 N"],
         ["计抛系数", "材积除数", "8000 或 6000 或 12000"],
+        ["尺寸限制", "报价单明确写出的尺寸限制；没有就留空（系统会把明确尺寸写入备注提醒）", "60*40*40cm / L<=55cm,L+W+H<=90cm"],
+        ["备注", "只写尺寸限制与派送限制，不要写走货属性或计费规则（计抛/起重/附加费/包税）", "尺寸限制：55*40*40cm；不服务附属岛屿"],
         ["最小重/最大重(KG)", "每个重量阶梯占一行，要求连续无断层", "0 ~ 0.3, 0.3 ~ 0.5"],
         ["公斤单价/操作费", "纯数字（RMB）", "45 / 16"],
         ["是否启用/主力常用", "控制历史旧线隔离与主力标记", "Y 或 N"],
@@ -250,6 +256,7 @@ def _parse_excel_payload(raw_bytes, countries_list):
         "is_tax_included": ["欧盟包税(Y/N)", "欧盟包税", "包税", "是否包税"],
         "volumetric_factor": ["计抛系数", "计抛", "材积比"],
         "transit_days": ["参考时效", "时效"],
+        "max_dimensions": ["尺寸限制", "尺寸", "长宽高", "max_dimensions"],
         "min_w": ["最小重(KG)", "最小重", "起始重", "min_w"],
         "max_w": ["最大重(KG)", "最大重", "截止重", "max_w"],
         "rate_per_kg": ["公斤单价(RMB)", "公斤单价", "单价", "运费", "rate_per_kg"],
@@ -315,12 +322,23 @@ def _parse_excel_payload(raw_bytes, countries_list):
             warnings.append(f"第 {r_num} 行：国家【{country_raw}】未在系统国家库找到，将按代码 {country_code} 导入")
 
         attr_raw = str(get_cell(row, "attribute", "普货")).strip()
-        attribute = ATTR_CN_TO_ID.get(attr_raw.lower(), ATTR_CN_TO_ID.get(attr_raw, "general"))
+        attr_ids = []
+        for part in re.split(r"[/、,，;；|+]+", attr_raw):
+            part = part.strip()
+            if not part:
+                continue
+            aid = ATTR_CN_TO_ID.get(part.lower(), ATTR_CN_TO_ID.get(part, ""))
+            if aid and aid not in attr_ids:
+                attr_ids.append(aid)
+        if not attr_ids:
+            attr_ids = ["general"]
+        attribute = attr_ids[0]
 
         cov = str(get_cell(row, "coverage_type", "nationwide")).strip() or "nationwide"
         is_tax = _parse_bool(get_cell(row, "is_tax_included", ""), default=(not is_eu))
         vol_factor = int(_safe_float(get_cell(row, "volumetric_factor", 8000), 8000))
         transit = str(get_cell(row, "transit_days", "6-12工作日")).strip() or "6-12工作日"
+        max_dims = str(get_cell(row, "max_dimensions", "")).strip()
 
         min_w = _safe_float(get_cell(row, "min_w"))
         max_w = _safe_float(get_cell(row, "max_w"))
@@ -342,7 +360,7 @@ def _parse_excel_payload(raw_bytes, countries_list):
         if not name:
             name = f"{carrier}-{code}" if code else f"{carrier}标准专线"
 
-        gkey = (carrier, name, code, country_code, attribute, cov, is_tax)
+        gkey = (carrier, name, code, country_code, tuple(attr_ids), cov, is_tax)
         if gkey not in grouped:
             grouped[gkey] = {
                 "carrier": carrier,
@@ -353,12 +371,14 @@ def _parse_excel_payload(raw_bytes, countries_list):
                 "flag": flag,
                 "is_eu": is_eu,
                 "attribute": attribute,
+                "attributes": list(attr_ids),
                 "coverage_type": cov,
                 "is_tax_included": is_tax,
                 "volumetric_factor": vol_factor,
                 "transit_days": transit,
                 "max_weight": max_w,
-                "max_dimensions": "标准尺寸",
+                "max_dimensions": max_dims or "标准尺寸",
+                "dims_explicit": bool(max_dims),
                 "is_active": is_active,
                 "is_core": is_core,
                 "updated_at": updated_at,
