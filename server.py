@@ -16,7 +16,9 @@ import io
 import json
 import os
 import re
+import secrets
 import shutil
+import string
 import socketserver
 import sys
 import time
@@ -29,6 +31,32 @@ DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(DIRECTORY, "initial_data.json")
 QUOTES_FILE = os.path.join(DIRECTORY, "quotes_history.json")
 CONFIG_FILE = os.path.join(DIRECTORY, "app_config.json")
+CLIENTS_FILE = os.path.join(DIRECTORY, "clients.json")
+CLIENTS_ACCESS_FILE = os.path.join(DIRECTORY, "clients_access.txt")
+
+
+def _load_clients_password():
+    env_pw = (os.environ.get("CLIENTS_PASSWORD") or "").strip()
+    if env_pw:
+        return env_pw
+    try:
+        if os.path.exists(CLIENTS_ACCESS_FILE):
+            with open(CLIENTS_ACCESS_FILE, "r", encoding="utf-8") as f:
+                saved = f.read().strip()
+            if saved:
+                return saved
+    except Exception:
+        pass
+    pw = "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(10))
+    try:
+        with open(CLIENTS_ACCESS_FILE, "w", encoding="utf-8") as f:
+            f.write(pw)
+    except Exception:
+        pass
+    return pw
+
+
+CLIENTS_PASSWORD = _load_clients_password()
 
 ATTR_CN_TO_ID = {
     "普货": "general",
@@ -417,7 +445,7 @@ class CloudSyncHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type, X-Team-Password')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type, X-Team-Password, X-Clients-Password')
         super().end_headers()
 
     def _send_json(self, obj, code=200):
@@ -527,7 +555,22 @@ class CloudSyncHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_error(500, f"Error reading quotes: {e}")
             return
 
-        # 5. 读取系统配置（汇率、利润率、Google Sheet Webhook）
+        # 5. 客户报价库（客户 / 产品总库 / 历史报价）
+        if self.path.startswith('/api/clients'):
+            if (self.headers.get('X-Clients-Password') or '') != CLIENTS_PASSWORD:
+                self._send_json({"status": "error", "message": "客户报价库需要访问密码"}, 401)
+                return
+            if not os.path.exists(CLIENTS_FILE):
+                self._send_json({"version": 1, "clients": [], "products": []})
+                return
+            try:
+                with open(CLIENTS_FILE, 'r', encoding='utf-8') as f:
+                    self._send_json(json.load(f))
+            except Exception as e:
+                self.send_error(500, f"Error reading clients: {e}")
+            return
+
+        # 6. 读取系统配置（汇率、利润率、Google Sheet Webhook）
         if self.path.startswith('/api/config'):
             if not os.path.exists(CONFIG_FILE):
                 self._send_json({
@@ -593,7 +636,53 @@ class CloudSyncHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_error(500, f"Save error: {e}")
             return
 
-        # 2. 解析上传的标准 Excel (.xlsx) 文件（确定性解析，0幻觉）
+        # 2. 保存客户报价库（客户 / 产品总库 / 历史报价）
+        if self.path.startswith('/api/clients/save'):
+            if (self.headers.get('X-Clients-Password') or '') != CLIENTS_PASSWORD:
+                self._send_json({"status": "error", "message": "客户报价库需要访问密码"}, 401)
+                return
+            try:
+                data = self._read_json_body()
+                if not isinstance(data, dict) or not isinstance(data.get("clients"), list):
+                    self.send_error(400, "Invalid clients payload: 'clients' list required")
+                    return
+
+                tmp_file = CLIENTS_FILE + ".tmp"
+                with open(tmp_file, 'w', encoding='utf-8') as f:
+                    json.dump(data, f, ensure_ascii=False, indent=2)
+                os.replace(tmp_file, CLIENTS_FILE)
+
+                try:
+                    backup_dir = os.path.join(DIRECTORY, "data_backups")
+                    os.makedirs(backup_dir, exist_ok=True)
+                    ts = time.strftime("%Y%m%d_%H%M%S")
+                    shutil.copyfile(CLIENTS_FILE, os.path.join(backup_dir, f"clients_{ts}.json"))
+                    all_backups = sorted([
+                        os.path.join(backup_dir, f)
+                        for f in os.listdir(backup_dir)
+                        if f.startswith("clients_") and f.endswith(".json")
+                    ])
+                    if len(all_backups) > 30:
+                        for old_b in all_backups[:-30]:
+                            try:
+                                os.remove(old_b)
+                            except Exception:
+                                pass
+                except Exception as b_err:
+                    print(f"⚠️ [客户库备份警告] {b_err}")
+
+                print(f"✅ [客户报价库] 已保存 {len(data.get('clients', []))} 个客户 / {len(data.get('products', []))} 个产品")
+                self._send_json({
+                    "status": "ok",
+                    "clients": len(data.get("clients", [])),
+                    "products": len(data.get("products", [])),
+                })
+            except Exception as e:
+                print(f"❌ [客户报价库保存失败] {e}")
+                self.send_error(500, f"Clients save error: {e}")
+            return
+
+        # 3. 解析上传的标准 Excel (.xlsx) 文件（确定性解析，0幻觉）
         if self.path.startswith('/api/import-excel'):
             try:
                 payload = self._read_json_body()
@@ -697,6 +786,9 @@ def run():
         print(f"  • 监听网络端口: 0.0.0.0:{PORT}")
         print("  • 云端协作与报价存档: 已开启 (/api/data, /api/save, /api/quotes)")
         print("  • Excel 确定性导入导出: 已开启 (/api/import-excel, /api/export-excel)")
+        print("  • 客户报价库: 已开启 (/api/clients, /api/clients/save)")
+        print(f"  • 客户报价库访问密码: {CLIENTS_PASSWORD}")
+        print(f"    （已写入 {CLIENTS_ACCESS_FILE}，可用环境变量 CLIENTS_PASSWORD 修改）")
         print(f"  • 数据存储文件: {DATA_FILE}")
         print("  ----------------------------------------------------------")
         print("  按 Ctrl+C 停止服务")

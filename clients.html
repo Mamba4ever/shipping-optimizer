@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客户报价库 · Tracy Sourcing Fulfillment</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<style>
+  [v-cloak]{display:none}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  ::-webkit-scrollbar{width:7px;height:7px}
+  ::-webkit-scrollbar-track{background:#f1f5f9}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+  ::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+  .num{font-variant-numeric:tabular-nums}
+  .fade-enter-active,.fade-leave-active{transition:opacity .15s}
+  .fade-enter-from,.fade-leave-to{opacity:0}
+  @media print{
+    body{background:#fff!important}
+    body *{visibility:hidden!important}
+    #printArea,#printArea *{visibility:visible!important}
+    #printArea{position:absolute;left:0;top:0;width:100%;padding:0!important;margin:0!important;box-shadow:none!important;border:none!important}
+    .no-print{display:none!important}
+    @page{size:A4;margin:12mm}
+  }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+<div id="app" v-cloak class="min-h-screen">
+  <datalist id="catList"><option v-for="c in categories" :key="c" :value="c"></option></datalist>
+
+  <!-- ================= 顶部 ================= -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg">
+    <div class="max-w-[1560px] mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/" class="text-slate-400 hover:text-white text-xs font-bold flex items-center gap-1 shrink-0">← 返回看板</a>
+        <span class="text-slate-700">|</span>
+        <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 grid place-items-center text-lg shrink-0">👥</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-black tracking-tight truncate">客户报价库</h1>
+            <span class="text-[10px] bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 px-2 py-0.5 rounded-full font-mono">CLIENTS v1</span>
+          </div>
+          <p class="text-[10px] text-slate-400 truncate">客户 · 产品总库 · 历史留底 · 重量校准 · 线路排列</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <div class="hidden md:flex items-center gap-1 bg-slate-800 p-1 rounded-xl">
+          <button @click="mainView='clients'" :class="mainView==='clients' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'" class="px-3 py-1.5 rounded-lg font-bold">👥 客户</button>
+          <button @click="mainView='products'" :class="mainView==='products' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'" class="px-3 py-1.5 rounded-lg font-bold">📦 产品总库 <span class="opacity-60">{{ store.products.length }}</span></button>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-bold"
+              :class="saving ? 'bg-amber-500/15 text-amber-300 border-amber-400/40' : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40'">
+          <span class="w-1.5 h-1.5 rounded-full" :class="saving ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'"></span>
+          {{ saving ? '保存中…' : (lastSaved || '已就绪') }}
+        </span>
+        <button @click="openClientModal()" class="bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-black px-3.5 py-2 rounded-lg shadow-sm">＋ 新增客户</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 访问密码 -->
+  <div v-if="needPassword" class="fixed inset-0 z-[90] bg-slate-950/90 backdrop-blur-md grid place-items-center p-4">
+    <form @submit.prevent="submitPassword" class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-7">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-white grid place-items-center font-black text-sm mx-auto">TS</div>
+      <h2 class="text-center text-lg font-black mt-3">客户报价库</h2>
+      <p class="text-center text-[11px] text-slate-500 mt-1">客户联系方式、采购链接与成本仅限内部访问。</p>
+      <input type="password" v-model="passwordInput" autofocus placeholder="请输入访问密码"
+             class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm mt-4 focus:ring-2 focus:ring-emerald-300 outline-none">
+      <p v-if="authError" class="text-[11px] text-rose-500 mt-2">{{ authError }}</p>
+      <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-2.5 rounded-xl mt-3">进入客户报价库</button>
+      <p class="text-[10px] text-slate-400 text-center mt-3">忘记密码？查看 server.py 启动日志，或用环境变量 CLIENTS_PASSWORD 修改。</p>
+    </form>
+  </div>
+
+  <main class="max-w-[1560px] mx-auto px-4 py-5">
+    <div v-if="loading" class="h-[60vh] grid place-items-center text-slate-400 text-sm">正在加载客户与线路数据…</div>
+
+    <div v-else class="flex gap-5 items-start">
+
+      <!-- ================= 左侧客户列表 ================= -->
+      <aside class="w-[290px] shrink-0 hidden lg:block sticky top-[84px]">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-3 border-b border-slate-100">
+            <div class="relative">
+              <span class="absolute left-2.5 top-2 text-slate-400 text-xs">🔍</span>
+              <input v-model="clientSearch" placeholder="搜索客户 / 公司 / 联系方式"
+                     class="w-full border border-slate-300 rounded-lg pl-7 pr-2 py-1.5 text-xs bg-slate-50 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-200">
+            </div>
+          </div>
+          <div class="max-h-[calc(100vh-220px)] overflow-y-auto">
+            <button v-for="c in filteredClients" :key="c.id"
+                    @click="selectClient(c.id)"
+                    :class="activeClientId===c.id ? 'bg-indigo-50 border-l-[3px] border-l-indigo-600' : 'border-l-[3px] border-l-transparent hover:bg-slate-50'"
+                    class="w-full text-left px-3.5 py-3 border-b border-slate-100 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl grid place-items-center text-xs font-black shrink-0"
+                      :class="avatarClass(c.name)">{{ initials(c.name) }}</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm truncate">{{ c.name }}</span>
+                    <span class="text-[10px] text-slate-400 shrink-0">{{ (c.items||[]).length }} SKU</span>
+                  </div>
+                  <div class="text-[10px] text-slate-500 truncate">{{ c.company || c.contact || '未填写公司/联系方式' }}</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">更新 {{ shortDate(c.updated_at) }}</div>
+                </div>
+              </div>
+            </button>
+            <div v-if="filteredClients.length===0" class="p-6 text-center text-xs text-slate-400">
+              还没有客户，点击右上角「＋ 新增客户」开始。
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 bg-slate-900 text-slate-300 rounded-2xl p-4 text-[10px] leading-relaxed">
+          <div class="font-black text-white text-xs mb-1">Tracy Sourcing Fulfillment</div>
+          不止于用价格帮您守护成本。客户、报价、重量、线路、历史，都在一个页面里。
+        </div>
+      </aside>
+
+      <!-- ================= 右侧主区域 ================= -->
+      <section class="flex-1 min-w-0">
+
+        <!-- 移动端客户选择 -->
+        <div class="lg:hidden mb-3 bg-white border border-slate-200 rounded-xl p-2 flex items-center gap-2 shadow-sm">
+          <select v-model="activeClientId" @change="detailTab='items'" class="flex-1 border border-slate-300 rounded-lg px-2.5 py-2 text-xs bg-white font-bold">
+            <option value="">选择客户…</option>
+            <option v-for="c in store.clients" :key="c.id" :value="c.id">{{ c.name }} · {{ (c.items||[]).length }} SKU</option>
+          </select>
+          <button @click="openClientModal()" class="bg-emerald-600 text-white font-bold text-xs px-3 py-2 rounded-lg">＋ 客户</button>
+        </div>
+
+        <!-- ========== 产品总库 ========== -->
+        <div v-if="mainView==='products'" class="space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-black text-slate-900">📦 产品总库</h2>
+                <p class="text-xs text-slate-500 mt-0.5">按 SKU + 中文名 + 分类编码归档。报价产品保存时自动入库；任何客户都可随时调用。</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input v-model="productSearch" placeholder="搜索 SKU / 中文名 / 分类"
+                       class="border border-slate-300 rounded-lg px-3 py-2 text-xs w-56 bg-slate-50 focus:bg-white outline-none">
+                <button @click="openProductModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs">＋ 新增产品</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                  <tr>
+                    <th class="p-3 font-bold">SKU / 产品</th>
+                    <th class="p-3 font-bold">分类编码</th>
+                    <th class="p-3 font-bold text-right">默认采购价</th>
+                    <th class="p-3 font-bold text-right">默认重量</th>
+                    <th class="p-3 font-bold text-center">使用客户</th>
+                    <th class="p-3 font-bold">采购链接</th>
+                    <th class="p-3 font-bold text-center">操作</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr v-for="p in filteredProducts" :key="p.id" class="hover:bg-slate-50">
+                    <td class="p-3">
+                      <div class="font-mono font-black text-indigo-700">{{ p.sku }}</div>
+                      <div class="font-bold text-slate-900 mt-0.5">{{ p.name_cn || '-' }}</div>
+                      <div class="text-[10px] text-slate-400">{{ p.name_en || '' }}</div>
+                    </td>
+                    <td class="p-3">
+                      <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-mono text-[10px] font-bold">{{ p.category_code || '-' }}</span>
+                      <div class="text-[9px] text-slate-400 mt-1">{{ attrLabel(p.default_attribute) }}</div>
+                    </td>
+                    <td class="p-3 text-right font-mono">¥{{ money(p.default_purchase_price_rmb) }}</td>
+                    <td class="p-3 text-right font-mono">{{ p.default_weight_g || 0 }} g</td>
+                    <td class="p-3 text-center"><span class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-2 py-0.5 rounded-full font-bold text-[10px]">{{ productUsage(p.sku) }}</span></td>
+                    <td class="p-3 max-w-[180px]">
+                      <a v-if="p.supplier_url" :href="p.supplier_url" target="_blank" class="text-indigo-600 hover:underline truncate block">{{ p.supplier_url }}</a>
+                      <span v-else class="text-slate-300">未填写</span>
+                    </td>
+                    <td class="p-3 text-center whitespace-nowrap">
+                      <button @click="addProductToClient(p)" class="text-indigo-600 hover:text-indigo-800 font-bold text-[11px] mr-2">加入客户</button>
+                      <button @click="openProductModal(p)" class="text-slate-600 hover:text-slate-900 font-bold text-[11px] mr-2">编辑</button>
+                      <button @click="deleteProduct(p)" class="text-rose-500 hover:text-rose-700 font-bold text-[11px]">删除</button>
+                    </td>
+                  </tr>
+                  <tr v-if="filteredProducts.length===0"><td colspan="7" class="p-10 text-center text-slate-400">暂无产品，先新增一个，或在客户报价产品中保存后自动入库。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 客户详情 ========== -->
+        <div v-else-if="activeClient" class="space-y-4">
+
+          <!-- 客户头部 -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="h-1.5 bg-gradient-to-r from-indigo-600 via-emerald-500 to-lime-400"></div>
+            <div class="p-5">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="flex items-start gap-3.5 min-w-0">
+                  <span class="w-14 h-14 rounded-2xl grid place-items-center text-lg font-black shrink-0" :class="avatarClass(activeClient.name)">{{ initials(activeClient.name) }}</span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="text-xl font-black text-slate-900">{{ activeClient.name }}</h2>
+                      <span v-for="t in (activeClient.tags||[])" :key="t" class="text-[10px] bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded-full font-bold">{{ t }}</span>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span v-if="activeClient.company">🏢 {{ activeClient.company }}</span>
+                      <span v-if="activeClient.contact">💬 {{ activeClient.contact }}</span>
+                      <span v-if="activeClient.country">🌍 {{ countryName(activeClient.country) }}</span>
+                      <span>创建 {{ shortDate(activeClient.created_at) }}</span>
+                    </div>
+                    <div v-if="activeClient.note" class="text-xs text-slate-600 mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">{{ activeClient.note }}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button @click="openClientModal(activeClient)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-2 rounded-lg">✏️ 编辑客户</button>
+                  <button @click="deleteClient(activeClient)" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold px-3 py-2 rounded-lg">删除</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div class="text-[10px] text-slate-400 font-bold">报价产品</div>
+                  <div class="text-xl font-black num">{{ activeClient.items.length }} <span class="text-xs text-slate-400 font-bold">SKU</span></div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div class="text-[10px] text-slate-400 font-bold">覆盖国家</div>
+                  <div class="text-xl font-black num">{{ clientCountryCount }} <span class="text-xs text-slate-400 font-bold">国</span></div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div class="text-[10px] text-slate-400 font-bold">历史报价</div>
+                  <div class="text-xl font-black num">{{ activeClient.history.length }} <span class="text-xs text-slate-400 font-bold">版</span></div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                  <div class="text-[10px] text-emerald-700 font-bold">最近更新</div>
+                  <div class="text-sm font-black text-emerald-800">{{ shortDate(activeClient.updated_at) }}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 页签 -->
+            <div class="px-5 flex items-center gap-1 border-t border-slate-100 bg-slate-50/60">
+              <button v-for="tab in [['items','📋 报价产品'],['history','🗂️ 历史报价'],['orders','🚚 订单处理']]" :key="tab[0]"
+                      @click="detailTab=tab[0]"
+                      :class="detailTab===tab[0] ? 'bg-white text-indigo-700 border-x border-t border-slate-200 -mb-px' : 'text-slate-500 hover:text-slate-800'"
+                      class="px-4 py-2.5 text-xs font-bold rounded-t-lg">{{ tab[1] }}</button>
+            </div>
+          </div>
+
+          <!-- ========== 报价产品 ========== -->
+          <div v-if="detailTab==='items'" class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <input v-model="itemSearch" placeholder="搜索 SKU / 中文名 / 分类" class="border border-slate-300 rounded-lg px-3 py-2 text-xs w-56 bg-white">
+              <div class="flex items-center gap-2">
+                <button @click="openQuoteModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-lg text-xs">📄 生成报价单</button>
+                <button @click="openItemModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-black px-3.5 py-2 rounded-lg text-xs shadow-sm">＋ 添加报价产品</button>
+              </div>
+            </div>
+
+            <div v-for="item in filteredItems" :key="item.id" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="p-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-xs font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded">{{ item.sku }}</span>
+                      <span class="text-[10px] bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded font-bold">{{ item.category_code || '未分类' }}</span>
+                      <span v-if="item.actual_weight_g>0" class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">已按实际重量校准</span>
+                      <span v-else class="text-[10px] bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded font-bold">暂用预估重量</span>
+                      <span v-if="item.status==='ordered'" class="text-[10px] bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded font-bold">已下单</span>
+                      <span v-if="item.status==='shipped'" class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">已发货</span>
+                    </div>
+                    <h3 class="font-black text-slate-900 text-base mt-1.5">{{ item.name_cn || '-' }}</h3>
+                    <div class="text-[11px] text-slate-400">{{ item.name_en || '' }}</div>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 mt-2">
+                      <span>预估 <b class="text-slate-700">{{ item.estimated_weight_g || 0 }}g</b></span>
+                      <span>实际 <b :class="item.actual_weight_g>0 ? 'text-emerald-700' : 'text-slate-400'">{{ item.actual_weight_g ? item.actual_weight_g+'g' : '未称重' }}</b></span>
+                      <span>尺寸 <b class="text-slate-700">{{ item.dimensions_cm || '-' }}</b></span>
+                      <span>加成 <b class="text-indigo-700">+{{ item.markup_percent }}%</b></span>
+                      <a v-if="item.supplier_url" :href="item.supplier_url" target="_blank" class="text-indigo-600 hover:underline">采购链接 ↗</a>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button @click="openItemModal(item)" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2.5 py-1.5 rounded-lg">编辑</button>
+                    <button @click="duplicateItem(item)" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2.5 py-1.5 rounded-lg">复制</button>
+                    <button @click="deleteItem(item)" class="text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold px-2.5 py-1.5 rounded-lg">删除</button>
+                  </div>
+                </div>
+
+                <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
+                  <div v-for="(c,ci) in item.countries" :key="ci" class="border border-slate-200 rounded-xl p-3 bg-slate-50/60">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-1.5 font-bold text-slate-800 text-xs">
+                        <span>{{ flag(c.country) }}</span><span>{{ countryName(c.country) }}</span>
+                        <span class="text-[9px] text-slate-400 font-mono">{{ c.country }}</span>
+                      </div>
+                      <span class="text-[9px] px-1.5 py-0.5 rounded font-bold" :class="c.weight_basis==='actual' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'">{{ c.weight_basis==='actual' ? '实际重' : '预估重' }}</span>
+                    </div>
+                    <div class="flex items-end justify-between mt-2">
+                      <div>
+                        <div class="text-[9px] text-slate-400">对外报价</div>
+                        <div class="text-xl font-black text-emerald-700 num">{{ sym(c.currency) }}{{ money(c.quoted_price) }}</div>
+                      </div>
+                      <div class="text-right text-[10px] text-slate-500">
+                        <div>运费 ¥{{ money(c.shipping_cost_rmb) }}</div>
+                        <div>{{ c.transit_days || '-' }}</div>
+                      </div>
+                    </div>
+                    <div class="text-[10px] text-slate-500 mt-1 truncate" :title="c.carrier+' · '+c.route_name">{{ c.carrier }} · {{ c.route_name }}</div>
+                  </div>
+                  <div v-if="item.countries.length===0" class="text-xs text-rose-500">未配置国家/线路</div>
+                </div>
+              </div>
+            </div>
+            <div v-if="filteredItems.length===0" class="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-sm text-slate-400">
+              该客户还没有报价产品。点击「＋ 添加报价产品」开始第一单。
+            </div>
+          </div>
+
+          <!-- ========== 历史报价 ========== -->
+          <div v-else-if="detailTab==='history'" class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-black text-slate-900 text-sm">🗂️ 报价留底</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">每次生成报价单都会保存当时的 SKU、重量、线路与价格快照，后续改价不会覆盖历史。</p>
+              </div>
+              <button @click="openQuoteModal()" class="bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">生成新报价</button>
+            </div>
+            <div v-for="h in activeClient.history" :key="h.id" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-black text-slate-900">{{ h.title || '报价单' }}</span>
+                    <span v-if="h.include_previous" class="text-[10px] bg-indigo-50 text-indigo-700 border border-indigo-200 px-2 py-0.5 rounded font-bold">含历史产品</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500 mt-1">{{ h.created_at }} · {{ (h.items||[]).length }} 个产品 · {{ historyCountryCount(h) }} 个国家</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button @click="viewHistory(h)" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold px-3 py-1.5 rounded-lg">查看 / 打印</button>
+                  <button @click="deleteHistory(h)" class="text-xs text-rose-500 hover:text-rose-700 font-bold px-2 py-1.5">删除</button>
+                </div>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <span v-for="it in (h.items||[])" :key="it.sku+it.id" class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">{{ it.sku }} · {{ it.name_cn }}</span>
+              </div>
+            </div>
+            <div v-if="activeClient.history.length===0" class="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-sm text-slate-400">还没有历史报价，生成第一版后会在这里留底。</div>
+          </div>
+
+          <!-- ========== 订单处理 ========== -->
+          <div v-else class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+              <h3 class="font-black text-slate-900 text-sm">🚚 订单处理</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">业务员生成单号时，直接按这里已选好的线路、实际重量、国家与采购链接处理，不用再回比价看板查。</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                    <tr>
+                      <th class="p-3 font-bold">SKU / 产品</th>
+                      <th class="p-3 font-bold">国家 · 线路</th>
+                      <th class="p-3 font-bold">计费重</th>
+                      <th class="p-3 font-bold">报价</th>
+                      <th class="p-3 font-bold">状态</th>
+                      <th class="p-3 font-bold">运单号</th>
+                      <th class="p-3 font-bold text-center">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr v-for="item in activeClient.items" :key="'ord_'+item.id" class="hover:bg-slate-50 align-top">
+                      <td class="p-3">
+                        <div class="font-mono font-black text-indigo-700">{{ item.sku }}</div>
+                        <div class="font-bold text-slate-900">{{ item.name_cn }}</div>
+                        <a v-if="item.supplier_url" :href="item.supplier_url" target="_blank" class="text-[10px] text-indigo-600 hover:underline">采购链接 ↗</a>
+                        <div class="mt-1.5 flex items-center gap-1 text-[10px] text-slate-500">
+                          <span>实重</span>
+                          <input type="number" step="1" v-model.number="item.actual_weight_g" @change="applyActualWeight(item)" placeholder="称重" class="w-16 border border-slate-300 rounded px-1 py-0.5 font-mono text-[10px]">
+                          <span>g</span>
+                        </div>
+                      </td>
+                      <td class="p-3">
+                        <div v-for="(c,ci) in item.countries" :key="ci" class="mb-1.5 last:mb-0">
+                          <span class="font-bold">{{ flag(c.country) }} {{ c.country }}</span>
+                          <span class="text-slate-500"> · {{ c.carrier }} {{ c.route_code || '' }}</span>
+                        </div>
+                      </td>
+                      <td class="p-3">
+                        <div v-for="(c,ci) in item.countries" :key="ci" class="mb-1.5 last:mb-0 num">
+                          {{ chargeableFor(item, c).toFixed(3) }} kg
+                          <span class="text-[9px] px-1 rounded" :class="c.weight_basis==='actual' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'">{{ c.weight_basis==='actual' ? '实' : '估' }}</span>
+                        </div>
+                      </td>
+                      <td class="p-3">
+                        <div v-for="(c,ci) in item.countries" :key="ci" class="mb-1.5 last:mb-0 font-black text-emerald-700 num">{{ sym(c.currency) }}{{ money(c.quoted_price) }}</div>
+                      </td>
+                      <td class="p-3">
+                        <select v-model="item.status" @change="saveNow(true)" class="border border-slate-300 rounded-lg px-2 py-1 text-[11px] bg-white">
+                          <option value="quoted">已报价</option>
+                          <option value="ordered">已下单</option>
+                          <option value="shipped">已发货</option>
+                          <option value="archived">已归档</option>
+                        </select>
+                      </td>
+                      <td class="p-3">
+                        <input v-model="item.tracking_number" @change="saveNow(true)" placeholder="输入运单号" class="border border-slate-300 rounded-lg px-2 py-1 text-[11px] w-32">
+                      </td>
+                      <td class="p-3 text-center">
+                        <button @click="copyOrderInfo(item)" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-white font-bold px-2.5 py-1.5 rounded-lg whitespace-nowrap">复制订单信息</button>
+                      </td>
+                    </tr>
+                    <tr v-if="activeClient.items.length===0"><td colspan="7" class="p-8 text-center text-slate-400">暂无报价产品</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-else class="bg-white border border-dashed border-slate-300 rounded-2xl p-16 text-center">
+          <div class="text-4xl mb-2">👥</div>
+          <div class="font-black text-slate-700">先选择或新增一个客户</div>
+          <p class="text-xs text-slate-400 mt-1">每个客户都是一个独立标签页，有自己的报价产品库和历史留底。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= 产品总库弹窗 ================= -->
+  <div v-if="showProductModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm grid place-items-center p-4" @click.self="showProductModal=false">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-black text-slate-900">{{ productForm.id ? '编辑产品' : '新增产品' }}</h3>
+        <button @click="showProductModal=false" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div class="p-5 grid grid-cols-2 gap-3 text-xs">
+        <div><label class="font-bold text-slate-600">SKU *</label><input v-model="productForm.sku" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono font-bold"></div>
+        <div><label class="font-bold text-slate-600">分类编码 *</label><input v-model="productForm.category_code" list="catList" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono"></div>
+        <div><label class="font-bold text-slate-600">默认走货属性</label>
+          <select v-model="productForm.default_attribute" class="w-full border rounded-lg px-2.5 py-2 mt-1 bg-white">
+            <option v-for="a in ATTRIBUTES" :key="a.id" :value="a.id">{{ a.name }}</option>
+          </select>
+        </div>
+        <div><label class="font-bold text-slate-600">中文名 *</label><input v-model="productForm.name_cn" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-bold"></div>
+        <div><label class="font-bold text-slate-600">英文名</label><input v-model="productForm.name_en" class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+        <div class="col-span-2"><label class="font-bold text-slate-600">采购链接</label><input v-model="productForm.supplier_url" class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+        <div><label class="font-bold text-slate-600">默认采购价 RMB</label><input type="number" step="0.01" v-model.number="productForm.default_purchase_price_rmb" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono"></div>
+        <div><label class="font-bold text-slate-600">默认重量 (g)</label><input type="number" step="1" v-model.number="productForm.default_weight_g" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono"></div>
+        <div class="col-span-2"><label class="font-bold text-slate-600">默认尺寸 L*W*H (cm)</label><input v-model="productForm.default_dimensions_cm" placeholder="20*15*10" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono"></div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button @click="showProductModal=false" class="px-4 py-2 text-xs font-bold text-slate-600">取消</button>
+        <button @click="saveProduct" class="px-4 py-2 text-xs font-black bg-indigo-600 text-white rounded-lg">保存产品</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 客户弹窗 ================= -->
+  <div v-if="showClientModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm grid place-items-center p-4" @click.self="showClientModal=false">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-black text-slate-900">{{ clientForm.id ? '编辑客户' : '新增客户' }}</h3>
+        <button @click="showClientModal=false" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="font-bold text-slate-600">客户名 *</label><input v-model="clientForm.name" placeholder="Elias" class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+          <div><label class="font-bold text-slate-600">公司 / 店铺</label><input v-model="clientForm.company" placeholder="Elias Store" class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+          <div><label class="font-bold text-slate-600">联系方式</label><input v-model="clientForm.contact" placeholder="WhatsApp / 微信" class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+          <div><label class="font-bold text-slate-600">主要国家</label>
+            <select v-model="clientForm.country" class="w-full border rounded-lg px-2.5 py-2 mt-1 bg-white">
+              <option value="">未指定</option>
+              <option v-for="c in countries" :key="c.code" :value="c.code">{{ flag(c.code) }} {{ c.name }} ({{ c.code }})</option>
+            </select>
+          </div>
+        </div>
+        <div><label class="font-bold text-slate-600">标签（逗号分隔）</label><input v-model="clientForm.tagsText" placeholder="dropshipper, US, 重点客户" class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+        <div><label class="font-bold text-slate-600">备注</label><textarea v-model="clientForm.note" rows="2" class="w-full border rounded-lg px-2.5 py-2 mt-1"></textarea></div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button @click="showClientModal=false" class="px-4 py-2 text-xs font-bold text-slate-600">取消</button>
+        <button @click="saveClient" class="px-4 py-2 text-xs font-black bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 报价产品弹窗 ================= -->
+  <div v-if="showItemModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm grid place-items-center p-3" @click.self="showItemModal=false">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-black text-slate-900">{{ itemForm.id ? '编辑报价产品' : '添加报价产品' }}</h3>
+          <p class="text-[10px] text-slate-400">产品会按 SKU + 中文名 + 分类编码自动归档到总库；采购链接仅内部可见。</p>
+        </div>
+        <button @click="showItemModal=false" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <!-- 从总库选择 -->
+        <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 flex flex-wrap items-center gap-2">
+          <span class="font-bold text-indigo-900">📦 从产品总库调用：</span>
+          <select @change="applyProductById($event.target.value)" class="border border-indigo-300 rounded-lg px-2 py-1.5 bg-white flex-1 min-w-[240px]">
+            <option value="">选择已有产品，自动带出资料…</option>
+            <option v-for="p in store.products" :key="p.id" :value="p.id">{{ p.sku }} · {{ p.name_cn }} ({{ p.category_code || '未分类' }})</option>
+          </select>
+          <span class="text-[10px] text-indigo-500">也可以直接填新 SKU，保存时自动入库</span>
+        </div>
+
+        <!-- 基础资料 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div><label class="font-bold text-slate-600">SKU *</label><input v-model="itemForm.sku" @blur="fillFromMaster" placeholder="SEA-MOSS-16" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono font-bold"></div>
+          <div><label class="font-bold text-slate-600">中文名 *</label><input v-model="itemForm.name_cn" placeholder="海苔凝胶 16oz" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-bold"></div>
+          <div><label class="font-bold text-slate-600">英文名</label><input v-model="itemForm.name_en" placeholder="Sea Moss Gel 16 oz" class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+          <div><label class="font-bold text-slate-600">分类编码 *</label>
+            <input v-model="itemForm.category_code" list="catList" placeholder="BEAUTY-01" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono">
+          </div>
+          <div><label class="font-bold text-slate-600">走货属性</label>
+            <select v-model="itemForm.attribute" @change="recalcItem(true)" class="w-full border rounded-lg px-2.5 py-2 mt-1 bg-white">
+              <option v-for="a in ATTRIBUTES" :key="a.id" :value="a.id">{{ a.name }}</option>
+            </select>
+          </div>
+          <div class="col-span-2"><label class="font-bold text-slate-600">采购链接（可选）</label><input v-model="itemForm.supplier_url" placeholder="https://detail.1688.com/..." class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+          <div><label class="font-bold text-slate-600">采购价 RMB</label><input type="number" step="0.01" v-model.number="itemForm.purchase_price_rmb" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono"></div>
+          <div><label class="font-bold text-slate-600">包材/杂费 RMB</label><input type="number" step="0.01" v-model.number="itemForm.extra_cost_rmb" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono"></div>
+        </div>
+
+        <!-- 重量 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div><label class="font-bold text-slate-600">预估重量 (g)</label><input type="number" step="1" v-model.number="itemForm.estimated_weight_g" @change="onWeightChange" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono"></div>
+          <div><label class="font-bold text-slate-600">实际校准重量 (g)</label><input type="number" step="1" v-model.number="itemForm.actual_weight_g" @change="onActualWeightChange" placeholder="物流商入库称重" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono text-emerald-700"></div>
+          <div><label class="font-bold text-slate-600">尺寸 L*W*H (cm)</label><input v-model="itemForm.dimensions_cm" @change="recalcItem(false)" placeholder="20*15*10" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono"></div>
+          <div><label class="font-bold text-slate-600">加成率 %</label><input type="number" step="1" v-model.number="itemForm.markup_percent" @change="recalcItem(true)" class="w-full border rounded-lg px-2.5 py-2 mt-1 font-mono"></div>
+          <div class="col-span-2 lg:col-span-4 text-[10px] text-slate-500">
+            有「实际校准重量」时，系统会按实际重量重新匹配每条线路的阶梯价；没有则用预估重量。修改后请点「重新匹配最低线路」或保存前会自动按实际重量重算。
+          </div>
+        </div>
+
+        <!-- 国家与线路 -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="font-black text-slate-900 text-sm">🌍 报价国家与物流线路</div>
+            <button @click="addCountryRow" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg">＋ 添加国家</button>
+          </div>
+
+          <div v-for="(c,ci) in itemForm.countries" :key="ci" class="border border-slate-200 rounded-xl p-3 bg-white">
+            <div class="grid grid-cols-2 lg:grid-cols-12 gap-2 items-end">
+              <div class="lg:col-span-3">
+                <label class="text-[10px] font-bold text-slate-500">国家</label>
+                <select v-model="c.country" @change="onCountryChange(ci)" class="w-full border rounded-lg px-2 py-1.5 mt-0.5 bg-white text-xs">
+                  <option v-for="co in countries" :key="co.code" :value="co.code">{{ flag(co.code) }} {{ co.name }} ({{ co.code }})</option>
+                </select>
+              </div>
+              <div class="lg:col-span-4">
+                <label class="text-[10px] font-bold text-slate-500">物流线路（按价格从低到高）</label>
+                <button @click="openRoutePicker(ci)" class="w-full mt-0.5 border rounded-lg px-2 py-1.5 bg-white text-left text-[11px] flex items-center justify-between gap-2">
+                  <span class="truncate">
+                    <span v-if="c.route_id" class="font-bold">{{ c.carrier }} · {{ c.route_name }}</span>
+                    <span v-else class="text-rose-500">点击选择线路</span>
+                  </span>
+                  <span class="text-[9px] text-indigo-600 font-bold shrink-0">选择 ›</span>
+                </button>
+              </div>
+              <div class="lg:col-span-2">
+                <label class="text-[10px] font-bold text-slate-500">报价</label>
+                <div class="mt-0.5 border rounded-lg px-2 py-1.5 bg-emerald-50 border-emerald-200 font-black text-emerald-700 num">{{ c.quoted_price ? sym(c.currency)+money(c.quoted_price) : '-' }}</div>
+              </div>
+              <div class="lg:col-span-1">
+                <label class="text-[10px] font-bold text-slate-500">币种</label>
+                <select v-model="c.currency" @change="onCurrencyChange(ci)" class="w-full border rounded-lg px-1 py-1.5 mt-0.5 bg-white text-[11px]">
+                  <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
+                </select>
+              </div>
+              <div class="lg:col-span-1">
+                <label class="text-[10px] font-bold text-slate-500">汇率</label>
+                <input type="number" step="0.01" v-model.number="c.fx" @change="recalcItem(false)" class="w-full border rounded-lg px-1 py-1.5 mt-0.5 font-mono text-[11px]">
+              </div>
+              <div class="lg:col-span-1 flex justify-end">
+                <button @click="removeCountryRow(ci)" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-2 py-1.5">删除</button>
+              </div>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-slate-500">
+              <span>计费重 <b class="text-slate-700 num">{{ routeChargeable(c).toFixed(3) }} kg</b></span>
+              <span>运费 <b class="text-slate-700 num">¥{{ money(c.shipping_cost_rmb) }}</b></span>
+              <span v-if="c.tax_rmb>0">关税 <b class="text-amber-700 num">¥{{ money(c.tax_rmb) }}</b></span>
+              <span>时效 <b class="text-slate-700">{{ c.transit_days || '-' }}</b></span>
+              <span v-if="c.weight_basis==='actual'" class="text-emerald-700 font-bold">✓ 已按实际重量重算</span>
+              <button @click="rematchRoutes" class="ml-auto text-indigo-600 hover:underline font-bold">重新匹配最低线路</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="font-bold text-slate-600">MOQ / 起订量</label><input v-model="itemForm.moq" placeholder="MOQ: 1 pc" class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+          <div><label class="font-bold text-slate-600">状态</label>
+            <select v-model="itemForm.status" class="w-full border rounded-lg px-2.5 py-2 mt-1 bg-white">
+              <option value="quoted">已报价</option><option value="ordered">已下单</option><option value="shipped">已发货</option><option value="archived">已归档</option>
+            </select>
+          </div>
+        </div>
+        <div><label class="font-bold text-slate-600">内部备注 / 报价备注</label><textarea v-model="itemForm.notes" rows="2" placeholder="如：客户要求无 logo 包装；此 SKU 只发 US" class="w-full border rounded-lg px-2.5 py-2 mt-1"></textarea></div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between shrink-0">
+        <div class="text-[10px] text-slate-500">
+          成本 ¥{{ money(itemTotalCost) }} · 预估报价 {{ itemFirstQuote }}
+        </div>
+        <div class="flex gap-2">
+          <button @click="showItemModal=false" class="px-4 py-2 text-xs font-bold text-slate-600">取消</button>
+          <button @click="saveItem" class="px-5 py-2 text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg">保存报价产品</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 线路选择弹窗 ================= -->
+  <div v-if="routePicker.open" class="fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm grid place-items-center p-4" @click.self="routePicker.open=false">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-black text-slate-900">选择线路 · {{ countryName(routePicker.country) }}</h3>
+          <p class="text-[10px] text-slate-400">按当前计费重 {{ routePicker.weight }} kg 计算，已从低到高排列。</p>
+        </div>
+        <button @click="routePicker.open=false" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div class="p-3 overflow-y-auto space-y-1.5 text-xs">
+        <button v-for="r in routePicker.routes" :key="r.route.id"
+                @click="chooseRoute(r)"
+                :class="r.route.id===routePicker.current ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-300' : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50'"
+                class="w-full border rounded-xl px-3 py-2.5 flex items-center gap-3 text-left">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-slate-900">{{ r.route.carrier }}</span>
+              <span class="text-slate-600">{{ r.route.name }}</span>
+              <span class="font-mono text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">{{ r.route.code || '-' }}</span>
+              <span v-if="r.route.coverage_type==='commercial_zip'" class="text-[9px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-bold">商派</span>
+              <span v-if="r.route.is_tax_included" class="text-[9px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">包税</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">{{ r.route.transit_days }} · 计费重 {{ r.chargeable.toFixed(3) }}kg · 运费 ¥{{ money(r.freight) }}<span v-if="r.tax>0"> + 税 ¥{{ money(r.tax) }}</span></div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-black text-emerald-700 num">¥{{ money(r.total) }}</div>
+            <div class="text-[9px] text-slate-400">物流成本</div>
+          </div>
+        </button>
+        <div v-if="routePicker.routes.length===0" class="p-8 text-center text-slate-400">该重量下没有可用线路，请检查限重或尺寸。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 生成报价弹窗 ================= -->
+  <div v-if="showQuoteModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm grid place-items-center p-4" @click.self="showQuoteModal=false">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-black text-slate-900">生成客户报价单</h3>
+        <button @click="showQuoteModal=false" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <div><label class="font-bold text-slate-600">报价单标题</label><input v-model="quoteForm.title" class="w-full border rounded-lg px-2.5 py-2 mt-1"></div>
+        <label class="flex items-start gap-2 bg-indigo-50 border border-indigo-200 rounded-xl p-3 cursor-pointer">
+          <input type="checkbox" v-model="quoteForm.include_previous" class="mt-0.5">
+          <span>
+            <b class="text-indigo-900">同时呈现该客户之前的报价产品</b>
+            <span class="block text-[10px] text-indigo-600 mt-0.5">勾选后会把该客户全部 {{ activeClient ? activeClient.items.length : 0 }} 个产品一起放进报价单；不勾选只呈现下面勾选的产品。</span>
+          </span>
+        </label>
+        <div v-if="!quoteForm.include_previous" class="border border-slate-200 rounded-xl max-h-56 overflow-y-auto divide-y divide-slate-100">
+          <label v-for="it in activeClient.items" :key="it.id" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 cursor-pointer">
+            <input type="checkbox" :value="it.id" v-model="quoteForm.item_ids">
+            <span class="font-mono text-[10px] text-indigo-700 font-bold">{{ it.sku }}</span>
+            <span class="font-semibold">{{ it.name_cn }}</span>
+            <span class="text-[10px] text-slate-400 ml-auto">{{ it.countries.length }} 国</span>
+          </label>
+          <div v-if="activeClient.items.length===0" class="p-4 text-center text-slate-400">暂无产品</div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button @click="showQuoteModal=false" class="px-4 py-2 text-xs font-bold text-slate-600">取消</button>
+        <button @click="generateQuote" class="px-4 py-2 text-xs font-black bg-slate-900 text-white rounded-lg">生成并留底</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 报价预览 / 打印 ================= -->
+  <div v-if="quotePreview" class="fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 no-print-bg" @click.self="quotePreview=null">
+    <div class="max-w-4xl mx-auto my-4">
+      <div class="flex items-center justify-between mb-3 no-print">
+        <div class="text-white text-sm font-black">报价单预览</div>
+        <div class="flex gap-2">
+          <button @click="printQuote" class="bg-white text-slate-900 font-bold text-xs px-3 py-2 rounded-lg">🖨️ 打印 / 存 PDF</button>
+          <button @click="copyQuoteText" class="bg-indigo-600 text-white font-bold text-xs px-3 py-2 rounded-lg">📋 复制英文文案</button>
+          <button @click="quotePreview=null" class="bg-slate-700 text-white font-bold text-xs px-3 py-2 rounded-lg">关闭</button>
+        </div>
+      </div>
+
+      <div id="printArea" class="bg-white rounded-2xl shadow-2xl p-8 text-slate-900">
+        <div class="flex items-start justify-between border-b border-slate-200 pb-4">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-900 text-white grid place-items-center font-black text-xs">TS</div>
+            <div>
+              <div class="font-black tracking-[0.18em] text-sm">TRACY SOURCING</div>
+              <div class="text-[9px] tracking-[0.18em] text-slate-500 uppercase">Fulfillment · Sourcing · Dropshipping</div>
+              <div class="text-[9px] text-emerald-800 font-bold mt-1">不止于用价格帮您守护成本。 More than a price — we protect your margin.</div>
+            </div>
+          </div>
+          <div class="text-right text-[10px] text-slate-500 leading-relaxed">
+            <div class="font-bold text-slate-900">{{ quotePreview.title }}</div>
+            <div>{{ quotePreview.created_at }}</div>
+            <div>Prepared for <b class="text-slate-900">{{ quotePreview.client_name }}</b></div>
+            <div>Valid 7 days · DDP</div>
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-5">
+          <div v-for="it in quotePreview.items" :key="it.id" class="border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] font-black text-indigo-700">{{ it.sku }}</span>
+                  <span class="text-[9px] bg-white border border-slate-200 text-slate-500 px-1.5 py-0.5 rounded">{{ it.category_code || 'General' }}</span>
+                </div>
+                <div class="font-black text-sm mt-0.5">{{ it.name_en || it.name_cn }}</div>
+                <div class="text-[10px] text-slate-500">{{ it.name_cn }}</div>
+              </div>
+              <div class="text-[10px] text-slate-500 text-right">
+                <div v-if="it.moq">{{ moqText(it.moq) }}</div>
+                <div v-if="it.notes" class="max-w-[280px]">{{ it.notes }}</div>
+              </div>
+            </div>
+            <table class="w-full text-xs">
+              <thead class="bg-white border-b border-slate-100 text-slate-400 text-[9px] uppercase tracking-wider">
+                <tr><th class="p-2.5 text-left">Destination</th><th class="p-2.5 text-left">Transit</th><th class="p-2.5 text-right">Unit Price</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr v-for="(c,ci) in it.countries" :key="ci">
+                  <td class="p-2.5 font-semibold">{{ countryEn(c.country) }} <span class="text-slate-400 text-[9px]">{{ c.country }}</span></td>
+                  <td class="p-2.5 text-slate-500">{{ transitEn(c.transit_days) }}</td>
+                  <td class="p-2.5 text-right font-black text-emerald-700">{{ sym(c.currency) }}{{ money(c.quoted_price) }} <span class="text-[9px] text-slate-400">{{ c.currency }}</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-5 text-[9px] text-slate-500 leading-relaxed border-t border-slate-200 pt-3">
+          <b class="text-slate-700">Included:</b> product, export packing, freight, duties and delivery to a commercial address. <b class="text-slate-700">Not included:</b> remote-postcode surcharges and storage beyond 30 days. Prices valid 7 days.
+          <div class="mt-1 text-emerald-900 font-bold">TRACY SOURCING FULFILLMENT · 不止于用价格帮您守护成本。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div v-if="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-2xl">{{ toast }}</div>
+</div>
+
+<script>
+const { createApp, ref, computed, onMounted } = Vue;
+
+createApp({
+  setup() {
+    const KEY = 'shipping_clients_v1';
+    const loading = ref(true);
+    const saving = ref(false);
+    const lastSaved = ref('');
+    const toast = ref('');
+    let toastTimer = null;
+
+    const routes = ref([]);
+    const countries = ref([]);
+    const config = ref({ eur_rate: 7.0, usd_rate: 6.5, gbp_rate: 9.0, default_markup: 30 });
+    const store = ref({ version: 1, clients: [], products: [] });
+    const activeClientId = ref('');
+    const detailTab = ref('items');
+    const mainView = ref('clients');
+    const clientSearch = ref('');
+    const itemSearch = ref('');
+    const productSearch = ref('');
+    const showClientModal = ref(false);
+    const showItemModal = ref(false);
+    const showProductModal = ref(false);
+    const showQuoteModal = ref(false);
+    const quotePreview = ref(null);
+    const routePicker = ref({ open: false, itemIdx: -1, country: '', weight: 0, routes: [], current: '' });
+
+    const clientForm = ref({ id: '', name: '', company: '', contact: '', country: '', tagsText: '', note: '' });
+    const productForm = ref({ id: '', sku: '', name_cn: '', name_en: '', category_code: '', supplier_url: '', default_purchase_price_rmb: 0, default_weight_g: 0, default_dimensions_cm: '', default_attribute: 'general' });
+    const itemForm = ref(emptyItem());
+    const quoteForm = ref({ title: '', include_previous: false, item_ids: [] });
+    let initialPw = '';
+    try { initialPw = sessionStorage.getItem('clients_pw') || ''; } catch (_) {}
+    const accessPassword = ref(initialPw);
+    const needPassword = ref(!initialPw);
+    const passwordInput = ref('');
+    const authError = ref('');
+
+    function emptyItem() {
+      return {
+        id: '', product_id: '', sku: '', name_cn: '', name_en: '', category_code: '',
+        supplier_url: '', purchase_price_rmb: 0, extra_cost_rmb: 0,
+        estimated_weight_g: 500, actual_weight_g: null, dimensions_cm: '20*15*10',
+        markup_percent: 30, notes: '', status: 'quoted', moq: '', attribute: 'general',
+        countries: [], created_at: '', updated_at: ''
+      };
+    }
+
+    const uid = (p) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const now = () => {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    };
+    const today = () => {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    };
+    const money = (v) => (Number(v) || 0).toFixed(2);
+    const num = (v, d = 0) => { const n = Number(v); return isNaN(n) ? d : n; };
+    const normSku = (s) => String(s || '').trim().toUpperCase();
+
+    const showToast = (msg) => {
+      toast.value = msg;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.value = ''; }, 2200);
+    };
+
+    const ATTRIBUTES = [
+      { id: 'general', name: '普货' }, { id: 'battery', name: '带电' }, { id: 'sensitive', name: '敏感品' },
+      { id: 'cosmetics', name: '化妆品' }, { id: 'clothing', name: '服装类' }, { id: 'imitation', name: '仿牌' },
+      { id: 'special_sensitive', name: '特敏品' }
+    ];
+    const attrLabel = (id) => (ATTRIBUTES.find(a => a.id === id) || {}).name || '普货';
+    const attrMatch = (routeAttr, want) => {
+      if (!want) return true;
+      if (routeAttr === want) return true;
+      if (routeAttr === 'special_sensitive' && want === 'sensitive') return true;
+      if (routeAttr === 'apparel' && want === 'clothing') return true;
+      return false;
+    };
+    let regionNames = null;
+    const countryEn = (code) => {
+      if (code === 'UK') return 'United Kingdom';
+      try {
+        regionNames = regionNames || new Intl.DisplayNames(['en'], { type: 'region' });
+        return regionNames.of(code) || code;
+      } catch (_) {
+        return code;
+      }
+    };
+    const transitEn = (s) => String(s || '')
+      .replace(/工作日/g, ' business days')
+      .replace(/自然日/g, ' calendar days')
+      .replace(/天/g, ' days')
+      .replace(/\s+/g, ' ')
+      .trim() || '-';
+    const moqText = (s) => {
+      const t = String(s || '').trim();
+      if (!t) return '';
+      return /^moq/i.test(t) ? t : 'MOQ: ' + t;
+    };
+    const sym = (cur) => cur === 'EUR' ? '€' : cur === 'GBP' ? '£' : '$';
+    const flag = (code) => {
+      const c = countries.value.find(x => x.code === code);
+      return c ? (c.flag || '🌐') : '🌐';
+    };
+    const countryName = (code) => {
+      const c = countries.value.find(x => x.code === code);
+      return c ? c.name : (code || '-');
+    };
+    const isEu = (code) => {
+      const c = countries.value.find(x => x.code === code);
+      return !!(c && c.is_eu);
+    };
+    const defaultCurrency = (code) => isEu(code) ? 'EUR' : 'USD';
+    const fxFor = (cur) => Number(config.value[cur === 'EUR' ? 'eur_rate' : cur === 'GBP' ? 'gbp_rate' : 'usd_rate']) || 7;
+    const shortDate = (s) => String(s || '').slice(0, 10);
+    const initials = (name) => {
+      const s = String(name || '?').trim();
+      return s ? s.slice(0, 2).toUpperCase() : '?';
+    };
+    const avatarClass = (name) => {
+      const palette = [
+        'bg-indigo-100 text-indigo-700', 'bg-emerald-100 text-emerald-700', 'bg-amber-100 text-amber-700',
+        'bg-rose-100 text-rose-700', 'bg-sky-100 text-sky-700', 'bg-violet-100 text-violet-700'
+      ];
+      const s = String(name || '');
+      let n = 0;
+      for (let i = 0; i < s.length; i++) n += s.charCodeAt(i);
+      return palette[n % palette.length];
+    };
+
+    // ── 数据加载 ──
+    const normalizeStore = (s) => {
+      const out = { version: 1, clients: Array.isArray(s.clients) ? s.clients : [], products: Array.isArray(s.products) ? s.products : [] };
+      out.clients.forEach(c => {
+        c.id = c.id || uid('cli');
+        c.items = Array.isArray(c.items) ? c.items : [];
+        c.history = Array.isArray(c.history) ? c.history : [];
+        c.tags = Array.isArray(c.tags) ? c.tags : [];
+        c.items.forEach(it => {
+          it.id = it.id || uid('itm');
+          it.attribute = it.attribute || 'general';
+          it.countries = Array.isArray(it.countries) ? it.countries : [];
+        });
+      });
+      out.products.forEach(p => { p.default_attribute = p.default_attribute || 'general'; });
+      return out;
+    };
+
+    const authHeaders = () => ({ 'X-Clients-Password': accessPassword.value });
+
+    const load = async () => {
+      loading.value = true;
+      try {
+        const [dataRes, cfgRes] = await Promise.all([
+          fetch('/api/data?t=' + Date.now()),
+          fetch('/api/config?t=' + Date.now())
+        ]);
+        if (dataRes.ok) {
+          const d = await dataRes.json();
+          routes.value = Array.isArray(d.routes) ? d.routes : [];
+          countries.value = Array.isArray(d.countries) ? d.countries : [];
+        }
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          config.value = { ...config.value, ...cfg };
+        }
+        const clientsRes = await fetch('/api/clients?t=' + Date.now(), { headers: authHeaders() });
+        if (clientsRes.status === 401) {
+          needPassword.value = true;
+          authError.value = '密码不正确，请重试';
+          loading.value = false;
+          return;
+        }
+        let s = null;
+        if (clientsRes.ok) s = await clientsRes.json();
+        if (!s || !Array.isArray(s.clients) || s.clients.length === 0) {
+          const raw = localStorage.getItem(KEY);
+          if (raw) {
+            try {
+              const local = JSON.parse(raw);
+              if (local && Array.isArray(local.clients) && local.clients.length > 0) s = local;
+            } catch (_) {}
+          }
+        }
+        store.value = normalizeStore(s || { clients: [], products: [] });
+        if (store.value.clients.length > 0) activeClientId.value = store.value.clients[0].id;
+      } catch (e) {
+        console.warn(e);
+        showToast('加载失败：请确认 server.py 正在运行');
+      } finally {
+        loading.value = false;
+      }
+    };
+
+    // ── 保存 ──
+    const saveNow = async (immediate = false) => {
+      store.value.updated_at = now();
+      try { localStorage.setItem(KEY, JSON.stringify(store.value)); } catch (_) {}
+      saving.value = true;
+      try {
+        const res = await fetch('/api/clients/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(store.value)
+        });
+        if (res.status === 401) {
+          needPassword.value = true;
+          authError.value = '登录已失效，请重新输入密码';
+          lastSaved.value = '未保存';
+        } else if (res.ok) lastSaved.value = '已保存 ' + new Date().toLocaleTimeString();
+        else lastSaved.value = '本地已保存';
+      } catch (e) {
+        lastSaved.value = '本地已保存（服务未连接）';
+      } finally {
+        saving.value = false;
+      }
+    };
+
+    // ── 客户 ──
+    const activeClient = computed(() => store.value.clients.find(c => c.id === activeClientId.value) || null);
+    const filteredClients = computed(() => {
+      const q = clientSearch.value.trim().toLowerCase();
+      const list = [...store.value.clients].sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+      if (!q) return list;
+      return list.filter(c => `${c.name} ${c.company} ${c.contact} ${(c.tags || []).join(' ')}`.toLowerCase().includes(q));
+    });
+    const selectClient = (id) => { activeClientId.value = id; detailTab.value = 'items'; itemSearch.value = ''; };
+
+    const openClientModal = (c) => {
+      if (c) {
+        clientForm.value = { id: c.id, name: c.name, company: c.company || '', contact: c.contact || '', country: c.country || '', tagsText: (c.tags || []).join(', '), note: c.note || '' };
+      } else {
+        clientForm.value = { id: '', name: '', company: '', contact: '', country: '', tagsText: 'dropshipper', note: '' };
+      }
+      showClientModal.value = true;
+    };
+
+    const saveClient = async () => {
+      const f = clientForm.value;
+      if (!f.name.trim()) return showToast('请填写客户名');
+      const tags = f.tagsText.split(/[,，;；]/).map(x => x.trim()).filter(Boolean);
+      let c = store.value.clients.find(x => x.id === f.id);
+      if (!c) {
+        c = { id: uid('cli'), name: f.name.trim(), created_at: now(), items: [], history: [] };
+        store.value.clients.unshift(c);
+      }
+      c.name = f.name.trim();
+      c.company = f.company.trim();
+      c.contact = f.contact.trim();
+      c.country = f.country;
+      c.tags = tags;
+      c.note = f.note.trim();
+      c.updated_at = now();
+      activeClientId.value = c.id;
+      showClientModal.value = false;
+      await saveNow(true);
+      showToast('客户已保存');
+    };
+
+    const deleteClient = async (c) => {
+      if (!confirm(`确定删除客户「${c.name}」及其全部报价产品与历史吗？`)) return;
+      store.value.clients = store.value.clients.filter(x => x.id !== c.id);
+      activeClientId.value = store.value.clients[0]?.id || '';
+      await saveNow(true);
+      showToast('客户已删除');
+    };
+
+    const clientCountryCount = computed(() => {
+      if (!activeClient.value) return 0;
+      const set = new Set();
+      activeClient.value.items.forEach(it => (it.countries || []).forEach(c => set.add(c.country)));
+      return set.size;
+    });
+
+    // ── 产品总库 ──
+    const categories = computed(() => {
+      const set = new Set(store.value.products.map(p => p.category_code).filter(Boolean));
+      return [...set].sort();
+    });
+    const filteredProducts = computed(() => {
+      const q = productSearch.value.trim().toLowerCase();
+      const list = [...store.value.products].sort((a, b) => String(a.sku).localeCompare(String(b.sku)));
+      if (!q) return list;
+      return list.filter(p => `${p.sku} ${p.name_cn} ${p.name_en} ${p.category_code}`.toLowerCase().includes(q));
+    });
+    const productUsage = (sku) => {
+      const k = normSku(sku);
+      let n = 0;
+      store.value.clients.forEach(c => c.items.forEach(it => { if (normSku(it.sku) === k) n++; }));
+      return n;
+    };
+
+    const openProductModal = (p) => {
+      productForm.value = p ? { ...p } : { id: '', sku: '', name_cn: '', name_en: '', category_code: '', supplier_url: '', default_purchase_price_rmb: 0, default_weight_g: 0, default_dimensions_cm: '', default_attribute: 'general' };
+      showProductModal.value = true;
+    };
+
+    const saveProduct = async () => {
+      const f = productForm.value;
+      if (!f.sku.trim() || !f.name_cn.trim()) return showToast('请填写 SKU 和中文名');
+      const sku = normSku(f.sku);
+      let p = store.value.products.find(x => x.id === f.id) || store.value.products.find(x => normSku(x.sku) === sku);
+      if (!p) {
+        p = { id: uid('prod'), sku, created_at: now() };
+        store.value.products.push(p);
+      }
+      Object.assign(p, {
+        sku, name_cn: f.name_cn.trim(), name_en: f.name_en.trim(), category_code: f.category_code.trim(),
+        supplier_url: f.supplier_url.trim(),
+        default_purchase_price_rmb: num(f.default_purchase_price_rmb),
+        default_weight_g: num(f.default_weight_g),
+        default_dimensions_cm: f.default_dimensions_cm,
+        default_attribute: f.default_attribute || 'general',
+        updated_at: now()
+      });
+      showProductModal.value = false;
+      await saveNow(true);
+      showToast('产品已入库');
+    };
+
+    const deleteProduct = async (p) => {
+      const used = productUsage(p.sku);
+      if (used > 0 && !confirm(`该产品已被 ${used} 条客户报价引用，仍要删除总库记录吗？（客户报价不会被删除）`)) return;
+      store.value.products = store.value.products.filter(x => x.id !== p.id);
+      await saveNow(true);
+      showToast('已删除');
+    };
+
+    const applyProductById = (id) => {
+      const p = store.value.products.find(x => x.id === id);
+      if (p) applyProduct(p);
+    };
+    const applyProduct = (p) => {
+      const f = itemForm.value;
+      f.product_id = p.id;
+      f.sku = p.sku;
+      f.name_cn = p.name_cn;
+      f.name_en = p.name_en;
+      f.category_code = p.category_code;
+      f.supplier_url = p.supplier_url;
+      f.attribute = p.default_attribute || f.attribute || 'general';
+      if (!f.purchase_price_rmb) f.purchase_price_rmb = num(p.default_purchase_price_rmb);
+      if (!f.estimated_weight_g) f.estimated_weight_g = num(p.default_weight_g, 500);
+      if (!f.dimensions_cm) f.dimensions_cm = p.default_dimensions_cm || '20*15*10';
+      recalcItem(true);
+    };
+    const fillFromMaster = () => {
+      const f = itemForm.value;
+      if (!f.sku) return;
+      const p = store.value.products.find(x => normSku(x.sku) === normSku(f.sku));
+      if (p && !f.name_cn) applyProduct(p);
+    };
+    const addProductToClient = (p) => {
+      if (!activeClient.value) return showToast('请先在左侧选择一个客户');
+      openItemModal();
+      applyProduct(p);
+    };
+
+    // ── 线路计算 ──
+    const parseDims = (s) => {
+      const m = String(s || '').match(/(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)/);
+      return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [20, 15, 10];
+    };
+    const weightKgOf = (item) => {
+      const a = num(item.actual_weight_g);
+      if (a > 0) return a / 1000;
+      const e = num(item.estimated_weight_g);
+      return e > 0 ? e / 1000 : 0.5;
+    };
+    const calcRoute = (r, weightKg, dims) => {
+      const tiers = Array.isArray(r.tiers) ? r.tiers : [];
+      if (tiers.length === 0) return null;
+      const [l, w, h] = parseDims(dims);
+      const factor = num(r.volumetric_factor) || 8000;
+      const vol = (l * w * h) / factor;
+      const chargeable = Math.max(weightKg, vol);
+      if (r.max_weight && chargeable > Number(r.max_weight) + 0.0001) return null;
+      let tier = null;
+      for (const t of tiers) {
+        if (chargeable > num(t.min_w) && chargeable <= num(t.max_w)) { tier = t; break; }
+      }
+      if (!tier) tier = chargeable <= num(tiers[0].min_w) ? tiers[0] : tiers[tiers.length - 1];
+      const eff = Math.max(chargeable, num(tier.min_bill_w) || 0.03);
+      const freight = eff * num(tier.rate_per_kg) + num(tier.fixed_fee);
+      const tax = isEu(r.country) && !r.is_tax_included ? 5 * num(config.value.eur_rate, 7) : 0;
+      return { chargeable, vol, freight, tax, total: freight + tax, tier };
+    };
+    const rankRoutes = (country, weightKg, dims, attribute) => {
+      const all = [];
+      routes.value.forEach(r => {
+        if (r.country !== country || r.is_active === false) return;
+        const c = calcRoute(r, weightKg, dims);
+        if (c) all.push({ route: r, ...c });
+      });
+      const matched = all.filter(x => attrMatch(x.route.attribute, attribute));
+      const out = matched.length > 0 ? matched : all;
+      out.sort((a, b) => a.total - b.total);
+      return out;
+    };
+    const recalcCountry = (c, item, autoRoute = false) => {
+      const weightKg = weightKgOf(item);
+      const list = rankRoutes(c.country, weightKg, item.dimensions_cm, item.attribute);
+      if (list.length === 0) {
+        c.route_id = ''; c.carrier = ''; c.route_name = ''; c.route_code = ''; c.shipping_cost_rmb = 0; c.tax_rmb = 0; c.quoted_price = 0;
+        return;
+      }
+      let pick = list.find(x => x.route.id === c.route_id);
+      if (!pick || autoRoute) pick = list[0];
+      c.route_id = pick.route.id;
+      c.carrier = pick.route.carrier;
+      c.route_name = pick.route.name;
+      c.route_code = pick.route.code || '';
+      c.transit_days = pick.route.transit_days || '';
+      c.shipping_cost_rmb = Math.round(pick.total * 100) / 100;
+      c.tax_rmb = Math.round(pick.tax * 100) / 100;
+      c.weight_basis = num(item.actual_weight_g) > 0 ? 'actual' : 'estimated';
+      c.currency = c.currency || defaultCurrency(c.country);
+      c.fx = num(c.fx) || fxFor(c.currency);
+      const totalCost = num(item.purchase_price_rmb) + num(item.extra_cost_rmb) + num(c.shipping_cost_rmb);
+      const quoteRmb = totalCost * (1 + num(item.markup_percent) / 100);
+      c.quoted_price = Math.round((quoteRmb / c.fx) * 100) / 100;
+      c.cost_rmb = Math.round(totalCost * 100) / 100;
+      c.calculated_at = now();
+    };
+    const recalcItem = (autoRoute = false) => {
+      const item = itemForm.value;
+      item.countries.forEach(c => recalcCountry(c, item, autoRoute));
+    };
+    const onWeightChange = () => recalcItem(false);
+    const onActualWeightChange = () => {
+      recalcItem(true);
+      if (num(itemForm.value.actual_weight_g) > 0) showToast('已按实际重量重新匹配最低线路');
+    };
+    const onCountryChange = (ci) => {
+      const c = itemForm.value.countries[ci];
+      c.currency = defaultCurrency(c.country);
+      c.fx = fxFor(c.currency);
+      c.route_id = '';
+      recalcCountry(c, itemForm.value, true);
+    };
+    const onCurrencyChange = (ci) => {
+      const c = itemForm.value.countries[ci];
+      c.fx = fxFor(c.currency);
+      recalcItem(false);
+    };
+    const rematchRoutes = () => { recalcItem(true); showToast('已重新匹配最低线路'); };
+
+    const routeChargeable = (c) => {
+      const r = routes.value.find(x => x.id === c.route_id);
+      if (!r) return weightKgOf(itemForm.value);
+      const calc = calcRoute(r, weightKgOf(itemForm.value), itemForm.value.dimensions_cm);
+      return calc ? calc.chargeable : weightKgOf(itemForm.value);
+    };
+    const chargeableKg = (item) => weightKgOf(item);
+    const chargeableFor = (item, c) => {
+      const r = routes.value.find(x => x.id === c.route_id);
+      if (r) {
+        const calc = calcRoute(r, weightKgOf(item), item.dimensions_cm);
+        if (calc) return calc.chargeable;
+      }
+      return weightKgOf(item);
+    };
+
+    const openRoutePicker = (ci) => {
+      const c = itemForm.value.countries[ci];
+      const weightKg = weightKgOf(itemForm.value);
+      const list = rankRoutes(c.country, weightKg, itemForm.value.dimensions_cm, itemForm.value.attribute);
+      routePicker.value = { open: true, itemIdx: ci, country: c.country, weight: weightKg.toFixed(3), routes: list, current: c.route_id };
+    };
+    const chooseRoute = (r) => {
+      const c = itemForm.value.countries[routePicker.value.itemIdx];
+      c.route_id = r.route.id;
+      c.carrier = r.route.carrier;
+      c.route_name = r.route.name;
+      c.route_code = r.route.code || '';
+      c.transit_days = r.route.transit_days || '';
+      c.shipping_cost_rmb = Math.round(r.total * 100) / 100;
+      c.tax_rmb = Math.round(r.tax * 100) / 100;
+      c.weight_basis = num(itemForm.value.actual_weight_g) > 0 ? 'actual' : 'estimated';
+      const totalCost = num(itemForm.value.purchase_price_rmb) + num(itemForm.value.extra_cost_rmb) + num(c.shipping_cost_rmb);
+      c.quoted_price = Math.round((totalCost * (1 + num(itemForm.value.markup_percent) / 100) / num(c.fx)) * 100) / 100;
+      c.cost_rmb = Math.round(totalCost * 100) / 100;
+      routePicker.value.open = false;
+    };
+
+    const addCountryRow = () => {
+      const used = new Set(itemForm.value.countries.map(c => c.country));
+      const prefer = ['US', 'CA', 'UK', 'DE', 'FR', 'AU', 'NZ', 'ES', 'IT', 'NL'];
+      const next = (activeClient.value?.country && !used.has(activeClient.value.country) ? countries.value.find(c => c.code === activeClient.value.country) : null)
+        || prefer.map(code => countries.value.find(c => c.code === code && !used.has(code))).find(Boolean)
+        || countries.value.find(c => !used.has(c.code))
+        || countries.value[0];
+      if (!next) return;
+      const c = { country: next.code, route_id: '', carrier: '', route_name: '', route_code: '', transit_days: '', shipping_cost_rmb: 0, tax_rmb: 0, quoted_price: 0, currency: defaultCurrency(next.code), fx: fxFor(defaultCurrency(next.code)), weight_basis: 'estimated' };
+      itemForm.value.countries.push(c);
+      recalcCountry(c, itemForm.value, true);
+    };
+    const removeCountryRow = (ci) => { itemForm.value.countries.splice(ci, 1); };
+
+    // ── 报价产品 CRUD ──
+    const filteredItems = computed(() => {
+      if (!activeClient.value) return [];
+      const q = itemSearch.value.trim().toLowerCase();
+      if (!q) return activeClient.value.items;
+      return activeClient.value.items.filter(it => `${it.sku} ${it.name_cn} ${it.name_en} ${it.category_code}`.toLowerCase().includes(q));
+    });
+
+    const openItemModal = (item) => {
+      if (!activeClient.value) return showToast('请先选择客户');
+      if (item) {
+        itemForm.value = JSON.parse(JSON.stringify(item));
+        if (!itemForm.value.countries || itemForm.value.countries.length === 0) itemForm.value.countries = [];
+        recalcItem(false);
+      } else {
+        const base = emptyItem();
+        base.markup_percent = num(config.value.default_markup, 30);
+        const cc = activeClient.value.country || 'US';
+        base.countries = [{ country: cc, route_id: '', carrier: '', route_name: '', route_code: '', transit_days: '', shipping_cost_rmb: 0, tax_rmb: 0, quoted_price: 0, currency: defaultCurrency(cc), fx: fxFor(defaultCurrency(cc)), weight_basis: 'estimated' }];
+        itemForm.value = base;
+        recalcItem(true);
+      }
+      showItemModal.value = true;
+    };
+
+    const upsertProduct = (it) => {
+      const sku = normSku(it.sku);
+      if (!sku) return;
+      let p = store.value.products.find(x => normSku(x.sku) === sku);
+      if (!p) {
+        p = { id: uid('prod'), sku, created_at: now() };
+        store.value.products.push(p);
+      }
+      p.name_cn = it.name_cn || p.name_cn || '';
+      p.name_en = it.name_en || p.name_en || '';
+      p.category_code = it.category_code || p.category_code || '';
+      p.supplier_url = it.supplier_url || p.supplier_url || '';
+      p.default_purchase_price_rmb = num(it.purchase_price_rmb, p.default_purchase_price_rmb);
+      p.default_weight_g = num(it.estimated_weight_g, p.default_weight_g);
+      p.default_dimensions_cm = it.dimensions_cm || p.default_dimensions_cm || '';
+      p.default_attribute = it.attribute || p.default_attribute || 'general';
+      p.updated_at = now();
+      it.product_id = p.id;
+      return p;
+    };
+
+    const saveItem = async () => {
+      const f = itemForm.value;
+      if (!f.sku.trim() || !f.name_cn.trim()) return showToast('请填写 SKU 和中文名');
+      if (!f.category_code.trim()) return showToast('请填写分类编码');
+      if (!f.countries || f.countries.length === 0) return showToast('请至少添加一个报价国家');
+      if (f.countries.some(c => !c.route_id)) return showToast('请为每个国家选择物流线路');
+      recalcItem(false);
+      const it = JSON.parse(JSON.stringify(f));
+      it.sku = normSku(it.sku);
+      it.attribute = it.attribute || 'general';
+      it.updated_at = now();
+      if (!it.id) it.id = uid('itm');
+      if (!it.created_at) it.created_at = now();
+      upsertProduct(it);
+      const client = activeClient.value;
+      const idx = client.items.findIndex(x => x.id === it.id);
+      if (idx >= 0) client.items[idx] = it;
+      else client.items.unshift(it);
+      client.updated_at = now();
+      showItemModal.value = false;
+      await saveNow(true);
+      showToast('报价产品已保存并归档');
+    };
+
+    const duplicateItem = async (item) => {
+      const copy = JSON.parse(JSON.stringify(item));
+      copy.id = uid('itm');
+      copy.sku = item.sku;
+      copy.name_cn = item.name_cn + '（副本）';
+      copy.created_at = now();
+      copy.updated_at = now();
+      activeClient.value.items.unshift(copy);
+      await saveNow(true);
+      showToast('已复制一条报价产品');
+    };
+
+    const deleteItem = async (item) => {
+      if (!confirm(`确定删除报价产品「${item.name_cn}」？历史报价不会受影响。`)) return;
+      activeClient.value.items = activeClient.value.items.filter(x => x.id !== item.id);
+      await saveNow(true);
+      showToast('已删除');
+    };
+
+    const itemTotalCost = computed(() => {
+      const f = itemForm.value;
+      const c = f.countries && f.countries[0];
+      return num(f.purchase_price_rmb) + num(f.extra_cost_rmb) + num(c && c.shipping_cost_rmb);
+    });
+    const itemFirstQuote = computed(() => {
+      const f = itemForm.value;
+      const c = f.countries && f.countries[0];
+      if (!c) return '-';
+      return sym(c.currency) + money(c.quoted_price);
+    });
+
+    // ── 报价生成与历史 ──
+    const openQuoteModal = () => {
+      if (!activeClient.value || activeClient.value.items.length === 0) return showToast('请先添加报价产品');
+      quoteForm.value = {
+        title: '报价单 ' + today(),
+        include_previous: false,
+        item_ids: activeClient.value.items.map(x => x.id)
+      };
+      showQuoteModal.value = true;
+    };
+
+    const deep = (o) => JSON.parse(JSON.stringify(o));
+    const generateQuote = async () => {
+      const client = activeClient.value;
+      let items = [];
+      if (quoteForm.value.include_previous) {
+        items = deep(client.items);
+      } else {
+        const set = new Set(quoteForm.value.item_ids);
+        items = deep(client.items.filter(x => set.has(x.id)));
+      }
+      items = items.filter(it => (it.countries || []).some(c => num(c.quoted_price) > 0));
+      if (items.length === 0) return showToast('选中的产品还没有报价，请先编辑保存');
+      const preview = {
+        id: uid('qh'),
+        created_at: now(),
+        title: quoteForm.value.title || ('报价单 ' + today()),
+        include_previous: !!quoteForm.value.include_previous,
+        client_name: client.name,
+        items
+      };
+      client.history.unshift(deep(preview));
+      client.updated_at = now();
+      quotePreview.value = preview;
+      showQuoteModal.value = false;
+      await saveNow(true);
+      showToast('报价单已生成并留底');
+    };
+
+    const historyCountryCount = (h) => {
+      const set = new Set();
+      (h.items || []).forEach(it => (it.countries || []).forEach(c => set.add(c.country)));
+      return set.size;
+    };
+    const viewHistory = (h) => {
+      quotePreview.value = deep({ ...h, client_name: activeClient.value.name });
+    };
+    const deleteHistory = async (h) => {
+      if (!confirm('确定删除这条历史报价留底吗？')) return;
+      activeClient.value.history = activeClient.value.history.filter(x => x.id !== h.id);
+      await saveNow(true);
+      showToast('已删除历史报价');
+    };
+
+    const printQuote = () => window.print();
+    const copyQuoteText = () => {
+      const q = quotePreview.value;
+      if (!q) return;
+      const lines = [`QUOTATION — ${q.title}`, `Client: ${q.client_name}`, `Date: ${q.created_at}`, ''];
+      q.items.forEach(it => {
+        lines.push(`${it.sku} · ${it.name_en || it.name_cn}`);
+        (it.countries || []).forEach(c => {
+          lines.push(`  ${countryEn(c.country)} (${c.country}) — ${sym(c.currency)}${money(c.quoted_price)} ${c.currency} · ${transitEn(c.transit_days)}`);
+        });
+        lines.push('');
+      });
+      lines.push('Prices include product, shipping and duties. Valid 7 days.');
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('英文报价文案已复制'));
+    };
+
+    // ── 订单处理 ──
+    const applyActualWeight = async (item) => {
+      item.actual_weight_g = num(item.actual_weight_g) > 0 ? num(item.actual_weight_g) : null;
+      item.countries.forEach(c => recalcCountry(c, item, true));
+      item.updated_at = now();
+      activeClient.value.updated_at = now();
+      await saveNow(true);
+      showToast(item.actual_weight_g ? '已按实际重量重算线路与报价' : '已恢复按预估重量计算');
+    };
+
+    const copyOrderInfo = async (item) => {
+      const lines = [`客户: ${activeClient.value.name}`, `SKU: ${item.sku}`, `中文名: ${item.name_cn}`, `英文名: ${item.name_en || ''}`, `采购链接: ${item.supplier_url || '-'}`, `实际重量: ${item.actual_weight_g ? item.actual_weight_g + 'g' : '未称重（预估 ' + item.estimated_weight_g + 'g）'}`, ''];
+      (item.countries || []).forEach(c => {
+        lines.push(`国家: ${c.country} | 线路: ${c.carrier} ${c.route_name} [${c.route_code || '-'}] | 计费重: ${weightKgOf(item).toFixed(3)}kg | 报价: ${sym(c.currency)}${money(c.quoted_price)} | 时效: ${c.transit_days || '-'}`);
+      });
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        showToast('订单信息已复制');
+      } catch (_) {
+        showToast('复制失败，请手动选择文本');
+      }
+    };
+
+    const submitPassword = async () => {
+      if (!passwordInput.value) { authError.value = '请输入访问密码'; return; }
+      accessPassword.value = passwordInput.value;
+      try { sessionStorage.setItem('clients_pw', accessPassword.value); } catch (_) {}
+      needPassword.value = false;
+      authError.value = '';
+      passwordInput.value = '';
+      await load();
+      if (!needPassword.value) showToast('已进入客户报价库');
+    };
+
+    const lockClients = () => {
+      try { sessionStorage.removeItem('clients_pw'); } catch (_) {}
+      accessPassword.value = '';
+      needPassword.value = true;
+      passwordInput.value = '';
+    };
+
+    onMounted(() => {
+      if (accessPassword.value) load();
+      else loading.value = false;
+    });
+
+    return {
+      loading, saving, lastSaved, toast, store, routes, countries, config,
+      needPassword, passwordInput, authError, submitPassword, lockClients,
+      activeClientId, activeClient, detailTab, mainView, clientSearch, itemSearch, productSearch,
+      filteredClients, filteredProducts, filteredItems, categories, clientCountryCount,
+      showClientModal, showItemModal, showProductModal, showQuoteModal, quotePreview,
+      clientForm, productForm, itemForm, quoteForm, routePicker,
+      money, sym, flag, countryName, countryEn, transitEn, moqText, attrLabel, ATTRIBUTES, shortDate, initials, avatarClass, productUsage,
+      selectClient, openClientModal, saveClient, deleteClient,
+      openProductModal, saveProduct, deleteProduct, applyProductById, addProductToClient,
+      openItemModal, saveItem, duplicateItem, deleteItem,
+      addCountryRow, removeCountryRow, onCountryChange, onCurrencyChange, onWeightChange, onActualWeightChange,
+      rematchRoutes, openRoutePicker, chooseRoute, routeChargeable, chargeableKg, chargeableFor, recalcItem,
+      itemTotalCost, itemFirstQuote,
+      openQuoteModal, generateQuote, viewHistory, deleteHistory, historyCountryCount,
+      printQuote, copyQuoteText, copyOrderInfo, applyActualWeight, saveNow
+    };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
