@@ -758,9 +758,26 @@ class CloudSyncHandler(http.server.SimpleHTTPRequestHandler):
                     headers={"Content-Type": "application/json; charset=utf-8"},
                     method="POST",
                 )
-                with urllib.request.urlopen(req, timeout=15) as resp:
+                with urllib.request.urlopen(req, timeout=25) as resp:
                     resp_text = resp.read().decode("utf-8", errors="ignore")
-                self._send_json({"status": "ok", "message": "已成功同步写入 Google Sheet", "response": resp_text[:300]})
+                try:
+                    result = json.loads(resp_text)
+                except Exception:
+                    result = None
+                if not isinstance(result, dict):
+                    self._send_json({
+                        "status": "error",
+                        "message": "Apps Script 没有返回 JSON。通常是部署权限不是“任何人 (Anyone)”，或链接用了 /dev 而不是 /exec。",
+                        "response": resp_text[:300],
+                    }, 502)
+                    return
+                if str(result.get("status", "")).lower() == "error":
+                    self._send_json({
+                        "status": "error",
+                        "message": "Apps Script 返回错误：" + str(result.get("message") or "未知错误"),
+                    }, 502)
+                    return
+                self._send_json({"status": "ok", "message": "已成功同步写入 Google Sheet", "response": result})
             except urllib.error.HTTPError as he:
                 self._send_json({"status": "error", "message": f"Google Sheet 返回 HTTP {he.code}: {he.reason}"}, 502)
             except Exception as e:

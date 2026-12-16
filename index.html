@@ -2130,21 +2130,30 @@
 
         <div class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs space-y-2">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-emerald-300">📖 3 步零成本接通自己的 Google Sheet：</span>
+            <span class="font-bold text-emerald-300">📖 5 分钟接通自己的 Google Sheet：</span>
             <button type="button" @click="copyAppsScriptCode" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded font-bold text-[11px]">
               📋 复制 Apps Script 代码
             </button>
           </div>
           <ol class="list-decimal list-inside space-y-1 text-slate-300 text-[11px]">
-            <li>新建或打开您的 Google Sheet，菜单点击 <strong>扩展程序 (Extensions) → Apps Script</strong>；</li>
-            <li>清空默认代码，粘贴下方代码并保存；</li>
-            <li>点击右上角 <strong>部署 (Deploy) → 新建部署 (New deployment)</strong> → 类型选 <strong>Web 应用</strong> → 执行身份选“我”，谁可以访问选 <strong>“任何人 (Anyone)”</strong> → 复制生成的 <code class="text-emerald-300">/exec</code> 链接贴到上方保存即可！</li>
+            <li>打开一个 <strong>Google 表格</strong>（必须是 Google Sheet，不是 Excel 文件），点菜单 <strong>扩展程序 → Apps Script</strong>；</li>
+            <li>删掉编辑器里的默认代码，粘贴下面代码，按 <strong>Ctrl/Cmd + S</strong> 保存；</li>
+            <li>点 <strong>部署 → 新建部署</strong>，类型选 <strong>网页应用</strong>；执行身份选 <strong>我</strong>，访问权限必须选 <strong>任何人 (Anyone)</strong>，点“部署”并完成授权；</li>
+            <li>复制生成的 <strong>/exec</strong> 链接（不是 /dev），填到上方输入框，先点“保存设置”，再点“测试连接”；</li>
+            <li>看到表格里出现 <strong>Quotes</strong> 标签页和一行测试数据即成功。以后改脚本，必须 <strong>管理部署 → 编辑 → 版本选“新版本”</strong> 重新部署才会生效。</li>
           </ol>
-          <pre class="bg-slate-800 p-2.5 rounded text-[10px] font-mono text-emerald-200 overflow-x-auto leading-relaxed">{{ GSHEET_APPS_SCRIPT_CODE }}</pre>
+          <p class="text-[10px] text-amber-300/90 leading-relaxed">⚠️ 常见坑：链接结尾是 /dev 不行；访问权限选成“只有我 / 需要 Google 登录”会跳登录页；改完代码没重新部署，线上仍是旧版本。</p>
+          <details class="bg-slate-800 rounded-lg">
+            <summary class="cursor-pointer px-2.5 py-2 text-[11px] text-emerald-300 font-bold select-none">查看完整 Apps Script 代码（点击展开）</summary>
+            <pre class="px-2.5 pb-2.5 text-[10px] font-mono text-emerald-200 overflow-x-auto leading-relaxed max-h-64 overflow-y-auto">{{ GSHEET_APPS_SCRIPT_CODE }}</pre>
+          </details>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
           <button type="button" @click="showGsheetGuideModal = false" class="px-4 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg font-bold">取消</button>
+          <button type="button" @click="testGsheetConnection" :disabled="gsheetSyncing" class="px-4 py-2 text-xs font-bold bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-50 rounded-lg disabled:opacity-50">
+            <span v-if="gsheetSyncing">⏳ 测试中...</span><span v-else>🔌 测试连接</span>
+          </button>
           <button type="button" @click="saveQuoteConfig" class="px-5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm">💾 保存设置</button>
         </div>
       </div>
@@ -2231,35 +2240,57 @@
           customerNotes: ''
         });
 
-        const GSHEET_APPS_SCRIPT_CODE = `function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
-  if (sheet.getLastRow() === 0) {
+        const GSHEET_APPS_SCRIPT_CODE = `function doGet() {
+  return json_({ status: "ok", service: "shipping-quote-sync", time: new Date().toISOString() });
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    if (!e || !e.postData || !e.postData.contents) {
+      return json_({ status: "error", message: "Empty request body" });
+    }
+    var data = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("Quotes") || ss.insertSheet("Quotes");
+    var headers = ["Date", "Customer", "SKU", "Product Name", "Country", "Internal Route", "Total Cost (RMB)", "Markup %", "Currency", "FX Rate", "Quoted Price", "Profit (RMB)", "Trade Term", "Processing Time", "Shipping Time"];
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(headers);
+      sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#e8f5e9");
+      sheet.setFrozenRows(1);
+      sheet.setColumnWidth(1, 110);
+      sheet.setColumnWidth(2, 150);
+      sheet.setColumnWidth(4, 240);
+      sheet.setColumnWidth(6, 220);
+    }
     sheet.appendRow([
-      "Date", "Customer", "SKU", "Product Name", "Country",
-      "Internal Route", "Total Cost (RMB)", "Markup %",
-      "Currency", "FX Rate", "Quoted Price", "Profit (RMB)",
-      "Trade Term", "Processing Time", "Shipping Time"
+      String(data.createdAt || new Date().toISOString()).slice(0, 10),
+      data.customerName || "",
+      data.sku || "",
+      data.productName || "",
+      data.destinationCountryCode || "",
+      (data.internalCarrier || "") + " - " + (data.internalRouteName || ""),
+      data.totalCostRmb || 0,
+      (data.markupPercent || 0) + "%",
+      data.currency || "EUR",
+      data.exchangeRate || 0,
+      data.quotedPriceForeign || 0,
+      data.profitRmb || 0,
+      data.tradeTerm || "DDP",
+      data.processingTime || "",
+      data.shippingTime || ""
     ]);
+    return json_({ status: "ok", row: sheet.getLastRow() });
+  } catch (err) {
+    return json_({ status: "error", message: String(err) });
+  } finally {
+    try { lock.releaseLock(); } catch (ignore) {}
   }
-  sheet.appendRow([
-    data.createdAt || new Date().toISOString().slice(0, 10),
-    data.customerName || "",
-    data.sku || "",
-    data.productName || "",
-    data.destinationCountryCode || "",
-    (data.internalCarrier || "") + " - " + (data.internalRouteName || ""),
-    data.totalCostRmb || 0,
-    (data.markupPercent || 0) + "%",
-    data.currency || "EUR",
-    data.exchangeRate || 7.0,
-    data.quotedPriceForeign || 0,
-    data.profitRmb || 0,
-    data.tradeTerm || "DDP",
-    data.processingTime || "",
-    data.shippingTime || ""
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({status: "ok"}))
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }`;
 
@@ -5079,6 +5110,37 @@ JSON 格式规范如下：
           }
         };
 
+        const testGsheetConnection = async () => {
+          const url = (quoteConfig.value.gsheet_webhook_url || '').trim();
+          if (!url) { alert('请先填入以 /exec 结尾的 Google Apps Script 网页应用链接'); return; }
+          gsheetSyncing.value = true;
+          try {
+            await pushRecordToGsheet({
+              createdAt: new Date().toISOString().slice(0, 19).replace('T', ' '),
+              customerName: '[连接测试] 可删除此行',
+              sku: 'TEST-SKU',
+              productName: 'Google Sheet Connection Test',
+              destinationCountryCode: 'US',
+              internalCarrier: 'TEST',
+              internalRouteName: 'Webhook OK',
+              totalCostRmb: 100,
+              markupPercent: 30,
+              currency: 'USD',
+              exchangeRate: 6.5,
+              quotedPriceForeign: 20,
+              profitRmb: 30,
+              tradeTerm: 'DDP',
+              processingTime: '1-3 Business Days',
+              shippingTime: '7-10 Business Days'
+            });
+            alert('✅ 连接成功！\n\n请打开 Google Sheet，底部应出现 “Quotes” 标签页，并多出一行 [连接测试] 数据。\n确认后回到报价台，正常点击“保存并同步到 Google Sheet”即可。');
+          } catch (err) {
+            alert('❌ 连接失败：' + err.message + '\n\n请依次检查：\n1. 链接是否以 /exec 结尾（不是 /dev）；\n2. 部署权限是否为“任何人 (Anyone)”；\n3. 改过代码后是否重新部署了“新版本”；\n4. 代码是否粘贴在这张 Google Sheet 绑定的 Apps Script 里。');
+          } finally {
+            gsheetSyncing.value = false;
+          }
+        };
+
         const syncHistoryQuoteToGsheet = async (q) => {
           gsheetSyncing.value = true;
           try {
@@ -5535,6 +5597,7 @@ JSON 格式规范如下：
           exportSandboxPkReport,
           showGsheetGuideModal,
           gsheetSyncing,
+          testGsheetConnection,
           quoteConfig,
           quoteHistory,
           quoteHistorySearch,
