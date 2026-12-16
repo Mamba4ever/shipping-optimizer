@@ -123,6 +123,15 @@ shipping-optimizer/
 
 ## ❓ 常见问题
 
+### 页面显示 `{{ ... }}`、原始模板或「乱码」怎么办？
+
+这通常是 Tailwind / Vue / Chart.js 的 CDN 被网络或代理拦截，导致 Vue 没有挂载。
+
+- 本项目已经把三个依赖放到本地 `vendor/`，不再依赖公网 CDN；
+- 请**强制刷新**页面：Mac `Cmd + Shift + R`，Windows `Ctrl + Shift + R`；
+- 确认 `http://localhost:8088/vendor/vue.global.prod.js` 能返回 200；
+- 如果仍然异常，检查浏览器是否装了强制代理/广告拦截插件，或换一个浏览器测试。
+
 **Q：双击 start.command 没有反应？**
 
 打开「终端」，运行以下命令赋予权限：

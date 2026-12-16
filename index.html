@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>跨境物流智能比价与智能决策看板 (含多国家整表批量导入)</title>
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/vendor/tailwind.js?v=20261216"></script>
   <!-- Vue 3 CDN -->
-  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="/vendor/vue.global.prod.js?v=20261216"></script>
   <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/vendor/chart.umd.min.js?v=20261216"></script>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -61,7 +61,7 @@
             <span>🧾 客户英文报价台</span>
             <span v-if="quoteHistory.length > 0" class="bg-emerald-900/50 text-emerald-100 text-[10px] px-1.5 rounded-full">{{ quoteHistory.length }}</span>
           </button>
-          <a href="/clients.html"
+          <a href="/clients.html?v=20261216"
              class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 hover:bg-emerald-500/30 font-bold">
             <span>👥 客户报价库</span>
           </a>

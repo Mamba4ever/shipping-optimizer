@@ -492,6 +492,15 @@ class CloudSyncHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_error(500, f"Error reading index: {e}")
             return
 
+        # 0.1 客户报价库页面（显式 UTF-8 + 禁止缓存，避免浏览器按错误编码渲染）
+        if self.path.split('?', 1)[0] == '/clients.html':
+            try:
+                with open(os.path.join(DIRECTORY, 'clients.html'), 'rb') as f:
+                    self._send_body(f.read(), 'text/html; charset=utf-8')
+            except Exception as e:
+                self.send_error(500, f"Error reading clients page: {e}")
+            return
+
         # 1. 状态探测 API
         if self.path.startswith('/api/status'):
             count = 0
