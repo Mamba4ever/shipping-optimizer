@@ -2142,7 +2142,8 @@
             <li>复制生成的 <strong>/exec</strong> 链接（不是 /dev），填到上方输入框，先点“保存设置”，再点“测试连接”；</li>
             <li>看到表格里出现 <strong>Quotes</strong> 标签页和一行测试数据即成功。以后改脚本，必须 <strong>管理部署 → 编辑 → 版本选“新版本”</strong> 重新部署才会生效。</li>
           </ol>
-          <p class="text-[10px] text-amber-300/90 leading-relaxed">⚠️ 常见坑：链接结尾是 /dev 不行；访问权限选成“只有我 / 需要 Google 登录”会跳登录页；改完代码没重新部署，线上仍是旧版本。</p>
+          <p class="text-[10px] text-amber-300/90 leading-relaxed">⚠️ 不要在 Apps Script 编辑器里点 ▶ 运行 doPost：没有 HTTP 请求时 e 是 undefined，会报 postData 错误。部署后用 /exec 链接测试。</p>
+          <p class="text-[10px] text-amber-300/90 leading-relaxed">⚠️ 常见坑：链接结尾是 /dev 不行；访问权限选成“只有我 / 需要 Google 登录”会跳登录页；改完代码没重新部署，线上仍是旧版本；粘贴的是编辑器链接而不是 /exec。</p>
           <details class="bg-slate-800 rounded-lg">
             <summary class="cursor-pointer px-2.5 py-2 text-[11px] text-emerald-300 font-bold select-none">查看完整 Apps Script 代码（点击展开）</summary>
             <pre class="px-2.5 pb-2.5 text-[10px] font-mono text-emerald-200 overflow-x-auto leading-relaxed max-h-64 overflow-y-auto">{{ GSHEET_APPS_SCRIPT_CODE }}</pre>
@@ -2240,7 +2241,9 @@
           customerNotes: ''
         });
 
-        const GSHEET_APPS_SCRIPT_CODE = `function doGet() {
+        const GSHEET_APPS_SCRIPT_CODE = `// 部署为 Web App 后，用 /exec 链接测试；不要在 Apps Script 编辑器里直接 Run doPost。
+// 直接 Run 时没有 HTTP 请求，e 是 undefined，会报 "Cannot read properties of undefined (reading 'postData')"。
+function doGet() {
   return json_({ status: "ok", service: "shipping-quote-sync", time: new Date().toISOString() });
 }
 
@@ -5113,6 +5116,10 @@ JSON 格式规范如下：
         const testGsheetConnection = async () => {
           const url = (quoteConfig.value.gsheet_webhook_url || '').trim();
           if (!url) { alert('请先填入以 /exec 结尾的 Google Apps Script 网页应用链接'); return; }
+          if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(\?.*)?$/.test(url)) {
+            alert('链接格式不对。\n\n请填「部署 → 网页应用」生成的 /exec 链接，例如：\nhttps://script.google.com/macros/s/AKfy.../exec\n\n不要填编辑器地址（.../edit），也不要填 /dev 链接。');
+            return;
+          }
           gsheetSyncing.value = true;
           try {
             await pushRecordToGsheet({
