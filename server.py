@@ -23,6 +23,7 @@ import socketserver
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import webbrowser
 
@@ -449,11 +450,13 @@ class CloudSyncHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def _send_json(self, obj, code=200):
+        body = json.dumps(obj, ensure_ascii=False).encode('utf-8')
         self.send_response(code)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
         self.end_headers()
-        self.wfile.write(json.dumps(obj, ensure_ascii=False).encode('utf-8'))
+        self.wfile.write(body)
 
     def _send_body(self, body, content_type):
         """发送响应体；客户端支持 gzip 时压缩（大文件公网传输提速约 8-20 倍）。"""
@@ -598,6 +601,16 @@ class CloudSyncHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_error(500, f"Error reading config: {e}")
             return
 
+        # 静态资源白名单：只允许看板/客户页与 vendor 资源，杜绝 .git、clients.json、
+        # data_backups、配置文件等被公网直接下载（这些数据只能走带鉴权的 /api/*）。
+        safe_path = urllib.parse.unquote(self.path.split('?', 1)[0])
+        allowed_static = (
+            safe_path in ('/', '/index.html', '/clients.html', '/favicon.ico')
+            or safe_path.startswith('/vendor/')
+        )
+        if not allowed_static:
+            self.send_error(404, "Not found")
+            return
         return super().do_GET()
 
     def do_POST(self):
@@ -796,8 +809,9 @@ class CloudSyncHandler(http.server.SimpleHTTPRequestHandler):
         self.send_error(404, "API endpoint not found")
 
 
-class ReusableTCPServer(socketserver.TCPServer):
+class ReusableTCPServer(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
+    daemon_threads = True
 
 
 def run():
